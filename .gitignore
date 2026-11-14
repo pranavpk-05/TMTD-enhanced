@@ -15,6 +15,10 @@ qa/nightfall/*.zip
 # Local secrets
 .env
 .env.*
+
+# Generated local Nightfall captures and measurement output (source tests stay tracked)
+/qa/nightfall/*.png
+/qa/nightfall/*-metrics.json
 # Godot generated data
 .godot/
 **/.godot/

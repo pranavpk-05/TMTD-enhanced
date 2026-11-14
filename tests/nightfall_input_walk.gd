@@ -104,9 +104,9 @@ func run() -> void:
 	await walk(Vector3(-5.5,0,-20))
 	await walk(Vector3(-5.5,0,-26))
 	await use_item(scene.m2.get_node("session"))
-	await create_timer(5).timeout
+	await create_timer(7).timeout
 	await shot("final",Vector3(-5.5,1.6,-30))
-	await create_timer(6).timeout
+	await create_timer(4).timeout
 	if not scene.m2.state.get("finished",false): failures += 1
 	scene.hud.close_modal()
 	scene.queue_free()

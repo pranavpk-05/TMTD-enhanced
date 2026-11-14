@@ -77,8 +77,13 @@ func _ready() -> void:
 	plaque("ARCHIVE / RESTRICTED",Vector3(0,2.55,-24.7),Vector3.ZERO)
 	for node in layout.get_children():
 		if node is OmniLight3D:
-			node.light_energy = .9
-			node.omni_range = 8
+			node.light_energy = .10
+			node.omni_range = 2.8
+			node.shadow_enabled = false
+	layout.get_node("ApartmentLight").light_energy = 0.0
+	layout.get_node("StorageLight").position = Vector3(5,1.7,-21.6)
+	layout.get_node("StorageLight").light_color = Color(.18,.48,.36)
+	layout.get_node("StorageLight").omni_range = 2.1
 	apply_power()
 	var reconstruction := preload("res://scripts/story/nightfall_reconstruction.gd").new()
 	reconstruction.name = "Reconstruction"
@@ -133,4 +138,6 @@ func apply_power() -> void:
 		material.albedo_color = Color(.45,.7,.55) if powered else Color(.015,.045,.04)
 		material.albedo_texture = feeds[index % feeds.size()].get_texture() if powered else null
 		material.emission_enabled = false
-	layout.get_node("ServiceLight").light_energy = 1.4 if powered else .15
+	layout.get_node("ServiceLight").light_color = Color(.55,.16,.08)
+	layout.get_node("ServiceLight").omni_range = 2.7
+	layout.get_node("ServiceLight").light_energy = .16 if powered else .025

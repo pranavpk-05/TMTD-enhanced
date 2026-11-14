@@ -7,6 +7,17 @@ var wall_sound: AudioStreamPlayer3D
 
 func _ready() -> void:
 	super._ready()
+	# Exploration depends on the beam; battery pressure is postponed in Nightfall.
+	torch.drain_per_second = 0.0
+	torch.beam_energy = 2.8
+	torch.spot_range = 12.0
+	torch.spot_angle = 26.0
+	torch.spot_angle_attenuation = 1.4
+	torch.spot_attenuation = 1.15
+	torch.sway_amount = .006
+	torch.shadow_enabled = true
+	torch.charge_changed.connect(func(_value: float) -> void:
+		hud.status.text = "TORCH / F to toggle" if torch.acquired else "Find the torch in the desk lamp's pool of light")
 	$BoardText.text = "ECHO / SECURITY\nArchive feed: channel 03\nLocal copy precedes transmission"
 	$DeskSign.text = "SECURITY / EMERGENCY BROADCAST"
 	$TraySign.text = "VISITOR TRANSCRIPT"
@@ -57,8 +68,8 @@ func check_progress() -> void:
 		hud.notify("SECURITY FEED / TOMORROW, 03:50\nYour signature is already recorded. Three knocks answer inside the wall.", 8)
 		knock_clock = 0.5
 		var tween := create_tween()
-		tween.tween_property($ReceptionLight, "light_energy", 0.5, 1.2)
-		tween.tween_property($ReceptionLight, "light_energy", 2.0, 2.0)
+		tween.tween_property($ReceptionLight, "light_energy", 0.025, 1.2)
+		tween.tween_property($ReceptionLight, "light_energy", 0.10, 2.0)
 		save()
 	update_objective()
 

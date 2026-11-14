@@ -34,6 +34,9 @@ func run() -> void:
 	check(scene.checkpoint.data.event, "log unlock")
 	scene.interact(scene.door)
 	check(scene.door.opened, "door progression")
+	for id in ["entry_open","residential_open","control_open"]:
+		scene.interact(scene.get_node("Facility/Reconstruction/"+id))
+		check(scene.get_node("Facility/Reconstruction/"+id).opened,"working room door: "+id)
 	for entry in [["tape",Vector3(0,-2,-34.5)], ["local",Vector3(4,0,-19.8)], ["relay",Vector3(5,0,-19.8)], ["isolate",Vector3(6,0,-19.8)]]:
 		scene.player.position = entry[1]
 		scene.player.aim_at(scene.m2.get_node(entry[0]).global_position)
@@ -58,6 +61,11 @@ func run() -> void:
 	slice.effects.advance(3)
 	check(slice.effects.figure.visible, "Double visible")
 	await capture(scene, "doorway")
+	slice.effects.advance(3.1)
+	check(slice.effects.seen_in_beam,"directed beam discovers the Double")
+	scene.player.aim_at(scene.player.position+Vector3(0,1.3,-8))
+	slice.effects.advance(3.2)
+	check(slice.effects.shifted_after_glance,"Double changes position only after beam discovery and looking away")
 	director._process(9.1)
 	check(not slice.effects.figure.visible, "Double cleanup")
 	director.cooldown = 0
@@ -72,6 +80,8 @@ func run() -> void:
 	scene.player.position = Vector3(4,0,-20)
 	scene.hud.notice_time = 0
 	check(director.start_event(director.events[2]), "broadcast eligible")
+	scene.get_node("Facility")._process(.01)
+	check(scene.get_node("Facility").interference.get_shader_parameter("strength") > .7, "broadcast drives CCTV interference")
 	scene.interact(slice.get_node("isolate"))
 	check(not slice.state.get("isolated",false), "cannot isolate during broadcast")
 	slice.effects.advance(3)
@@ -85,9 +95,12 @@ func run() -> void:
 	scene.interact(slice.get_node("isolate"))
 	check(slice.state.get("isolated",false), "isolator succeeds after broadcast")
 	scene.player.position = Vector3(-5.5,0,-26)
-	scene.player.aim_at(Vector3(-5.5,1.5,-30))
+	scene.player.aim_at(Vector3(0,1.5,-26))
 	scene.interact(slice.get_node("session"))
 	scene.get_node("Facility/Reconstruction")._process(10.1)
+	check(not slice.state.get("finished",false),"ending waits for visible reveal")
+	scene.player.aim_at(Vector3(-5.5,1.5,-30))
+	scene.get_node("Facility/Reconstruction")._process(2)
 	check(slice.state.get("finished",false), "slice endpoint")
 	scene.queue_free()
 	await process_frame
@@ -95,6 +108,9 @@ func run() -> void:
 	root.add_child(scene)
 	await process_frame
 	check(scene.m2.state.get("finished",false) and scene.door.opened, "reload preserves progression")
+	for id in ["entry_open","residential_open","control_open"]:
+		check(scene.get_node("Facility/Reconstruction/"+id).opened,"reload preserves room door: "+id)
+	check(scene.get_node("Facility/Reconstruction").final_figure.visible,"reload preserves suite reveal")
 	check(scene.m2.director.history.get("echo_broadcast",false), "scare history persists")
 	check(not scene.m2.director.start_event(scene.m2.director.events[2]), "finished save cannot replay scare")
 	check(scene.event_count == 0, "broadcast does not repeat")

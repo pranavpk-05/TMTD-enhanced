@@ -14,6 +14,8 @@ var time: float = 0
 var rim: OmniLight3D
 var step_serial: int = 0
 var audio_started: bool = false
+var seen_in_beam: bool = false
+var shifted_after_glance: bool = false
 func _ready() -> void:
 	flow = get_parent().get_parent()
 	audio = AudioStreamPlayer3D.new()
@@ -39,7 +41,9 @@ func _ready() -> void:
 	cloth.roughness = .95
 	cloth.metallic_specular = 0.0
 	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(.065,.073,.065)
+	# Retain a readable face/hand response inside the directed beam, with the
+	# silhouette remaining dark under the much weaker practical lighting.
+	skin.albedo_color = Color(.16,.17,.15)
 	skin.metallic_specular = 0.0
 	kit.mesh_part(figure,kit.tailored_coat(),Vector3.ZERO,cloth)
 	for side in [-1,1]:
@@ -79,7 +83,7 @@ func _ready() -> void:
 	rim = OmniLight3D.new()
 	rim.light_color = Color(.48,.65,.75)
 	rim.light_energy = 0
-	rim.omni_range = 3.2
+	rim.omni_range = 2.0
 	rim.shadow_enabled = false
 	add_child(rim)
 	var library = preload("res://scripts/visuals/material_library.gd").new()
@@ -90,19 +94,28 @@ func _ready() -> void:
 				var kind := "terrazzo" if "Floor" in node.name else "plaster"
 				if "Desk" in node.name or "Bench" in node.name: kind = "timber"
 				mesh.material_override = library.surface(kind,Color(.48,.49,.45))
-	flow.get_node("ReceptionLight").light_energy = .85
+	flow.get_node("ReceptionLight").light_energy = .10
+	flow.get_node("ReceptionLight").omni_range = 3.2
+	flow.get_node("DeskLight").position = Vector3(0,1.95,-1.6)
+	flow.get_node("DeskLight").light_energy = .32
+	flow.get_node("DeskLight").omni_range = 2.5
 	flow.get_node("WorldEnvironment").environment = flow.get_node("WorldEnvironment").environment.duplicate()
-	flow.get_node("WorldEnvironment").environment.ambient_light_energy = .22
+	flow.get_node("WorldEnvironment").environment.ambient_light_energy = .008
+	flow.get_node("WorldEnvironment").environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	flow.get_node("WorldEnvironment").environment.ambient_light_sky_contribution = 0.0
+	flow.get_node("WorldEnvironment").environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	flow.get_node("DeskLight").light_color = Color(.95,.64,.32)
 	flow.get_node("CorridorLight").light_color = Color(.5,.68,.76)
-	flow.get_node("CorridorLight").light_energy = .7
+	flow.get_node("CorridorLight").light_energy = .14
+	flow.get_node("CorridorLight").omni_range = 2.8
 	flow.get_node("FarLight").light_color = Color(.85,.18,.08)
-	flow.get_node("FarLight").light_energy = 1.0
+	flow.get_node("FarLight").light_energy = .22
+	flow.get_node("FarLight").omni_range = 3.0
 	for label_name in ["DeskSign","TraySign"]:
 		var label: Label3D = flow.get_node(label_name)
 		label.font_size = 20
 		label.pixel_size = .0018
-	base_energy = .7
+	base_energy = .14
 	for i in range(12):
 		var mesh := MeshInstance3D.new()
 		var box := BoxMesh.new()
@@ -117,6 +130,8 @@ func begin(value: Dictionary) -> void:
 	last_beat = -1
 	tail_sent = false
 	audio_started = false
+	seen_in_beam = false
+	shifted_after_glance = false
 	step_serial = 0
 	step_clock = .15
 	figure.position = value.point
@@ -148,6 +163,14 @@ func advance(elapsed: float) -> void:
 	var emergence := smoothstep(reveal_at,reveal_at+1.1,elapsed)
 	figure.position.x = event.point.x + (1.0-emergence)*.45
 	if event.effect == "door":
+		var camera: Camera3D = flow.player.camera
+		var subject := figure.global_position + Vector3(0,1.3,0)
+		var facing: float = (-camera.global_basis.z).dot(camera.global_position.direction_to(subject))
+		if figure.visible and flow.torch.visible and facing > cos(deg_to_rad(20)):
+			seen_in_beam = true
+		if seen_in_beam and not camera.is_position_in_frustum(subject):
+			shifted_after_glance = true
+		if shifted_after_glance: figure.position.x += .55
 		figure.position.z = event.point.z - clampf((elapsed-3)*.1,0,.45)
 		if elapsed > 5 and flow.player.position.z < -33 and flow.player.global_position.distance_to(figure.global_position) < 1.3:
 			# Authored local pressure only; the ramp is always an escape, discoveries survive.
@@ -156,9 +179,9 @@ func advance(elapsed: float) -> void:
 			flow.hud.notify("The voice takes your breath. You stumble back to the junction. The local tape is still in your hand.",8)
 
 	head.rotation.z = lerpf(0,.24,clampf((elapsed-reveal_at-1)/3,0,1))
-	rim.light_energy = .35 * emergence if figure.visible else 0.0
+	rim.light_energy = .09 * emergence if figure.visible else 0.0
 	if event.effect == "broadcast" and not flow.m2.reduced:
-		flow.get_node("CorridorLight").light_energy = lerpf(base_energy,.18,clampf(elapsed/2,0,1)) if elapsed < 6 else lerpf(.18,base_energy,clampf((elapsed-6)/2,0,1))
+		flow.get_node("CorridorLight").light_energy = lerpf(base_energy,.025,clampf(elapsed/2,0,1)) if elapsed < 6 else lerpf(.025,base_energy,clampf((elapsed-6)/2,0,1))
 
 func cleanup() -> void:
 	if is_instance_valid(figure): figure.hide()

@@ -1,3 +1,89 @@
+# M2.6 - Flashlight and horror lighting correction
+
+Implemented in the existing Nightfall scene/director; Compatibility and project geometry retained. Recovery: `qa/nightfall/before-m26-lighting.zip`. Earlier recovery archives and pre-existing source changes retained. Git now exists: `main`, HEAD `f06c69e`, origin fetch/push both `https://github.com/pranavpk-05/TMTD-enhanced.git`. This supersedes historical notes saying Git metadata was absent.
+
+## Actual lighting changes
+
+- Existing WorldEnvironment: ambient energy .22 -> .008, explicit color source, zero sky contribution, environmental reflections disabled. Same linear tonemap and exposure 1 throughout; no black overlay, exposure tricks, renderer change, GI or new light controller.
+- Reception overhead .85 -> .10 with 3.2m range; old 7m desk fill becomes a .32-energy, 2.5m desk practical. Corrected knock tween that formerly restored reception to 2.0: now returns to .10.
+- Corridor: isolated .14-energy/2.8m ceiling light and .22-energy/3m red landmark; dark gaps remain. Facility's .9-energy/8m lights become .10/2.8m. Apartment overhead disabled, tiny cold practical replaces broad warm fill. Control glow has 2.1m reach. Powered archive light 1.4 -> .16/2.7m; unpowered .025. Exterior security lights and final red/cool fills reduced.
+- Existing camera-attached SpotLight3D: 12m range, 26-degree half-angle, 1.4 angular falloff, 1.15 distance attenuation, energy 2.8, shadows. Camera-relative sway is bounded to .006 radians, with no camera shake. Only this one light casts shadows. Transparent observation/suite glazing no longer casts opaque flashlight shadows; its physical collision remains.
+- Nightfall sets optional torch drain to zero. Old saved zero charge does not extinguish it. Shared torch's default drain/energy remain unchanged for other scenes. HUD says F toggle rather than requiring winding. No automatic flashlight failures added.
+- Existing archive Double: weak local rim, beam-readable skin response, one small position change after it has been illuminated and the player looks away. Same event ownership, history, duration, cleanup and retreat consequence. Existing broadcast practical dip now uses the dark baseline; no second scare director.
+
+## Paired evidence and acceptance
+
+Same first-person camera transform in each OFF/ON pair, exposure 1, same scene/power state and orientation; sway disabled only by the capture fixture. All four pairs visually inspected. OFF: practical landmarks/silhouettes remain while furniture, photographs and shelf detail are difficult to identify. ON: directed cone reveals useful local geometry and detail. Interactions are not arbitrarily gated by a light boolean.
+
+| Room | OFF | ON | ON/OFF mean image luminance |
+| --- | --- | --- | --- |
+| Reception | [OFF](qa/nightfall/m26-reception-off.png) | [ON](qa/nightfall/m26-reception-on.png) | 5.13x |
+| Corridor | [OFF](qa/nightfall/m26-corridor-off.png) | [ON](qa/nightfall/m26-corridor-on.png) | 2.26x |
+| Apartment | [OFF](qa/nightfall/m26-apartment-off.png) | [ON](qa/nightfall/m26-apartment-on.png) | 43.24x |
+| Powered archive | [OFF](qa/nightfall/m26-archive-off.png) | [ON](qa/nightfall/m26-archive-on.png) | 37.67x |
+
+Before-change pairs: `qa/nightfall/baseline-m26-{room}-{off,on}.png`; old ratios were 1.41-1.61x. `baseline-m26-metrics.json` and `m26-metrics.json` record camera transforms, luminance and timings; luminance samples exclude HUD/subtitles and are image-code values, not calibrated physical luminance. Additional `m26-final-off.png` / `m26-final-on.png` verify the restricted suite with its actual figure and practical fills. Native movement-route `input-double.png` / `input-final.png` show encounters from the live route; explicit camera aiming is used for capture, not forced in gameplay.
+
+## Validation and performance
+
+Godot 4.7.2 / Compatibility / RTX 3050 / Windows / 1280x720. Warmed native fixture samples 240 presented frame intervals per room after 120 warmup frames, requests VSync disabled/max_fps 0; timings may still reflect driver/presentation limits and are not isolated GPU timings. Baseline median/p95 ms: reception 1.94/2.94, corridor 8.35/8.67, apartment 8.36/8.60, archive 8.33/8.65. M2.6 repeated samples: most corridor/apartment/archive medians ~8.2-8.4ms, p95 ~8.76-8.91ms. Reception exhibits presentation-rate variation (median ~2.0-8.4ms between runs), so no reliable speedup/regression claim for that view. No increase in shadow-light count, geometry, GI or reflection passes; no serious slowdown observed in this native workload. Integrated-GPU hardware selection/testing unavailable; not laptop performance acceptance.
+
+- Final native paired fixture: all four pairs, repeated physical F-key toggles, zero-charge operation and one-shadow-light budget. Initially the rapid-toggle fixture released/repressed within a physics boundary; corrected release settling to exercise distinct key edges.
+- Updated headless opening regression: 44 checks / 0 failures, including beam discovery/glance shift, source comparison, doors, finale and checkpoint reload.
+- Native movement/E-key route: 0 failures, 84.014 seconds; all investigation stations, broadcast, isolation, suite ending and final checkpoint reload. Automated steering/reading, not a human duration or fear review.
+- Skill compile checker: 78 scripts / 0 broken. Resource-path checker: 221 files / 0 errors or warnings. Generic 3D scene checker flags the outer gate *behind* the spawn camera, an expected layout condition; that heuristic is not treated as a progression defect. Its abrupt exit reports retained audio; controlled gameplay fixtures do not.
+- Known certificate-store diagnostic persists. Initial incorrect reflection enum spelling was caught/fixed before successful validation. No outstanding script/shader errors in final gameplay checks.
+
+Source changes: `scripts/player/torch.gd`; `scripts/story/nightfall_opening.gd`, `nightfall_effects.gd`, `nightfall_facility.gd`, `nightfall_reconstruction.gd`, `nightfall_slice.gd`; `tests/nightfall_lighting.gd`, `nightfall_opening.gd`; `.gitignore`; this handoff. Earlier uncommitted M2 reconstruction/art changes remain present and must accompany the integrated source if committing. Generated captures/metrics, caches, profiles and recovery archives are excluded from new staging; original source art belongs under assets, not QA output.
+
+Skills read and applied: efficient-coding-agent (bounded searches/patches and targeted checks); godot-4-game-developer (reuse scene/torch/director ownership); godot-gdscript (typed tuning and compile checks); godot-3d-essentials (actual environment, local light ranges, beam and transparent-shadow correction); game-designer (beam-led search, navigation landmarks, postponed battery pressure); godot-game-qa with performance reference (paired captures, isolated saves, native route and comparable frame-time observations). Official API reference consulted: https://docs.godotengine.org/en/4.7/classes/class_environment.html . No standalone optimization skill was listed; the installed QA performance workflow covered it. No skill installation attempted.
+
+## Commit / push limitation
+
+Remote URL verified locally before attempting publication. `git ls-remote origin HEAD` failed: GitHub port 443 via the configured 127.0.0.1 proxy could not connect. `git add` of an explicit source-only file list failed creating `.git/index.lock`: permission denied. This session can read but cannot write repository metadata. No commit created, no push performed; no credentials printed, no original-demo remote accessed. Source edits and evidence are saved locally. Commit/push must be completed from a session with writable Git metadata and working authorized network access.
+
+Remaining review: human mouse/keyboard searching and darkness comfort across real displays; headphone listening; integrated-GPU performance. Character art remains procedural. M2.6 establishes a substantial native OFF/ON difference and verified progression, not final fear or release acceptance.
+
+---
+Previous handoff follows.
+
+# M2 master reconstruction - 2026-11-14
+
+Implemented in the existing Nightfall F5 scene; no original demo, reference-repo, deployment or release accessed. Git status still reports no repository metadata. Recovery: `qa/nightfall/before-master-m2.zip` and `qa/nightfall/after-master-m2.zip`; all earlier recovery archives retained. This improves the playable slice; it does not establish production art, human fear, performance or release acceptance.
+
+**Spaces and presentation**
+- New outer checkpoint: bounded storm forecourt, locked perimeter, canopy, rain, wind, recent footprints, security desk and usable entrance door. Fresh visits spawn outside; existing discoveries are preserved.
+- Corridor gains a physically glazed observation room with recording chair/microphone, visible but inaccessible. Corrected duplicate 101 signage. Working 101 and CONTROL doors persist through reload.
+- Reception gains a CRT, intercom and forms. Apartment gains a separated bed frame/mattress/legs, blanket folds, correspondence, coat, warm practical, chair and a framed family photograph. Control gains textured analog equipment racks, receiver knobs, cable runs and broadcast-triggered monitor interference. Archive gains tagged shelves, loose records and tape reels.
+- Existing west service approach is now reachable after isolation and leads to the sealed recording suite: glazed partition, microphone, acoustic panels, chair, red practical and cool silhouette fill. No huge empty map added.
+
+**Investigation and encounters**
+Keep the apartment power link -> CONTROL archive feed -> lower archive tape route. LOCAL alone no longer completes the puzzle: audition RELAY, then commit LOCAL to preserve the refusal rather than the synthetic consent. Controls provide explicit source/timestamp evidence and wrong-source feedback; isolation remains guarded until broadcast releases.
+
+Five authored tension beats: delayed footsteps with stopped-player tail; three apartment knocks after collecting the link; archive Double/retreat; location-specific broadcast with sound, light response, CCTV interference and visible apparition; final session playback/Double behind glass. Final playback exposes the protagonist's earlier session and identifies the incoming call as synthetic while leaving the sister's authentic refusal unresolved. The final silhouette rises into view and turns toward the visitor. Completion waits for an on-camera view rather than automatically replacing an unseen reveal with a modal. No forced camera rotation. Dialogues are subtitles with nonverbal spatial audio, not voiced recordings. Local Windows speech synthesis was attempted but unavailable under system security; zero-byte attempt files were removed.
+
+Double: smaller modeled head/profile, darkened non-specular skin, subdued sockets, head cant, coat silhouette and a more distant archive staging. Still procedural character art; not a finished realistic human, advanced pursuit AI or a demonstrated frightening performance.
+
+Earlier finished saves lacking `session_revealed` reopen the new finale while retaining discoveries, power and isolation. New suite completion persists. Actual full-route test also reloads its final checkpoint.
+
+**Files**
+New: `scripts/story/nightfall_reconstruction.gd`, `nightfall_room_door.gd` and UID sidecars; `assets/nightfall/family-before-echo.png`, `broadcast-rack-front.png` and import sidecars; `assets/nightfall/README.md` records built-in image-generation provenance and exact prompt.
+Changed: `scripts/story/nightfall_facility.gd`, `nightfall_slice.gd`, `nightfall_director.gd`, `nightfall_effects.gd`; `scripts/ui/nightfall_hud.gd`; `tests/nightfall_opening.gd`, `nightfall_input_walk.gd`, `nightfall_walk.gd`, `nightfall_cctv.gd`; this handoff. Existing scene path, movement, torch, checkpoint file format and Compatibility renderer retained. New architecture is scoped to Nightfall runtime.
+
+**Verification**
+Godot 4.7.2 / native Compatibility / RTX 3050. Expanded headless and native regression: 42 checks, failures=0, exit 0. Covers new door persistence, source-comparison prerequisite, broadcast interference, visible-ending guard, ending and reload. Native full movement/E-key route reached all required rooms and finale with failures=0, 85.614 seconds before final cosmetic edits; final capture run: failures=0, exit 0, 85.645 seconds after final cue/visibility adjustments. Subsequent bed/equipment/photo art adjustments receive focused native captures. QA profiles are isolated under `qa/nightfall/`. Modals are closed programmatically, steering/reading are automated; these timings are automated lower bounds, not a claimed human duration. No walking teleport used except existing nonlethal pressure consequence if a player lingers beside the Double. Final native CCTV/photo/equipment/bed/observation fixture passes after asset integration; 42-check headless regression also passes on that final source. Image inspection found and fixed a photograph hidden by the cupboard. Native route found and fixed entrance swing pushback and control door blocking the receiver ray. An initial helper-name parse collision was fixed before successful checks. Known root-certificate-store diagnostic persists.
+
+Screenshots: `qa/nightfall/input-entrance.png`, `input-reception.png`, `input-corridor.png`, `input-observation.png`, `input-apartment.png`, `input-control.png`, `input-powered.png`, `input-archive.png`, `input-double.png`, `input-final.png`; `master-family-photo.png`, `master-apartment.png`, `master-equipment.png`, `master-observation.png` and `continuation-cctv.png` are separate presentation fixtures for final prop/sign refinements. Route captures use the actual first-person camera and naturally eligible encounters, with explicit aiming for evidence captures. They establish visible content, not human discovery/fear. Logs: `master-native-final.log`, `master-native-regression.log`, `master-regression-final.log`, `master-cctv.log`, `master-import-final.log`.
+
+**Manual route**
+New visit -> E at facility entrance -> torch and transcript at counter -> transmission log west wall -> corridor door -> observation window and sealed 104 -> 101 left at junction -> link/note on table -> open CONTROL right -> ARCHIVE FEED -> central ramp down -> LOCAL 03 tape -> retreat from the Double -> CONTROL: compare RELAY, commit LOCAL -> wait for broadcast to release -> ISOLATE -> return to 101 -> newly open west service shutter -> PLAY ORIGINAL at sealed suite -> look through glass for the final playback. Close ending card to inspect or Esc for replay/reload. Wind with R when torch runs low.
+
+**Remaining weaknesses / next**
+Procedural architecture/furniture/character still limit realism; some silhouettes and materials remain basic. Final sequence is an in-world authored reveal followed by an evidence card, not a finished film cinematic. No voice actors, human audio listening, player-controlled discovery playtest, integrated-GPU frame-time profile, or export acceptance. No human duration measured. Review normal mouse/keyboard play with headphones next, then improve character/prop assets and lighting from that feedback. M2 technical implementation has advanced; do not call the requested polished horror experience accepted solely from passing tests. M3 unstarted.
+
+---
+Previous handoff follows.
+
 # Input-route and CCTV continuation ? 2026-11-14
 
 Resumed the connected-facility milestone in place. `git status --short` still reports no Git repository in this workspace; no Git diff or commit identity is available. No original demo, reference repository, deployment, existing save profile or recovery archive was edited. Added recovery archive: `qa/nightfall/before-input-continuation.zip` (facility/slice scripts, original route test and prior handoff).

@@ -28,15 +28,15 @@ func inspect(kind: String) -> void:
 			description.text = "She slept here while investigating ECHO. A cup has left seven overlapping rings beside the recorder.\nHer note: I removed the archive feed link. They cannot overwrite the local tapes without it. Refit it in CONTROL across the junction. LOCAL precedes RELAY. Keep my refusal, not their reply.\nArchive link collected."
 		"tape":
 			title.text = "LOCAL / BEFORE THE RELAY"
-			description.text = "My sister's handwritten note: LOCAL is recorded before transmission. RELAY plays the system's reply. They changed my refusal into consent. Keep the local copy. Never send the reply back into the microphone.\nThe recording transcript: ?I did not volunteer. My brother is the template. If he comes here, the system can finish the missing voice.?\nReturn to the receiver in CONTROL / 102. Compare its two sources."
+			description.text = "My sister's handwritten note: LOCAL is recorded before transmission. RELAY plays the system's reply. They changed my refusal into consent. Keep the local copy. Never send the reply back into the microphone.\nThe recording transcript: 'I did not volunteer. My brother is the template. If he comes here, the system can finish the missing voice.'\nReturn to the receiver in CONTROL / 102. Compare its two sources."
 		"decoded":
 			title.text = "AUTHENTIC TESTIMONY RECOVERED"
 			description.text = "The local tape preserves her refusal. The relay changes the same sentence into consent, with tomorrow's timestamp.\nShe was trying to stop an imitation of you. This call did not prove she survived.\nDisconnect the outgoing relay after it releases. Keep the local recording."
 		"slice_end":
 			title.text = "SESSION 03 / THE ORIGINAL VOICE"
-			description.text = "Seven years ago. Your name. Your voice authorizing the final take.\nCALLER: SYNTHETIC / SOURCE: SESSION 03\nThe call was assembled from your recording. But the refusal on the local tape is hers.\nBehind the glass, the figure waits for you to speak first.\nWhy were you here before she vanished?\nEND OF M2 / Close to inspect the suite. Esc: New visit or reload."
+			description.text = "Seven years ago. Your name. Your voice authorizing the final take.\nCALLER: SYNTHETIC / SOURCE: SESSION 03\nThe call was assembled from your recording. But the refusal on the local tape is hers.\nBehind the glass, the figure waits for you to speak first.\nWhy were you here before she vanished?\nEND OF VISIT / Close to inspect the suite. Esc: New visit or reload."
 		_:
-			title.text = "THE LAST BROADCAST / OPENING PROTOTYPE"
-			description.text = "The archive speaker clicks. Your own voice says: ‘Don't let her finish the sentence.’\nThis is the end of the implemented opening prototype. The archive investigation, Double, and final transmission are pending. Escape opens the menu; New visit replays this opening."
+			title.text = "ARCHIVE / UNREADABLE RECORD"
+			description.text = "The label has been removed. Look for an original local copy in the archive."
 	get_parent().set_modal(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

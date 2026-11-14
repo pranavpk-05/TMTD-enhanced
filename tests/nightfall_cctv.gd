@@ -39,6 +39,28 @@ func run() -> void:
 					high = maxf(high,value)
 			if high-low < .05: failures += 1
 			print("CCTV feed ",index," luminance_range=",high-low)
+		scene.player.position = Vector3(-6,0,-20)
+		scene.player.aim_at(Vector3(-8.29,1.5,-20))
+		scene.torch.acquired = true
+		scene.torch.charge = 70
+		await create_timer(.3).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://qa/nightfall/master-family-photo.png")
+		scene.player.position = Vector3(6.7,0,-21)
+		scene.player.aim_at(Vector3(7.15,1.4,-23.1))
+		await create_timer(.2).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://qa/nightfall/master-equipment.png")
+		scene.player.position = Vector3(-4,0,-20)
+		scene.player.aim_at(Vector3(-7,1,-21))
+		await create_timer(.2).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://qa/nightfall/master-apartment.png")
+		scene.player.position = Vector3(0,0,-11)
+		scene.player.aim_at(Vector3(3.5,1,-11))
+		await create_timer(.2).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://qa/nightfall/master-observation.png")
 	scene.m2.state.facility_power = false
 	facility.apply_power()
 	if facility.screens[0].albedo_texture != null: failures += 1

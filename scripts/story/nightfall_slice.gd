@@ -38,7 +38,7 @@ func _ready() -> void:
 	flow.get_node("Drawing/PrintedSheet").hide()
 	for child in flow.hud.get_children():
 		if child is Label and "Tab Drawing" in child.text:
-			child.text = "WASD Move   Shift Run   E Use   F Torch   R Wind   Tab Evidence   Esc Menu"
+			child.text = "WASD Move   Shift Run   E Use   F Torch   Tab Evidence   Esc Menu"
 	var toggle := CheckButton.new()
 	toggle.text = "Reduced light disturbances"
 	reduced = state.get("reduced",false)

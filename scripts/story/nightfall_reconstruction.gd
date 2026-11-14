@@ -13,6 +13,7 @@ var final_clock: float = -1
 var final_seen: float = 0
 var final_figure: Node3D
 var final_light: OmniLight3D
+var final_rim: OmniLight3D
 var storm: AudioStreamPlayer3D
 var final_audio: AudioStreamPlayer3D
 var apartment_clock: float = -1
@@ -146,8 +147,8 @@ func entrance() -> void:
 	kit.box(Vector3(0,2.96,5.22),Vector3(3.4,.35,.08),dark)
 	placard("ECHO / EMERGENCY BROADCAST",Vector3(0,2.96,5.28),0,.004)
 	placard("PERIMETER LOCKED / ENTRY AT SECURITY",Vector3(0,1.7,12.72),PI)
-	lamp(Vector3(-2.3,2.7,6),Color(.34,.54,.7),1.2,8)
-	lamp(Vector3(3.6,2.9,11),Color(.65,.15,.075),.8,5)
+	lamp(Vector3(-2.3,2.7,6),Color(.34,.54,.7),.45,4.5)
+	lamp(Vector3(3.6,2.9,11),Color(.65,.15,.075),.22,3)
 	# A still-warm security post, abandoned mid-shift.
 	kit.box(Vector3(3.4,.85,7),Vector3(1.6,.09,.8),metal)
 	kit.pipe(Vector3(3.1,.92,7),Vector3(3.1,1.1,7),.09,paper)
@@ -157,7 +158,7 @@ func entrance() -> void:
 	# Batched rain under the perimeter lights, animated on the GPU.
 	var rain := ShaderMaterial.new()
 	var shader := Shader.new()
-	shader.code = "shader_type spatial; render_mode unshaded, cull_disabled; void vertex(){VERTEX.y=mod(VERTEX.y-TIME*5.0,4.0);} void fragment(){ALBEDO=vec3(0.27,0.38,0.43); }"
+	shader.code = "shader_type spatial; render_mode unshaded, cull_disabled, world_vertex_coords; void vertex(){VERTEX.y=mod(VERTEX.y-TIME*5.0,4.0);} void fragment(){ALBEDO=vec3(0.27,0.38,0.43); }"
 	rain.shader = shader
 	for i in range(100):
 		kit.box(Vector3(sin(i*12.3)*4.6,float(i%20)*.2,9.4+cos(i*3.7)*2.8),Vector3(.008,.15,.008),rain)
@@ -166,6 +167,11 @@ func entrance() -> void:
 	storm.play()
 
 func observation() -> void:
+	flow.get_node("Number25").text = "104 / SEALED"
+	flow.get_node("Number26").text = "OBSERVATION"
+	for id in ["Number25","Number26"]:
+		flow.get_node(id).pixel_size = .0025
+		flow.get_node(id).outline_size = 0
 	remove_wall(flow.get_node("CorridorWall21"))
 	for z in [-7.5,-14.5]:
 		block("CorridorReturn",Vector3(1.6,1.6,z),Vector3(.2,3.2,5),plaster)
@@ -174,7 +180,8 @@ func observation() -> void:
 	var glass := library.solid(Color(.09,.17,.16)).duplicate() as StandardMaterial3D
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass.albedo_color = Color(.12,.25,.24,.18)
-	block("ObservationGlass",Vector3(1.6,1.5,-11),Vector3(.06,1.2,2),glass)
+	var observation_glass := block("ObservationGlass",Vector3(1.6,1.5,-11),Vector3(.06,1.2,2),glass)
+	observation_glass.get_child(0).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	block("ObservationFloor",Vector3(3.4,-.15,-11),Vector3(3.6,.3,3),plaster)
 	block("ObservationBack",Vector3(5.2,1.5,-11),Vector3(.2,3,3),plaster)
 	for z in [-9.5,-12.5]: block("ObservationSide",Vector3(3.4,1.5,z),Vector3(3.6,3,.2),plaster)
@@ -183,7 +190,7 @@ func observation() -> void:
 	kit.pipe(Vector3(3.1,0,-10.5),Vector3(3.1,1.8,-10.5),.025,metal)
 	kit.box(Vector3(3.1,1.8,-10.5),Vector3(.16,.22,.12),metal)
 	placard("BEHAVIORAL RECORDING\nOBSERVATION ONLY",Vector3(1.43,2.45,-11),-PI/2,.0018)
-	lamp(Vector3(3.5,2.7,-11),Color(.1,.42,.36),.8,4)
+	lamp(Vector3(3.5,2.7,-11),Color(.1,.42,.36),.15,2.6)
 
 func chair(point: Vector3, turn: float = 0) -> void:
 	kit.box(point+Vector3(0,.48,0),Vector3(.52,.1,.5),wood,Vector3(0,turn,0))
@@ -195,22 +202,43 @@ func dress_rooms() -> void:
 	door("residential_open","101 / residential",Vector3(-2,0,-21),Vector3(.12,2.5,2),Vector3(0,1.25,1),-95)
 	door("control_open","102 / broadcast",Vector3(2,0,-19),Vector3(.12,2.5,2),Vector3(0,1.25,-1),-95)
 	# Personal room: interrupted correspondence, bed frame, hanging coat and photos.
+	# Keep the collision contract while replacing the solid block rendering with
+	# a thin mattress, separate frame and legs.
+	var mattress: MeshInstance3D = facility.layout.get_node("Bed/Mesh")
+	mattress.scale.y = .2
+	mattress.position.y = .24
+	kit.box(Vector3(-7,.5,-22),Vector3(2.1,.12,1.65),wood)
+	for x in [-7.85,-6.15]:
+		for z in [-22.65,-21.35]:
+			kit.pipe(Vector3(x,0,z),Vector3(x,.5,z),.045,metal)
 	for z in [-22.8,-21.3]:
 		kit.box(Vector3(-7,.15,z),Vector3(2.3,.18,.08),wood)
-	kit.box(Vector3(-7,.62,-22),Vector3(1.7,.06,1.1),library.surface("cloth",Color(.26,.32,.29)),Vector3(0,.08,0))
+	var blanket: Material = library.surface("cloth",Color(.26,.32,.29))
+	kit.box(Vector3(-7,.75,-22),Vector3(1.9,.035,1.1),blanket,Vector3(0,.04,0))
+	for x in [-7.8,-7.45,-7.1,-6.75,-6.4]:
+		kit.pipe(Vector3(x,.765,-22.48),Vector3(x+.06,.765,-21.5),.014,blanket)
 	kit.box(Vector3(-7,.84,-22.65),Vector3(.8,.15,.42),paper)
 	for i in range(4):
 		kit.box(Vector3(-7.2+i*.3,1.08,-18.4),Vector3(.26,.012,.32),paper,Vector3(0,i*.2,0))
 	kit.pipe(Vector3(-5.4,1.08,-18.5),Vector3(-5.4,1.27,-18.5),.085,paper)
-	kit.box(Vector3(-8.78,1.7,-20),Vector3(.06,.8,.6),wood)
-	kit.box(Vector3(-8.73,1.7,-20),Vector3(.04,.67,.47),paper)
-	# Small relief silhouettes in a physical frame: a family image, no floating text.
-	for z in [-20.13,-19.87]:
-		kit.pipe(Vector3(-8.69,1.62,z),Vector3(-8.69,1.85,z),.065,dark)
+	kit.box(Vector3(-8.37,1.5,-20),Vector3(.06,.8,.6),wood)
+	kit.box(Vector3(-8.33,1.5,-20),Vector3(.04,.67,.47),paper)
+	var photo := MeshInstance3D.new()
+	var photograph := QuadMesh.new()
+	photograph.size = Vector2(.47,.67)
+	photo.mesh = photograph
+	var emulsion := StandardMaterial3D.new()
+	emulsion.albedo_texture = load("res://assets/nightfall/family-before-echo.png")
+	emulsion.roughness = 1
+	emulsion.metallic_specular = 0
+	photo.material_override = emulsion
+	photo.position = Vector3(-8.29,1.5,-20)
+	photo.rotation.y = PI/2
+	add_child(photo)
 	kit.box(Vector3(-8.78,1,-18),Vector3(.12,1.6,.65),library.surface("cloth",Color(.13,.16,.17)))
 	chair(Vector3(-7.6,0,-19.4))
 	placard("03:50\nIF I CALL AGAIN, ASK WHAT I REFUSED.",Vector3(-6.8,1.25,-17.18),PI,.0018)
-	lamp(Vector3(-7.6,1.65,-18.3),Color(.83,.48,.22),.65,4)
+	lamp(Vector3(-7.6,1.65,-18.3),Color(.37,.48,.58),.045,2.2)
 	# Reception counter: CRT, intercom, forms and cable loom.
 	kit.box(Vector3(-.1,1.44,-1.55),Vector3(.65,.55,.45),metal)
 	kit.box(Vector3(-.1,1.44,-1.29),Vector3(.51,.38,.025),library.solid(Color(.025,.12,.1),false,true))
@@ -218,8 +246,19 @@ func dress_rooms() -> void:
 	for i in range(6): kit.box(Vector3(1.8,1.12+i*.03,-1.335),Vector3(.16,.008,.01),dark)
 	for i in range(5): kit.box(Vector3(-1.8+i*.12,1.115,-1.5),Vector3(.35,.012,.4),paper,Vector3(0,i*.12,0))
 	# Rack banks, analog reels, routed cable trunks distinguish technical rooms.
+	var rack_finish := StandardMaterial3D.new()
+	rack_finish.albedo_texture = load("res://assets/nightfall/broadcast-rack-front.png")
+	rack_finish.roughness = .85
+	rack_finish.metallic_specular = .12
 	for x in [6.8,7.5]:
 		kit.box(Vector3(x,1.3,-23.1),Vector3(.6,2.6,.65),metal)
+		var rack := MeshInstance3D.new()
+		var front := QuadMesh.new()
+		front.size = Vector2(.55,2.45)
+		rack.mesh = front
+		rack.material_override = rack_finish
+		rack.position = Vector3(x,1.3,-22.72)
+		add_child(rack)
 		for y in [.35,.65,.95,1.25,1.55,1.85,2.15]:
 			kit.box(Vector3(x,y,-22.74),Vector3(.49,.23,.025),dark)
 			kit.box(Vector3(x+.17,y,-22.71),Vector3(.025,.035,.01),library.solid(Color(.25,.65,.36),false,true))
@@ -246,7 +285,8 @@ func recording_suite() -> void:
 	var glass := library.solid(Color(.1,.2,.18)).duplicate() as StandardMaterial3D
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass.albedo_color = Color(.12,.2,.18,.13)
-	block("SuiteGlass",Vector3(-5.5,1.65,-28),Vector3(3.6,1.7,.05),glass)
+	var suite_glass := block("SuiteGlass",Vector3(-5.5,1.65,-28),Vector3(3.6,1.7,.05),glass)
+	suite_glass.get_child(0).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	chair(Vector3(-5.5,0,-30.4))
 	kit.pipe(Vector3(-6.3,0,-29.7),Vector3(-6.3,1.7,-29.7),.025,metal)
 	kit.box(Vector3(-6.3,1.7,-29.7),Vector3(.12,.24,.12),metal)
@@ -256,6 +296,7 @@ func recording_suite() -> void:
 	placard("RECORDING SUITE / 03\nAUTOMATIC ACCESS: OUTPUT MUST BE ISOLATED",Vector3(-5.5,2.5,-24.13),0,.002)
 	endpoint_display = placard("SESSION 03 / SEALED",Vector3(-5.5,2.36,-28.12),0,.0025)
 	final_light = lamp(Vector3(-5.5,2.6,-29.5),Color(.62,.07,.035),.1,6)
+	final_rim = lamp(Vector3(-6.6,1.9,-31.2),Color(.22,.42,.55),0,3)
 	final_figure = flow.m2.effects.figure.duplicate()
 	add_child(final_figure)
 	final_figure.position = Vector3(-5.5,0,-30)
@@ -269,7 +310,8 @@ func apply_state() -> void:
 	barrier.collision_layer = 0 if open else 1
 	if is_instance_valid(endpoint_display) and flow.m2.state.get("finished",false):
 		endpoint_display.text = "SESSION 03 / SEVEN YEARS AGO\nSUBJECT: YOU / CALLER: SYNTHETIC"
-		final_light.light_energy = 1.3
+		final_light.light_energy = .28
+		final_rim.light_energy = .35
 		final_figure.show()
 
 func begin_final() -> void:
@@ -306,7 +348,9 @@ func _process(delta: float) -> void:
 	final_clock += delta
 	if final_clock >= 2.2:
 		final_figure.show()
-		final_light.light_energy = 1.3
+		final_light.light_energy = .28
+		final_rim.light_energy = .35
+		final_figure.position.y = lerpf(-.42,0,smoothstep(4.5,6.5,final_clock))
 		endpoint_display.text = "SESSION 03 / SEVEN YEARS AGO\nSUBJECT: YOU / CALLER: SYNTHETIC"
 		# The performer turns to match the visitor. No forced player camera.
 		final_figure.rotation.y = lerp_angle(final_figure.rotation.y,atan2(flow.player.position.x+5.5,flow.player.position.z+30)+PI,delta*.8)
