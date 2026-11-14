@@ -1,0 +1,80 @@
+{
+	"fixture": "static camera / frozen AI / powered",
+	"renderer": "gl_compatibility",
+	"resolution": "1920x1080",
+	"results": [
+		{
+			"draw_calls": 149.0,
+			"max_frame_ms": 2.097,
+			"median_frame_ms": 1.183,
+			"p95_frame_ms": 1.721,
+			"primitives": 3746.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "reception"
+		},
+		{
+			"draw_calls": 117.0,
+			"max_frame_ms": 2.596,
+			"median_frame_ms": 1.01,
+			"p95_frame_ms": 1.773,
+			"primitives": 3060.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "corridor"
+		},
+		{
+			"draw_calls": 51.0,
+			"max_frame_ms": 1.478,
+			"median_frame_ms": 0.84,
+			"p95_frame_ms": 1.228,
+			"primitives": 1424.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "apartment"
+		},
+		{
+			"draw_calls": 17.0,
+			"max_frame_ms": 1.87,
+			"median_frame_ms": 0.775,
+			"p95_frame_ms": 1.379,
+			"primitives": 724.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "maintenance"
+		},
+		{
+			"draw_calls": 18.0,
+			"max_frame_ms": 1.838,
+			"median_frame_ms": 0.894,
+			"p95_frame_ms": 1.482,
+			"primitives": 838.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "generator"
+		},
+		{
+			"draw_calls": 20.0,
+			"max_frame_ms": 1.28,
+			"median_frame_ms": 0.738,
+			"p95_frame_ms": 1.061,
+			"primitives": 724.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "annex"
+		},
+		{
+			"draw_calls": 109.0,
+			"max_frame_ms": 2.109,
+			"median_frame_ms": 1.056,
+			"p95_frame_ms": 1.726,
+			"primitives": 7828.0,
+			"reduced": false,
+			"reported_video_bytes": 36568235.0,
+			"view": "round"
+		}
+	],
+	"samples_per_view": 120,
+	"vsync": false,
+	"warmup_frames": 45
+}

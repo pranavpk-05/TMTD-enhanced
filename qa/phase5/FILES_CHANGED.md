@@ -1,0 +1,49 @@
+# Phase 5 created and modified files
+
+- created: enhanced-edition/CHILD_DRAWING_IMPLEMENTATION.md
+- created: enhanced-edition/ENVIRONMENTAL_MYSTERIES.md
+- created: enhanced-edition/HORROR_EVENT_FLOW.md
+- created: enhanced-edition/PHASE5_REPORT.md
+- created: enhanced-edition/TRAP_DESIGN.md
+- created: enhanced-edition/qa/phase5/apartment-evidence.png
+- created: enhanced-edition/qa/phase5/baseline.json
+- created: enhanced-edition/qa/phase5/drawing-front.png
+- created: enhanced-edition/qa/phase5/drawing-reverse.png
+- created: enhanced-edition/qa/phase5/drawing-stage-b.png
+- created: enhanced-edition/qa/phase5/drawing-stage-c.png
+- created: enhanced-edition/qa/phase5/headless-final.log
+- created: enhanced-edition/qa/phase5/import.log
+- created: enhanced-edition/qa/phase5/native-final.log
+- created: enhanced-edition/qa/phase5/phase3-regression.log
+- created: enhanced-edition/qa/phase5/phase4-regression.log
+- created: enhanced-edition/qa/phase5/premises-clue.png
+- created: enhanced-edition/qa/phase5/reception.png
+- created: enhanced-edition/qa/phase5/runtime.log
+- created: enhanced-edition/qa/phase5/runtime2.log
+- created: enhanced-edition/qa/phase5/runtime3.log
+- created: enhanced-edition/qa/phase5/uncut-record.png
+- created: enhanced-edition/qa/phase5/west-approach.png
+- created: enhanced-edition/scenes/memory/RememberingCourt.tscn
+- created: enhanced-edition/scripts/memory/building_memory.gd
+- created: enhanced-edition/scripts/memory/building_memory.gd.uid
+- created: enhanced-edition/scripts/memory/hazard.gd
+- created: enhanced-edition/scripts/memory/hazard.gd.uid
+- created: enhanced-edition/scripts/memory/memory_flow.gd
+- created: enhanced-edition/scripts/memory/memory_flow.gd.uid
+- created: enhanced-edition/scripts/memory/memory_layout.gd
+- created: enhanced-edition/scripts/memory/memory_layout.gd.uid
+- created: enhanced-edition/tests/court_runtime.gd.uid
+- created: enhanced-edition/tests/memory_runtime.gd
+- modified: enhanced-edition/.gitignore
+- modified: enhanced-edition/CHANGELOG.md
+- modified: enhanced-edition/DEVELOPMENT_PROGRESS.md
+- modified: enhanced-edition/KNOWN_ISSUES.md
+- modified: enhanced-edition/LEVEL_DESIGN.md
+- modified: enhanced-edition/OBJECTIVE_FLOW.md
+- modified: enhanced-edition/README.md
+- modified: enhanced-edition/export_presets.cfg
+- modified: enhanced-edition/project.godot
+- modified: enhanced-edition/scripts/systems/checkpoint.gd
+- modified: enhanced-edition/scripts/ui/slice_hud.gd
+
+Also created: this inventory and final-review.json. Godot-generated UID sidecars are included; generated import caches, isolated profiles and fixture saves are excluded. No file was deleted.

@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/ui/slice_complete.gd" id="1"]
+[node name="SliceComplete" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Column" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+[node name="Title" type="Label" parent="Center/Column"]
+text = "MARIGOLD COURT / RECEPTION COMPLETE"
+theme_override_font_sizes/font_size = 30
+[node name="Body" type="Label" parent="Center/Column"]
+text = "One extra window. No home on the register.\nYou have the drawing. The service route is ahead.\n\nPhase 3 vertical slice complete. The rest of the building is a later phase."
+[node name="Return" type="Button" parent="Center/Column"]
+text = "Return to reception checkpoint"

@@ -1,0 +1,461 @@
+{
+  "modified": [
+    ".gitignore",
+    "DEVELOPMENT_PROGRESS.md",
+    "README.md",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/threat/ThreatCourt.tscn",
+    "scripts/atmosphere/ambience.gd",
+    "scripts/systems/checkpoint.gd",
+    "scripts/threat/threat_flow.gd",
+    "scripts/visuals/court_lighting.gd"
+  ],
+  "created": [
+    "PHASE8_REPORT.md",
+    "assets/audio/finale/README.md",
+    "assets/audio/finale/dawn.wav",
+    "assets/audio/finale/dawn.wav.import",
+    "scripts/finale/finale.gd",
+    "scripts/finale/finale.gd.uid",
+    "tests/finale_progression.gd",
+    "tests/finale_progression.gd.uid"
+  ],
+  "deleted": [],
+  "references": 47,
+  "reference_mismatches": [],
+  "source_sha256": {
+    ".gitignore": "8cd71d7e66a1ccbe025c048d64384d44a521c37456a6a85e70830a4941f513e8",
+    "AUDIO_IMPLEMENTATION.md": "bee01c133be96a4fea2bce5b9880e5fbf235587410c0c627b89bba310640a7a2",
+    "CHANGELOG.md": "a96aef96332d121f6114b403f660b4548b9c4c379d3f3eda792dadcecb7b4e3f",
+    "CHILD_DRAWING_IMPLEMENTATION.md": "6d8663824cc357d99d66c492ff88aea5d7e450d7de2adf028cc9c20e15433b41",
+    "DEVELOPMENT_PROGRESS.md": "cab4ead380f1148e80c0150749cf45ca58e1e9f41edd94dab16566fd885c5872",
+    "ENVIRONMENTAL_MYSTERIES.md": "b822a5e762b003bf4a535742b6229402c100f44d7d113f263c8955da56cc01cf",
+    "export_presets.cfg": "a4ab88bd95d620d8072a20c9c7bdc2202b5a3570fe58fffa18ddf1cce2380257",
+    "HORROR_AMBIENCE_DESIGN.md": "b8dcd372ac48e2cb77264d9c3a8d9436d14e6e1534cddb2b6d3a7f06d143de44",
+    "HORROR_ENCOUNTER_DESIGN.md": "ec97c35badadbe9091e8555ebb8019931694109602c99d02101e7f9478b9bda6",
+    "HORROR_EVENT_FLOW.md": "076bc90fda236d9ea6b1efd80ae66d5ec8797e0e65a19b67f653ba834cb0b1e2",
+    "KNOWN_ISSUES.md": "21051ca4b9c600c8688df0fe62e81d8549b93c2e3601da66b75cb206dd908918",
+    "LEVEL_DESIGN.md": "640408927fafd9c59ff7c27e3c0e05edd103ea1ac44c3f64243139f97dd28e75",
+    "NOISE_AND_DETECTION_DESIGN.md": "dc4a2a358f9a0d1574d89125d3ff6e17b8626ef9c124b969ddc41724eb36a55c",
+    "OBJECTIVE_FLOW.md": "9df64509975e7b5d3053d7eb07eb8b105c1583a5225c2e7b863da8bf4bfe37c5",
+    "PHASE4_REPORT.md": "b835eea485ae9a709e8e93c1042cc76bb5812448b9a9cc41b0aedc78f2641285",
+    "PHASE5_REPORT.md": "7b9da6265d1c932c43dec9e63a29309801329460d77cbf21a7455a2b11087525",
+    "PHASE6_5_REPORT.md": "4d959e37662902e8cdb8cfe2d5ebf7cafd8e879c63e0b93808a40073059cef1b",
+    "PHASE6_5_WEB_VERIFICATION.md": "f7451781b6f57dbb1cc1a5c3c0e9e80cf35193e42d90bc127c83a6257717f26b",
+    "PHASE6_REPORT.md": "d10d5fa1c54e3b35c4a1cae4aa7fa0c44f67d26853e3505018a06668a3012af1",
+    "PHASE7_5_REPORT.md": "e56293f9bb7034d11b935ddda004736d7432936b44a4b972e30b393190fff8ef",
+    "PHASE7_REPORT.md": "8591755c69cd219fe89ef1565e5b17a34bc89d6ee7d661ea76c638137b16046f",
+    "PHASE8_REPORT.md": "0fad868b3a321d97682e0d519afe93219d46b3061399d53f9375c4a13c8c24ef",
+    "project.godot": "837c9f353c3894bf85074a2fa1342f6eb1a190051ef3d651c2b1367bc6f6e056",
+    "PUZZLE_DESIGN.md": "2855fb718bc67668d2efaedec5a9ce01af55a67e6a22fa4cccc3d8070f5d1d4c",
+    "README.md": "5606f9368e4870248342a110276297990623980246a33c883a0b46f700916a3c",
+    "SCARE_EVENT_DESIGN.md": "41e922fae2b2c73de4d3395b3ce85f52ad9e2cf5d17a195a59f8c205b85934e6",
+    "THREAT_AI_ARCHITECTURE.md": "b2b6eead22c15ad9d98fee2d834da90b8a2a2a0486d138726a6f6cc4c1099498",
+    "THREAT_DESIGN.md": "c3d9cbee9623b5e146b67d739fc2506681366722c6d4f34f2d2050d821deb841",
+    "TRAP_DESIGN.md": "ced6b1c63fe4b75ecf6a01307a6c0f27bb520ce12bd419ba159311b8007ffa4c",
+    "assets/README.md": "092f55227af4395419a7fc5a16511a15147ae5df8e501d0b7a18875844bc492e",
+    "assets/SLICE_ASSETS.md": "1265b621b219048109446a02fe6fcf72c983a1ca0a58c45628a8ad1a2424cedc",
+    "resources/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shaders/aged_surface.gdshader": "78276689441786f81fdbc67c902c136e8d02cfc7f67f6f5261acc33b2caf1c2e",
+    "shaders/aged_surface.gdshader.uid": "71d5975b0d2ce929f2a34256b7547c4baf627b9eef6a73cc85b1be0d2b3a5165",
+    "tests/atmosphere_runtime.gd": "7ca9ae9893b7faa3f64e73ee403247c966fbf78509c9caf789a51b1cfcecc695",
+    "tests/atmosphere_runtime.gd.uid": "950899a1186beed21208858a7c30c93adefe6b0bd3d61c1d7bcc185f6c059555",
+    "tests/court_runtime.gd": "4c118629a675a6a0c1ec098c441ab94053f55445519ca1679046d75b0480cec8",
+    "tests/court_runtime.gd.uid": "8f966a314a8617e8e7d69ac00a9e15f994703a336bc1720a4455c1186d3791dc",
+    "tests/finale_progression.gd": "ae5570d3d14fe5fcf154ed03f2f7146e02273f3134076efa55ce58fb334265b2",
+    "tests/finale_progression.gd.uid": "386d1b46b4a4223bc0425ccbe499a007dcfb5af52177e941d60d543e8086c8a1",
+    "tests/memory_runtime.gd": "e5c04c53942a5744d80a3bf6a33c577b89415d669131b867aadcd4be71680e2f",
+    "tests/memory_runtime.gd.uid": "aa967f9b7e0e2b72ce832e7d6673a9d33506c108e19939ae337d0a6e9fd19bd2",
+    "tests/package_integrity.gd": "ec4bd0c97c7532b5563c4b787b08102e41306cee76ade924373a550aa1efa379",
+    "tests/package_integrity.gd.uid": "8c2a7e798dd0b34bb64567a1edb149e8644bce123aa11e12fb8cd9282e13bebd",
+    "tests/playthrough_performance.gd": "fa1b76cb20c3bfdda510ae7b18ad999595f9e000c818f58d54fe66348b8ecb26",
+    "tests/playthrough_performance.gd.uid": "8b656710ab8295f9ab2e45c48f9b654e445dc6a7b5898c32821a6c6b88890b73",
+    "tests/polish_capture.gd": "6cafb1db7ee38a0434c4d50c10896bcadbf8a67aa7e41d2429c98068af98eafc",
+    "tests/polish_capture.gd.uid": "42f502d4cc08ea064b732547e1c527d8ebb6ca231116deb36588425662ed32c7",
+    "tests/polish_runtime.gd": "18edf9f706a01502566b0037de6ffd51572370364d1abc10058736213b83744c",
+    "tests/polish_runtime.gd.uid": "7df1b6bff10cf32ec44516496de5080fb6a60a8208cfefa5272841d54f482c4a",
+    "tests/round_visual_acceptance.gd": "97879d19b948d541d15d18b5cb4b339d20fb63e04403010f017e45fb9934f6b1",
+    "tests/round_visual_acceptance.gd.uid": "c3d765ffcd5bcd7f1bcd67bf6005a68d907f3596bb3d7da92de185be7a366ccc",
+    "tests/slice_runtime.gd": "5aec1a7896a1fe17fc1b9c20be78cb12d19c59eb5795b834f8ee29fd35383431",
+    "tests/slice_runtime.gd.uid": "7d987f9641ae02580cac06609691d51eb4915f50b7a763de05d02bc4eeeed9fe",
+    "tests/threat_progression.gd": "98c56dcd6f6ec9026f4533fca72d6736462ccbf22aa373916c2a523f836605c4",
+    "tests/threat_progression.gd.uid": "ef34ec309b0655b9f8a4db8c2909f2fd53a61a1a9798ec6d76a0bee0dd825380",
+    "tests/threat_runtime.gd": "d8ba837059cf6d29a00e644376cc0fa9773411f9fcc599fb70f0a19091ad2fe9",
+    "tests/threat_runtime.gd.uid": "f2cb8ad5a0d2b3824b365ab3c0d82bc0de0dac09774f4479b24315a9417a4e3b",
+    "tests/visual_capture.gd": "13fc8a77db667e260e99bc520a7f98bca52074d1a4a6e62c1aac325615e310bd",
+    "tests/visual_capture.gd.uid": "dfe457ba7ed966b3d43e325de2d7e9faafd3b9dfa9ad648e6da6ef2ac86d16a9",
+    "tests/visual_runtime.gd": "cd1115b151409df205e0223eaa970691976ac0b8ccecd31845d5a43052713c7b",
+    "tests/visual_runtime.gd.uid": "eeb42baa3d14a23e1728547d4fc256ea7fbeb341f3fc09f3a87da5c040588c88",
+    "scripts/atmosphere/ambience.gd": "49cb5e2cc1c53ebc606efcfb54ff0cc4cad26d0f98d07d3a041bc4907b71fbf1",
+    "scripts/atmosphere/ambience.gd.uid": "79260542dd32cb3ddac21e3c782efc53cd79fa37a852758176441c5319f40701",
+    "scripts/atmosphere/audio_mix.gd": "844635c9e42fae2103b2c10d3c63f6ccfe4da3500776f772950b2e5f7f9a9d0d",
+    "scripts/atmosphere/audio_mix.gd.uid": "6ca1001835f5531bfba6d686d0273dd1a9a8064a844fb7bfe7015f1d86357482",
+    "scripts/atmosphere/generate_audio.py": "a745c60a4e50b66aa8704df03f1c2b41d01b78010e1ddd573dc1b5df335d16cb",
+    "scripts/atmosphere/scare_catalog.gd": "4f66f62d8dd84f1b90519e08b89f8f1611608db4c30a471bf84e1b9e85afeedc",
+    "scripts/atmosphere/scare_catalog.gd.uid": "6d3619c50c84c182ad03ac8c6ae04746eee15e278f389d9d0cd484696ce006f4",
+    "scripts/atmosphere/scare_director.gd": "75ec3ce5eccb9f7e8659a56748b27e145346466c5a550529ea2e34dc015408dd",
+    "scripts/atmosphere/scare_director.gd.uid": "9e1c4f3c1b595e3a7e8893c2a2f143cf9b09092d0d44612a1013d5123efa4fb0",
+    "scripts/atmosphere/scare_effects.gd": "e7875878e041c654634750ed09ee41ae5729fe49846cf0a8d3c77e8a89210f19",
+    "scripts/atmosphere/scare_effects.gd.uid": "bd796380d4b06121dc125c36a42626ac382b7693d3f7ac591dcd537261b9b8b1",
+    "scripts/atmosphere/threat_audio.gd": "ab8678928bef7f1fe6717ea70cd2925b8a11edf7398e35359d2501903e94eb1a",
+    "scripts/atmosphere/threat_audio.gd.uid": "79f260bf116cc0e26ef0a0e08f9e5af1a6bfa4aad8721c5ce17fe91ceabeccc8",
+    "scripts/bootstrap/bootstrap.gd": "6aed952c6ab280610712f2f53f325ecaac4ba00203081980bb2c5c0629f6276b",
+    "scripts/bootstrap/bootstrap.gd.uid": "b58d9a2cae8994c70eae2e7c2fa063183e896b69bc9401de5af0042ac25a1e57",
+    "scripts/court/court.gd": "3f4e076775044c2e3ce0e88c98dddd39e3a2c6756f1e8c88dd1b4961731843e2",
+    "scripts/court/court.gd.uid": "baf72d0d514861774db464c90970776871bbb4076a1e763ee6299c3d50a6707c",
+    "scripts/court/court_flow.gd": "8316fc1e41b1da9163b96395c3b12af03f24eab2ec5e4d41b41ac1ffdc978bac",
+    "scripts/court/court_flow.gd.uid": "0d61dc18306bbbe2b62b983ff35284d5b8aa3a092dab56dc0d57d231849f11b1",
+    "scripts/court/power_puzzle.gd": "dd583cbff4e0d530f0d31a3a991e3c6f82d528c9b0dbe9575759f4292e2d674a",
+    "scripts/court/power_puzzle.gd.uid": "aa1f212879a583e8a0a6721bcb301b81d5afe2681997f18444b516b0c9588015",
+    "scripts/finale/finale.gd": "322309e3c20c941c1b508d32a33b2dad1cbcd0dd492d57dbdae9b06858bf689d",
+    "scripts/finale/finale.gd.uid": "3a875bfd491b51d67fbeb23af107f2c12f0ef73a175bca62995852545fbcf3ef",
+    "scripts/interaction/door.gd": "5ee3fb52a66165f46cb406c2533d06a5d69139d9a6cf65e9512414d087eb39de",
+    "scripts/interaction/door.gd.uid": "2ce65209a47fc877a4ee457e75a54b9cb0b24c20f381c970cdb370717192d982",
+    "scripts/interaction/evidence.gd": "1afad7761c63d93937cd1f23cda350f3b8bdd5d1e109b2bc069def0ef982b0b1",
+    "scripts/interaction/evidence.gd.uid": "d15913d57039f52f0da13455daccd6255b2739e1226e10ce5fc823b33911bef8",
+    "scripts/memory/building_memory.gd": "fe25d8ab80202be233b4962c89637d0c61561ace36f59747c60034a83931a377",
+    "scripts/memory/building_memory.gd.uid": "02faf4964f7da07043650a9112f2ff7315c117d89bf974244e030a082ccea0d2",
+    "scripts/memory/hazard.gd": "ee512ad597ea03db804992acb15ddf9e4f149f774e46fed2e8b97759792afb16",
+    "scripts/memory/hazard.gd.uid": "fd28bd0a9cf8ce832da8fc72d8e60143cc2ac20b5a33b33e377a5d380df9f964",
+    "scripts/memory/memory_flow.gd": "0622c10b9ebfcef4b9335d1c38e5d2d614df856b06ef813d1647fe70a6267eca",
+    "scripts/memory/memory_flow.gd.uid": "3f720b0cfce40daf72f19ba9ef9976d0769fff0ba343abd59dc2e8d9c8f46e7f",
+    "scripts/memory/memory_layout.gd": "06d37f5d51221c4831246543747407a92db757d99b1dd776a1ab7e2bf478a43f",
+    "scripts/memory/memory_layout.gd.uid": "56cbe31fdd7f1dc5f7e410552e11881cd621c42b3c225ab5a36bf37a4a130d24",
+    "scripts/player/interactor.gd": "4a99d8e2bf2306b03ef0f19914345f9bed493e683931d8332eb28ca60ab17b2f",
+    "scripts/player/interactor.gd.uid": "46808d191e656d4db45388d12033eb6a63f75b8eeb09ead08490647011018665",
+    "scripts/player/player.gd": "079cab03e60ccae0695df2be036e3da91f5cc63bf1343748462f191264d0e764",
+    "scripts/player/player.gd.uid": "37a5a1a61c1d4f19584479cd2c036eeb61554e89658ebb46dc8ddd5284363b92",
+    "scripts/player/torch.gd": "4c074473e125072f71f3aee6477bdaea18649193420d94016ab72bbda8d2b708",
+    "scripts/player/torch.gd.uid": "f92a5cfa73ff39e63d93b7acf9bd5619a86c9d9a11f60386440ae9e34b6e74bc",
+    "scripts/systems/checkpoint.gd": "c0c6c5e66d6186ab71b9517ed1df43d266fcc16cf1559090ee820f0c649f8eb7",
+    "scripts/systems/checkpoint.gd.uid": "1733fec10a099a7c0302bcae47363d7447415244941fd480fd99e719da3a14aa",
+    "scripts/systems/slice_flow.gd": "d1d3274b74e951aff35e19dfeeff5546e8feacccdb8b92898cc107a6a8328e93",
+    "scripts/systems/slice_flow.gd.uid": "fc6468ee582e20562f2fe69adfc81f3a032bc7d4c89eaff6245d1a66cac2774a",
+    "scripts/threat/encounter_director.gd": "a8ff9472e2648fff69dce3e80a8955d17f5dd44b8e339517295b3b8757f12609",
+    "scripts/threat/encounter_director.gd.uid": "778b6b2759ff481fd70dad53c020c96d159a966e1916311da5075d758388c1c0",
+    "scripts/threat/noise_bus.gd": "5f2364c68c690d4384a03098a5869a2681d704f0203ce17a5f29b96d2b0bda0c",
+    "scripts/threat/noise_bus.gd.uid": "eb768d3ff46583b107cde4e8feda988088c7e70056204df87f75532b09199b9a",
+    "scripts/threat/round.gd": "6a5dea1cdb15dd4b1b8509f446b29a17b87acae77d82f798f2a2a3ee53fcf3cb",
+    "scripts/threat/round.gd.uid": "43a22836549001f82b32a50ac825f72849cc0ebd6f82444a8f4a0fe3df9512c3",
+    "scripts/threat/route_graph.gd": "2652171a4bc41772760a86c6adbc036c2e51a5ce2e46593d5b19f50cdd01778a",
+    "scripts/threat/route_graph.gd.uid": "06b7253ac553b13c4080804decb1e7d37b221462647abc5430f264fdbfc7927e",
+    "scripts/threat/threat_flow.gd": "aaa579daccffdc7f3a5a1fd1cb568e64dee83c92453ec1f344b0ddb300505b11",
+    "scripts/threat/threat_flow.gd.uid": "4bbb686555d4dd0d2c3b28e5be72a9a4b7d4bb98d71ce29d9df5138ed460d105",
+    "scripts/ui/slice_complete.gd": "b05032b08527e432190a4606d445df4d9cb99b7da0548f8cd447ac16e7ae2fae",
+    "scripts/ui/slice_complete.gd.uid": "09c21b799840da0730a9134c5a2e405141b640cabfd94e28b5e80c257f14f92b",
+    "scripts/ui/slice_hud.gd": "9944225f12e4162b87f9d941d41633fc782915f0dc4a3d78eaca499e03f2ecac",
+    "scripts/ui/slice_hud.gd.uid": "377106f705b7cc3820dfb5f8268f665bc7b17df99dd117333d336ff00228bbe1",
+    "scripts/visuals/atmosphere_visuals.gd": "35b76508c6b1f52d3f0b6b4881ca321040143ef68946b4b61dce5ce53d4665ef",
+    "scripts/visuals/atmosphere_visuals.gd.uid": "2d96192c603bbfa2e7b6adda04494ab5e49be19a5efa49ea5de8680ecf546bc9",
+    "scripts/visuals/court_lighting.gd": "fac82b753f37a76b3e114ea197202371b0b43b13b35cd2fe9be2cfcd62d5bbff",
+    "scripts/visuals/court_lighting.gd.uid": "0e885af4528cd8c1eb722cef1b170c5b485fc011e52860633b1cdea1e293760b",
+    "scripts/visuals/environment_dressing.gd": "be24b0422e16e00f977f568f20c7c2192e9613cc96b39adb147e0bbdfc276e39",
+    "scripts/visuals/environment_dressing.gd.uid": "c8f134371f109b4340d702e38d7524c8e23381e08f7f8c79c0a8da409047e27c",
+    "scripts/visuals/evidence_art.gd": "6e2eb442e8d0e1c612b2ef7186d5c6b26b1efee599c3e081246380ae099b3195",
+    "scripts/visuals/evidence_art.gd.uid": "9429facab3c072c7e215f18b002962b9351d3b319890ccbd7cdd89281013dac7",
+    "scripts/visuals/finish_mesh.gd": "a20986f1ea2fa91fc762f8af806b6da5c70aeb33f2e62d53045d7c29d7638368",
+    "scripts/visuals/finish_mesh.gd.uid": "2b4ac3fdb25fc515b78bd712fd0dc03108e994d5a4da7de4bcb31674b85c905d",
+    "scripts/visuals/furniture_finish.gd": "725d9fc0d26e7dbb5ee43eebffa0ec134e2ab566da1be7fb082e3a71b2c4f178",
+    "scripts/visuals/furniture_finish.gd.uid": "aa9100e1e8d8b6ea79dc268f66b21e485468e2e038ddebc88bb1c8917f63e2e8",
+    "scripts/visuals/generate_surfaces.py": "c91b770c27edc242358b0c19a3a12f0d1bc3459cf56ba04d003c47cf74407c61",
+    "scripts/visuals/material_library.gd": "5c8cc63bf974fad6eedf20fbcfdf24e8e048f62e9df06303da3a47a9cba95928",
+    "scripts/visuals/material_library.gd.uid": "3f60c7bbb8a55368e24a9dc98c8892bafa0ecbef9149018a5e8d976b7bd960eb",
+    "scripts/visuals/prop_details.gd": "1f69b5bbf2d387f10e127be12f6448b473d97bce49514967d33beb3bed1679ed",
+    "scripts/visuals/prop_details.gd.uid": "64e358e64ebf6588f28ddd076a07d13b882404b0da6abd3a94396998e84b6112",
+    "scripts/visuals/prop_kit.gd": "458648bc99785ece1f26af906b6d2e8f233b0e42fd57f41bf48454c82bde2af6",
+    "scripts/visuals/prop_kit.gd.uid": "ed87642be851bc6c062b478a1efc68e31a6bb2c8cff6d1b19b9bbd61646f052c",
+    "scripts/visuals/round_presentation.gd": "f619c950e0137cf6d3a0e45e845a46a840ba312ee4c61932655f7b63774f9d00",
+    "scripts/visuals/round_presentation.gd.uid": "e1eb04daf4e985f3e636d67ba422359a8e0ebe45849eb9e878cd46d025436da8",
+    "scripts/visuals/signage_finish.gd": "74911352f802d7dd08c41725a5346c9b6287684d619ca9674f4cd69639c4f4a0",
+    "scripts/visuals/signage_finish.gd.uid": "65bf4094c33b1bda78d65cc4ce7377b03d15367b4de65e21eb8bf1ceeb5ba0ba",
+    "scripts/visuals/visual_director.gd": "65d0f500edc540291be852bfaf9585a3dce648114df1ef1f9e80f88270ae2eb5",
+    "scripts/visuals/visual_director.gd.uid": "b06f99f8e95c8b658b33be26f0cadb2f326a2b397b3fb037bc44f54493e2bf5e",
+    "scenes/bootstrap/Bootstrap.tscn": "9841f0d56f89e92ad6bc598c419110529ed5045650847a04dc80f2b88d749957",
+    "scenes/court/Layout.tscn": "9b5c47edc2da0b152b43c4db1eabdb3d3261c3d36e163fce3a9b29f8fb5051d2",
+    "scenes/court/MarigoldCourt.tscn": "2a76c042cce66c3ed5c2cba1098bfe142ed8b2bda83674c8bbbe8eba94a3e2b0",
+    "scenes/memory/RememberingCourt.tscn": "66c2343b1240138cabc275fdb2ab160b3ebe1f726ae3028a7f0179910f69e601",
+    "scenes/player/Player.tscn": "3d72b5ce3d3ad3ece307868eb596f1690c9ed6b5e09d73680ca973563517761e",
+    "scenes/slice/Reception.tscn": "873b5a2557dbfc1fede4ad9bf6504d50be745c570dd88ffb834a04354fe25301",
+    "scenes/slice/SliceComplete.tscn": "6dd5a0e650aefd36d409c04e188ac9c1dabe1c6a2bf20da296e64d94307eb48c",
+    "scenes/threat/Round.tscn": "762dab20f0b4bbcb09ce49ba81c05ab60d720e1db8513ba95084def59900cf0e",
+    "scenes/threat/ThreatCourt.tscn": "66e705f99500c98a9048d4966ba082eda568f4dee4c8734c44850b13820e2c91",
+    "docs/narrative/CHARACTER_DESIGN.md": "e3645db9ff8f25712d38b4ce313b602f4264ceb538d8797341acd37d68d4868f",
+    "docs/narrative/DIALOGUE_DESIGN.md": "f0bdb5c5f35c31fa07e3ae07b6eea53e7f5878122b447de08867f3055f824276",
+    "docs/narrative/MYSTERY_AND_CLUE_MAP.md": "c34f77fa1e2505be09d47668ad88a22ee99fe3388ec4433ff5b73b3043cc6c0c",
+    "docs/narrative/NARRATIVE_TIMELINE.md": "cd7d588e6e8abbe81b3b04720cd3086c97151693d1dc4a106ff5d756feb7271d",
+    "docs/narrative/STORY_BIBLE.md": "047f155d9ce972770ac2ab7bf98294ef0e8011d99a69516d11ab7c54e7197aa9",
+    "assets/art/family_2007.png": "8241de12404107a203c14678c63e7b3a3ea7e2337cf9053d3409c7532d055d9e",
+    "assets/art/family_2007.png.import": "209d580ee575482334b286835b8784ca46d290684f7183174af7864dfcec0033",
+    "assets/art/README.md": "bbbdd4deb0057e36368544d0a03f422b92b716efe9e701cfd09a567a7b18fa6b",
+    "assets/art/staff_2008.png": "1f568057ee9a4db2e59f05604bd8bc0da68620d8def39f41c60df56bd5270ff1",
+    "assets/art/staff_2008.png.import": "0619cbb7b1cdf9e832f3cae24827000adc9c7191c1518036ffd73af1c40d42fe",
+    "assets/audio/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/materials/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/materials/cloth.png": "f5e9ddab52d42d4050da556d39e4dbee120867c4fed5a5e9b0c6beaf78e25f65",
+    "assets/materials/cloth.png.import": "7cc6a790c2823e88684d68ce576077076dee7e8d4ebbd23356ebe48c29ded743",
+    "assets/materials/cloth_normal.png": "f33144199b013cb2825b3f4905ba33b9f092210aeea1e7f0a9e6328d929dd7d3",
+    "assets/materials/cloth_normal.png.import": "23a62a42046d960acc6ad240e2c661721faff0ddeecd69d69ca372b57bd96ac0",
+    "assets/materials/metal.png": "27b016ee7fdee01612acbf55880ba063fce2e63f20b7547858fe3f6d302daccb",
+    "assets/materials/metal.png.import": "5f45e13f479294911179f8dd0df6b43907a72424130a8bf7253e620a04498cde",
+    "assets/materials/metal_normal.png": "2fbd7cdae4e11ff1fd674f74f9901fef8ea01816afcb752c9fe1abd8db225db2",
+    "assets/materials/metal_normal.png.import": "f58876ec9b7964e2aef1fde44789baca3eb187425c864141733dea9e20e84f0d",
+    "assets/materials/plaster.png": "d8e9bcf53069cd4f0358cf608033a1365ad14c39ace02073537cdcf6a7f47167",
+    "assets/materials/plaster.png.import": "ea33fb77721b4e136678fd23ac6a76ad1a81600511eb6315b8461716de1a4668",
+    "assets/materials/plaster_normal.png": "e125f113bfeb6ef749d48334629b6447bac029a5381d5a1e61ee23a78c755d75",
+    "assets/materials/plaster_normal.png.import": "fb94a752a784aecf10a02c059b07b1a3534ab8b44fea53f486179c37f373226b",
+    "assets/materials/README.md": "20ba78ceec893691748543253954edb0bc5920f2a1e8dfddcefc6235f236d85b",
+    "assets/materials/terrazzo.png": "80f007dad65c3461822a424cb1d55a775b4f6a8b7dea6be0852fad04ca1b1915",
+    "assets/materials/terrazzo.png.import": "72b5da5da8801c30d037f17fc9808df001161df023f7adea62c9647149f42ac5",
+    "assets/materials/terrazzo_normal.png": "74d34efd8ee6e1e34cafcf24221a5135e640362b65fa090c03ddd7496e43d975",
+    "assets/materials/terrazzo_normal.png.import": "c8d53629e93d657286ec8a66764476314386858a883fb19ac4663b103ad7d77f",
+    "assets/materials/timber.png": "01689eb5f382d7b1278ef92bf723479c0f97cf9901b55d96332e30b0045adcbe",
+    "assets/materials/timber.png.import": "ecbd5e0a23561a7c3d7dc14f57406b6414b8be8386deb9938ca484627398da28",
+    "assets/materials/timber_normal.png": "c414c6661831c1063f353ce36197b9d021127a561a2a2cec352c506244e2347c",
+    "assets/materials/timber_normal.png.import": "614904a4077596718b55d973c9c3b743814880f2279d47d22d947cdd967a9043",
+    "assets/models/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/textures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/ui/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/ui/tara_drawing.svg": "bf67142444aa57c4efc057648021652dd21b9676c34b43362dbdd4c4fb4781d0",
+    "assets/ui/tara_drawing.svg.import": "802a8c260de1ba1fc5e33f7e0d0072b9301f824d17ee69ae26ebb4b7ce435d47",
+    "assets/audio/atmosphere/annex.wav": "e2402a5c053eb040507195ceedab31d2a6da9fa27f38c06bf097e7be88fdb0a1",
+    "assets/audio/atmosphere/annex.wav.import": "f492482a5e3ea5721bf632732d7af620b104004be416bafd6cc59c157e49f334",
+    "assets/audio/atmosphere/apartment.wav": "9305993db7d94bb9b7440ab481dadab989aa6d0e86b850f465d52f5537cf93ac",
+    "assets/audio/atmosphere/apartment.wav.import": "c7d74e1638c6498389ab1a23ad5000c4751de5c853304ce8a31559a77f7f160f",
+    "assets/audio/atmosphere/corridor.wav": "4d4d63175331c8b21d2dbdbcfaaf0ea7a0a8e286e4eea8d3f05ea6a7fbb167e0",
+    "assets/audio/atmosphere/corridor.wav.import": "68d77ffbb060cbffaf22b33cd9a0896e9ec45e583f53eecedccea50d1a8b239a",
+    "assets/audio/atmosphere/creak.wav": "efae86e4bacba9900a13eb041af45f2ec4f2636436e4df506deb450c52d10e11",
+    "assets/audio/atmosphere/creak.wav.import": "398443e8fe5595ee2f6ffbd69b23b8e2669b91f0a6c253ef962ef8bb1fd3277a",
+    "assets/audio/atmosphere/generator.wav": "e641a36a2bec37af109747a1f4649f7575f206f56719b3c6a7999208837ef160",
+    "assets/audio/atmosphere/generator.wav.import": "473cd261bee80e280666648acdc4eb23e91b5ce02451c04a74c7d045d2dcd82a",
+    "assets/audio/atmosphere/interruption.wav": "a7cb81501668de460ea6bea991fa70d8c1698215c002479726b6f81e799a7db0",
+    "assets/audio/atmosphere/interruption.wav.import": "e33c1e4405809bf7b308233792d8532738afad8545ecb1e36d0cf638541dfe2b",
+    "assets/audio/atmosphere/knock.wav": "7d9a2a30b9a5332c7eb720ce716d383872c60bfcda6b288e5e2ecc442d7e3f2c",
+    "assets/audio/atmosphere/knock.wav.import": "54f9c0e45e00eff372b6e52995b2492fb101c3cea6165bfe4840db36a0ca2306",
+    "assets/audio/atmosphere/maintenance.wav": "3e34e6f439ef4b3c69017a0a04b20bf791d5830bdff0c76c835a293db4aa9d0c",
+    "assets/audio/atmosphere/maintenance.wav.import": "d4e2539f5026a3554a2bd98e5a1a0a4e2fb2b24b0f74e228ac8224e9fb47d581",
+    "assets/audio/atmosphere/pipe.wav": "dcd347c5a3a3d66789c18dc2cd513a1c65dd06e7e1e41a86f7cc51975b59fafd",
+    "assets/audio/atmosphere/pipe.wav.import": "e91357a2cebcc033be5fd865694caeac3cfb529f2811934ade319067c01e110d",
+    "assets/audio/atmosphere/README.md": "17febdc13bdec91713cb04e39d940797e5a75ab89878258a9b23f1a162849ee4",
+    "assets/audio/atmosphere/reception.wav": "325e856f91d4c26a7aca2a4f4ac617d0fb5f1f36338d741f3e22fe758031d422",
+    "assets/audio/atmosphere/reception.wav.import": "26a99bc2fc902a89dc97481038d2ef47b6e61c4a424d878d889b944678736a54",
+    "assets/audio/atmosphere/shift.wav": "745ce368d45e2970ae53515a6dddec9e8a8b1fe911da403bc1889ae4f7b91089",
+    "assets/audio/atmosphere/shift.wav.import": "0f87816117aec999db00fbec07a0b15ce4c5bdb790d1812e28d71c0fff224b95",
+    "assets/audio/atmosphere/soft_step.wav": "aa489969f128e89ff264a83d0b5fad8ea632728e664f4a8c87f82b9792d34ac3",
+    "assets/audio/atmosphere/soft_step.wav.import": "f1f9797e16440b81ec4fad00b88ecf058ad0b0f9d8dee23f4caee5e227b05080",
+    "assets/audio/atmosphere/wind.wav": "0118146ddbd883feea87665f98e233f1dbf5a9f9f9ee9a1819069a5f2565f631",
+    "assets/audio/atmosphere/wind.wav.import": "e4a12576c291f1eefd1c2c075d61f05ec6ea5aba2f369d6af9dfd7d049e949e3",
+    "assets/audio/finale/dawn.wav": "131876218b593edfd751683ac5928598fc60b88ac9cb5ba6f021d631d19faef7",
+    "assets/audio/finale/dawn.wav.import": "27524aa8942f8c30495bec49132502325c6133a3a8f9cfab7feee94e49ac4baa",
+    "assets/audio/finale/README.md": "a23250859e76c26bb613126f3c740f35144ed0538c87ac29443f1633b6dcdb10",
+    "assets/audio/slice/bell_motor.wav": "04fe9873f306b2d057efe0dc464c6008f2002bba8538272dcce4d5f67dd0bcae",
+    "assets/audio/slice/bell_motor.wav.import": "6cad9f8380794b1048689a981e0dc539863e07abfcdf9b859d878c8334e1c70a",
+    "assets/audio/slice/crank.wav": "c9b8924637d35d23473ee951dfef6f670a8cd5aba22f8009bcbfec35d5c284ec",
+    "assets/audio/slice/crank.wav.import": "c281691786381af0554adde675fb21905e9cc0206c8994995d5617c1c2526cde",
+    "assets/audio/slice/door.wav": "97941c6f40bbaf916bf8c464d7175a99d2a6f7417bf5635da1b85b9c5c96e1f0",
+    "assets/audio/slice/door.wav.import": "ac8975aad0a8079d7b9a2dbaadacb34c341a55b4affef9cfb70f7c4d5eeb5588",
+    "assets/audio/slice/roomtone.wav": "8a3944b05a23f170977f527ad10226a98b24495926592a59a0362022171149ec",
+    "assets/audio/slice/roomtone.wav.import": "d4e95b0469317233cf251ecabaeb7586396c8992c520a68ea09de919920cfd8e",
+    "assets/audio/threat/attack.wav": "b07daaab36a99cde6f64e6bc898516cacc51e6681175972d855d5cbd1f067c42",
+    "assets/audio/threat/attack.wav.import": "1c0f36855271bd5811135657ed85da3e6d3d51731977f2ee1cacf96d05980ec1",
+    "assets/audio/threat/cooldown.wav": "30b833e2c42825bbf59f56c49f5206c0f40cf426ff230dbc03570da7b5c72e4b",
+    "assets/audio/threat/cooldown.wav.import": "a5c02f1a4ed673fd913f28fae3178421ce2998b6dde17390e8c111286d6c7ce3",
+    "assets/audio/threat/investigating.wav": "1f0d001d2da6a4358a4c72cd25766ece6520333ace3744a2ebdce4a847d8a89d",
+    "assets/audio/threat/investigating.wav.import": "93514941589d80b9e8bf5504dbf2d25908b247c55df18de10fd3fc547ee38e95",
+    "assets/audio/threat/listening.wav": "c41a18ac2e28fd04d3700296ad5b5f8a3f40e278215234b6b2b450e42a3c43ac",
+    "assets/audio/threat/listening.wav.import": "e3ffe89e45c1a44c8a4583eb60c8d37b1f80b7c2ab8a92fe8c934c6a41e8c88e",
+    "assets/audio/threat/lost.wav": "260402a746fbef06023fb34e8da96b0caf2cfe5b91fc93d7a378ed286806b4f6",
+    "assets/audio/threat/lost.wav.import": "6b610924e6b1edf3f992b11981e841438ce40b2093246c80568df5731eeac4f1",
+    "assets/audio/threat/pursuing.wav": "015dda992021a258a1011e22914b744edd8cb8bf8851658761465e05e48fa44e",
+    "assets/audio/threat/pursuing.wav.import": "d72229cbf9df35b90a67789ddbc8277f6dad37db65304b386a35db7680c3c7de",
+    "assets/audio/threat/README.md": "ff2b275e7e7aeb8a129dca5a77f7c42fa485e3fa4d19900c3fed2a191c216b35",
+    "assets/audio/threat/searching.wav": "d39f2ef9f8180cab9dac14b723a816ee89ead79f3194853b640addb05187dc02",
+    "assets/audio/threat/searching.wav.import": "e170682ffbf1ad02c3451b752ba244d8611ffa51ccc16a4064d3fe727b4a1452",
+    "assets/audio/threat/step.wav": "54ab7d2618aff88eb6701fd09caaa288960285fc10c65b7906f25c8bdfa112e5",
+    "assets/audio/threat/step.wav.import": "c0aa6b3497375bd9cb33a8e81ba5e607ad2e997ba9ab63c0c55b8e79e2429892"
+  },
+  "logs": {
+    "atmosphere_runtime.log": {
+      "results": [
+        [
+          "ATMOSPHERE_QA_RESULT",
+          "55",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "court_runtime.log": {
+      "results": [
+        [
+          "COURT_QA_RESULT",
+          "69",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "export-pack.log": {
+      "results": [],
+      "script_errors": 0
+    },
+    "final-atmosphere_runtime.log": {
+      "results": [
+        [
+          "ATMOSPHERE_QA_RESULT",
+          "55",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "final-finale_progression.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "136",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "final-visual_runtime.log": {
+      "results": [
+        [
+          "VISUAL_QA_RESULT",
+          "94",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "finale-controls-blocked.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "135",
+          "14"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "finale-initial.log": {
+      "results": [],
+      "script_errors": 2
+    },
+    "finale.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "135",
+          "1"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "finale_progression.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "136",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "import.log": {
+      "results": [],
+      "script_errors": 0
+    },
+    "memory_runtime.log": {
+      "results": [
+        [
+          "MEMORY_QA_RESULT",
+          "128",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "native-finale.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "136",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "pack.log": {
+      "results": [
+        [
+          "PHASE8_PACK_RESULT",
+          "25",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "polish_runtime.log": {
+      "results": [
+        [
+          "POLISH_QA_RESULT",
+          "22",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "private-finale.log": {
+      "results": [
+        [
+          "FINALE_PROGRESSION_RESULT",
+          "132",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "slice_runtime.log": {
+      "results": [
+        [
+          "SLICE_QA_RESULT",
+          "45",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "threat_progression.log": {
+      "results": [
+        [
+          "THREAT_PROGRESSION_RESULT",
+          "88",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "threat_runtime.log": {
+      "results": [
+        [
+          "THREAT_QA_RESULT",
+          "77",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    },
+    "visual_runtime.log": {
+      "results": [
+        [
+          "VISUAL_QA_RESULT",
+          "94",
+          "0"
+        ]
+      ],
+      "script_errors": 0
+    }
+  }
+}

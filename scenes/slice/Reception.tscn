@@ -1,0 +1,634 @@
+[gd_scene load_steps=81 format=3]
+[ext_resource type="Script" path="res://scripts/systems/slice_flow.gd" id="flow"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/interaction/evidence.gd" id="item"]
+[ext_resource type="Script" path="res://scripts/interaction/door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/systems/checkpoint.gd" id="save"]
+[ext_resource type="Script" path="res://scripts/ui/slice_hud.gd" id="hud"]
+[ext_resource type="AudioStream" path="res://assets/audio/slice/bell_motor.wav" id="bell_motor"]
+[ext_resource type="AudioStream" path="res://assets/audio/slice/crank.wav" id="crank"]
+[ext_resource type="AudioStream" path="res://assets/audio/slice/door.wav" id="audio_door"]
+[ext_resource type="AudioStream" path="res://assets/audio/slice/roomtone.wav" id="roomtone"]
+[ext_resource type="Texture2D" path="res://assets/ui/tara_drawing.svg" id="drawing_art"]
+[sub_resource type="StandardMaterial3D" id="plaster"]
+albedo_color = Color(0.22,0.29,0.28,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.2,0.115,0.065,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.16,0.18,0.17,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.63,0.44,0.17,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.82,0.77,0.61,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.035,0.06,0.065,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.09,0.17,0.16,1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="mb1"]
+size = Vector3(10, 0.3, 10)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="sb1"]
+size = Vector3(10, 0.3, 10)
+
+[sub_resource type="BoxMesh" id="mb2"]
+size = Vector3(10, 0.2, 10)
+material = SubResource("dark")
+
+[sub_resource type="BoxShape3D" id="sb2"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxMesh" id="mb3"]
+size = Vector3(0.2, 3.2, 10)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb3"]
+size = Vector3(0.2, 3.2, 10)
+
+[sub_resource type="BoxMesh" id="mb4"]
+size = Vector3(0.2, 3.2, 10)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb4"]
+size = Vector3(0.2, 3.2, 10)
+
+[sub_resource type="BoxMesh" id="mb5"]
+size = Vector3(10, 3.2, 0.2)
+material = SubResource("trim")
+
+[sub_resource type="BoxShape3D" id="sb5"]
+size = Vector3(10, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mb6"]
+size = Vector3(3.8, 3.2, 0.2)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb6"]
+size = Vector3(3.8, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mb7"]
+size = Vector3(3.8, 3.2, 0.2)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb7"]
+size = Vector3(3.8, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mb8"]
+size = Vector3(2.4, 0.6, 0.3)
+material = SubResource("trim")
+
+[sub_resource type="BoxShape3D" id="sb8"]
+size = Vector3(2.4, 0.6, 0.3)
+
+[sub_resource type="BoxMesh" id="mb9"]
+size = Vector3(0.08, 1.1, 9.8)
+material = SubResource("trim")
+
+[sub_resource type="BoxShape3D" id="sb9"]
+size = Vector3(0.08, 1.1, 9.8)
+
+[sub_resource type="BoxMesh" id="mb10"]
+size = Vector3(0.08, 1.1, 9.8)
+material = SubResource("trim")
+
+[sub_resource type="BoxShape3D" id="sb10"]
+size = Vector3(0.08, 1.1, 9.8)
+
+[sub_resource type="BoxMesh" id="mb11"]
+size = Vector3(4, 1, 1.1)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb11"]
+size = Vector3(4, 1, 1.1)
+
+[sub_resource type="BoxMesh" id="mb12"]
+size = Vector3(4.2, 0.1, 1.3)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb12"]
+size = Vector3(4.2, 0.1, 1.3)
+
+[sub_resource type="BoxMesh" id="mb13"]
+size = Vector3(3.9, 0.08, 0.06)
+material = SubResource("brass")
+
+[sub_resource type="BoxShape3D" id="sb13"]
+size = Vector3(3.9, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="mb14"]
+size = Vector3(1.15, 0.08, 0.8)
+material = SubResource("dark")
+
+[sub_resource type="BoxShape3D" id="sb14"]
+size = Vector3(1.15, 0.08, 0.8)
+
+[sub_resource type="BoxMesh" id="mb15"]
+size = Vector3(0.12, 1.5, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb15"]
+size = Vector3(0.12, 1.5, 2)
+
+[sub_resource type="BoxMesh" id="mb16"]
+size = Vector3(1, 0.9, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb16"]
+size = Vector3(1, 0.9, 2)
+
+[sub_resource type="BoxMesh" id="mb17"]
+size = Vector3(1, 0.9, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb17"]
+size = Vector3(1, 0.9, 2)
+
+[sub_resource type="BoxMesh" id="mb18"]
+size = Vector3(3, 0.3, 12)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="sb18"]
+size = Vector3(3, 0.3, 12)
+
+[sub_resource type="BoxMesh" id="mb19"]
+size = Vector3(3, 0.2, 12)
+material = SubResource("dark")
+
+[sub_resource type="BoxShape3D" id="sb19"]
+size = Vector3(3, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="mb20"]
+size = Vector3(0.2, 3.2, 12)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb20"]
+size = Vector3(0.2, 3.2, 12)
+
+[sub_resource type="BoxMesh" id="mb21"]
+size = Vector3(0.08, 0.08, 11.5)
+material = SubResource("brass")
+
+[sub_resource type="BoxMesh" id="mb22"]
+size = Vector3(0.2, 3.2, 12)
+material = SubResource("plaster")
+
+[sub_resource type="BoxShape3D" id="sb22"]
+size = Vector3(0.2, 3.2, 12)
+
+[sub_resource type="BoxMesh" id="mb23"]
+size = Vector3(0.08, 0.08, 11.5)
+material = SubResource("brass")
+
+[sub_resource type="BoxMesh" id="mb24"]
+size = Vector3(3, 3.2, 0.2)
+material = SubResource("trim")
+
+[sub_resource type="BoxShape3D" id="sb24"]
+size = Vector3(3, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mb25"]
+size = Vector3(0.06, 2.4, 1.25)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb25"]
+size = Vector3(0.06, 2.4, 1.25)
+
+[sub_resource type="BoxMesh" id="mb26"]
+size = Vector3(0.06, 2.4, 1.25)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="sb26"]
+size = Vector3(0.06, 2.4, 1.25)
+
+[sub_resource type="BoxMesh" id="mb27"]
+size = Vector3(0.6, 0.1, 0.35)
+material = SubResource("paper")
+
+[sub_resource type="BoxMesh" id="mb28"]
+size = Vector3(0.6, 0.1, 0.35)
+material = SubResource("paper")
+
+[sub_resource type="BoxMesh" id="mb29"]
+size = Vector3(0.6, 0.1, 0.35)
+material = SubResource("paper")
+
+[sub_resource type="BoxMesh" id="mb30"]
+size = Vector3(0.6, 0.1, 0.35)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="e31"]
+size = Vector3(0.55, 0.22, 0.28)
+
+[sub_resource type="BoxMesh" id="mb32"]
+size = Vector3(0.55, 0.22, 0.28)
+material = SubResource("brass")
+
+[sub_resource type="BoxShape3D" id="e33"]
+size = Vector3(0.85, 0.1, 0.6)
+
+[sub_resource type="BoxMesh" id="mb34"]
+size = Vector3(0.85, 0.1, 0.6)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="e35"]
+size = Vector3(0.15, 1.4, 1.9)
+
+[sub_resource type="BoxMesh" id="door_mesh"]
+size = Vector3(2.25,2.7,0.14)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="door_shape"]
+size = Vector3(2.25,2.7,0.14)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(2.8,2,1)
+
+[sub_resource type="StandardMaterial3D" id="drawing_mat"]
+albedo_texture = ExtResource("drawing_art")
+shading_mode = 0
+[sub_resource type="QuadMesh" id="drawing_mesh"]
+size = Vector2(0.83,0.43)
+material = SubResource("drawing_mat")
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03,0.045,0.05,1)
+ambient_light_source = 3
+ambient_light_color = Color(0.35,0.45,0.5,1)
+ambient_light_energy = 0.4
+tonemap_mode = 0
+[node name="Reception" type="Node3D"]
+script = ExtResource("flow")
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0,0.05,3.5)
+[node name="Checkpoint" type="Node" parent="."]
+script = ExtResource("save")
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="ReceptionFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, 0)
+[node name="Mesh" type="MeshInstance3D" parent="ReceptionFloor"]
+mesh = SubResource("mb1")
+[node name="Shape" type="CollisionShape3D" parent="ReceptionFloor"]
+shape = SubResource("sb1")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.3, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("mb2")
+[node name="Shape" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("sb2")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-5, 1.6, 0)
+[node name="Mesh" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("mb3")
+[node name="Shape" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("sb3")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.6, 0)
+[node name="Mesh" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("mb4")
+[node name="Shape" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("sb4")
+
+[node name="EntryWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, 5)
+[node name="Mesh" type="MeshInstance3D" parent="EntryWall"]
+mesh = SubResource("mb5")
+[node name="Shape" type="CollisionShape3D" parent="EntryWall"]
+shape = SubResource("sb5")
+
+[node name="NorthWall5" type="StaticBody3D" parent="."]
+position = Vector3(-3.1, 1.6, -5)
+[node name="Mesh" type="MeshInstance3D" parent="NorthWall5"]
+mesh = SubResource("mb6")
+[node name="Shape" type="CollisionShape3D" parent="NorthWall5"]
+shape = SubResource("sb6")
+
+[node name="NorthWall6" type="StaticBody3D" parent="."]
+position = Vector3(3.1, 1.6, -5)
+[node name="Mesh" type="MeshInstance3D" parent="NorthWall6"]
+mesh = SubResource("mb7")
+[node name="Shape" type="CollisionShape3D" parent="NorthWall6"]
+shape = SubResource("sb7")
+
+[node name="DoorLintel" type="StaticBody3D" parent="."]
+position = Vector3(0, 3, -5)
+[node name="Mesh" type="MeshInstance3D" parent="DoorLintel"]
+mesh = SubResource("mb8")
+[node name="Shape" type="CollisionShape3D" parent="DoorLintel"]
+shape = SubResource("sb8")
+
+[node name="Wainscot8" type="StaticBody3D" parent="."]
+position = Vector3(-4.82, 0.55, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Wainscot8"]
+mesh = SubResource("mb9")
+[node name="Shape" type="CollisionShape3D" parent="Wainscot8"]
+shape = SubResource("sb9")
+
+[node name="Wainscot9" type="StaticBody3D" parent="."]
+position = Vector3(4.82, 0.55, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Wainscot9"]
+mesh = SubResource("mb10")
+[node name="Shape" type="CollisionShape3D" parent="Wainscot9"]
+shape = SubResource("sb10")
+
+[node name="Desk" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.5, -1.6)
+[node name="Mesh" type="MeshInstance3D" parent="Desk"]
+mesh = SubResource("mb11")
+[node name="Shape" type="CollisionShape3D" parent="Desk"]
+shape = SubResource("sb11")
+
+[node name="Counter" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.04, -1.6)
+[node name="Mesh" type="MeshInstance3D" parent="Counter"]
+mesh = SubResource("mb12")
+[node name="Shape" type="CollisionShape3D" parent="Counter"]
+shape = SubResource("sb12")
+
+[node name="DeskTrim" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.78, -0.93)
+[node name="Mesh" type="MeshInstance3D" parent="DeskTrim"]
+mesh = SubResource("mb13")
+[node name="Shape" type="CollisionShape3D" parent="DeskTrim"]
+shape = SubResource("sb13")
+
+[node name="Tray" type="StaticBody3D" parent="."]
+position = Vector3(1.05, 1.12, -1.4)
+[node name="Mesh" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("mb14")
+[node name="Shape" type="CollisionShape3D" parent="Tray"]
+shape = SubResource("sb14")
+
+[node name="BoardBack" type="StaticBody3D" parent="."]
+position = Vector3(-4.8, 1.65, -1)
+[node name="Mesh" type="MeshInstance3D" parent="BoardBack"]
+mesh = SubResource("mb15")
+[node name="Shape" type="CollisionShape3D" parent="BoardBack"]
+shape = SubResource("sb15")
+
+[node name="BoardText" type="Label3D" parent="."]
+position = Vector3(-4.7, 1.7, -1)
+rotation_degrees = Vector3(0, 90, 0)
+text = "PREMISES REGISTER\n101  /  RESIDENTIAL\n102  /  STORAGE\nWEST STRIP  /  STORAGE"
+font_size = 28
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="DeskSign" type="Label3D" parent="."]
+position = Vector3(2.9, 2.0, -4.86)
+rotation_degrees = Vector3(0, 0, 0)
+text = "MARIGOLD COURT\nRECEPTION"
+font_size = 32
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="TraySign" type="Label3D" parent="."]
+position = Vector3(1.05, 1.36, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+text = "RETRIEVAL / RENT TRAY"
+font_size = 18
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="EntrySign" type="Label3D" parent="."]
+position = Vector3(0, 1.6, 4.85)
+rotation_degrees = Vector3(0, 180, 0)
+text = "INSPECTION CIRCUIT ACTIVE\nENTRY SHUTTER SECURED"
+font_size = 28
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="Bench15" type="StaticBody3D" parent="."]
+position = Vector3(-3.8, 0.45, 2)
+[node name="Mesh" type="MeshInstance3D" parent="Bench15"]
+mesh = SubResource("mb16")
+[node name="Shape" type="CollisionShape3D" parent="Bench15"]
+shape = SubResource("sb16")
+
+[node name="Bench16" type="StaticBody3D" parent="."]
+position = Vector3(3.8, 0.45, 2)
+[node name="Mesh" type="MeshInstance3D" parent="Bench16"]
+mesh = SubResource("mb17")
+[node name="Shape" type="CollisionShape3D" parent="Bench16"]
+shape = SubResource("sb17")
+
+[node name="CorridorFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, -11)
+[node name="Mesh" type="MeshInstance3D" parent="CorridorFloor"]
+mesh = SubResource("mb18")
+[node name="Shape" type="CollisionShape3D" parent="CorridorFloor"]
+shape = SubResource("sb18")
+
+[node name="CorridorCeiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.3, -11)
+[node name="Mesh" type="MeshInstance3D" parent="CorridorCeiling"]
+mesh = SubResource("mb19")
+[node name="Shape" type="CollisionShape3D" parent="CorridorCeiling"]
+shape = SubResource("sb19")
+
+[node name="CorridorWall19" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 1.6, -11)
+[node name="Mesh" type="MeshInstance3D" parent="CorridorWall19"]
+mesh = SubResource("mb20")
+[node name="Shape" type="CollisionShape3D" parent="CorridorWall19"]
+shape = SubResource("sb20")
+
+[node name="Handrail20" type="MeshInstance3D" parent="."]
+position = Vector3(-1.4560000000000002, 0.95, -11)
+mesh = SubResource("mb21")
+
+[node name="CorridorWall21" type="StaticBody3D" parent="."]
+position = Vector3(1.6, 1.6, -11)
+[node name="Mesh" type="MeshInstance3D" parent="CorridorWall21"]
+mesh = SubResource("mb22")
+[node name="Shape" type="CollisionShape3D" parent="CorridorWall21"]
+shape = SubResource("sb22")
+
+[node name="Handrail22" type="MeshInstance3D" parent="."]
+position = Vector3(1.4560000000000002, 0.95, -11)
+mesh = SubResource("mb23")
+
+[node name="EndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, -17)
+[node name="Mesh" type="MeshInstance3D" parent="EndWall"]
+mesh = SubResource("mb24")
+[node name="Shape" type="CollisionShape3D" parent="EndWall"]
+shape = SubResource("sb24")
+
+[node name="CorridorSign" type="Label3D" parent="."]
+position = Vector3(0, 2, -16.85)
+rotation_degrees = Vector3(0, 0, 0)
+text = "WEST SERVICE\nFOLLOW HANDRAIL"
+font_size = 36
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="ClosedApartment24" type="StaticBody3D" parent="."]
+position = Vector3(1.48, 1.2, -8)
+[node name="Mesh" type="MeshInstance3D" parent="ClosedApartment24"]
+mesh = SubResource("mb25")
+[node name="Shape" type="CollisionShape3D" parent="ClosedApartment24"]
+shape = SubResource("sb25")
+
+[node name="Number25" type="Label3D" parent="."]
+position = Vector3(1.4, 1.8, -8)
+rotation_degrees = Vector3(0, -90, 0)
+text = "101"
+font_size = 25
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="ClosedApartment25" type="StaticBody3D" parent="."]
+position = Vector3(1.48, 1.2, -12)
+[node name="Mesh" type="MeshInstance3D" parent="ClosedApartment25"]
+mesh = SubResource("mb26")
+[node name="Shape" type="CollisionShape3D" parent="ClosedApartment25"]
+shape = SubResource("sb26")
+
+[node name="Number26" type="Label3D" parent="."]
+position = Vector3(1.4, 1.8, -12)
+rotation_degrees = Vector3(0, -90, 0)
+text = "SERVICE"
+font_size = 25
+pixel_size = 0.008
+modulate = Color(0.9,0.82,0.61,1)
+outline_size = 4
+
+[node name="ReceptionLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.7, 0)
+light_color = Color(1,0.76,0.46,1)
+light_energy = 2.4
+omni_range = 7.0
+
+[node name="ReceptionLightFixture" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.08, 0)
+mesh = SubResource("mb27")
+
+[node name="DeskLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.8, -3)
+light_color = Color(1,0.76,0.46,1)
+light_energy = 1.2
+omni_range = 7.0
+
+[node name="DeskLightFixture" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.08, -3)
+mesh = SubResource("mb28")
+
+[node name="CorridorLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.7, -9)
+light_color = Color(1,0.76,0.46,1)
+light_energy = 1.2
+omni_range = 7.0
+
+[node name="CorridorLightFixture" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.08, -9)
+mesh = SubResource("mb29")
+
+[node name="FarLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.7, -14)
+light_color = Color(1,0.76,0.46,1)
+light_energy = 0.8
+omni_range = 7.0
+
+[node name="FarLightFixture" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.08, -14)
+mesh = SubResource("mb30")
+
+[node name="TorchPickup" type="StaticBody3D" parent="."]
+position = Vector3(-1.1, 1.2, -1.35)
+script = ExtResource("item")
+evidence_id = "torch"
+caption = "Take wind-up torch"
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TorchPickup"]
+shape = SubResource("e31")
+
+[node name="Model" type="MeshInstance3D" parent="TorchPickup"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("mb32")
+
+[node name="Drawing" type="StaticBody3D" parent="."]
+position = Vector3(1.05, 1.2, -1.35)
+script = ExtResource("item")
+evidence_id = "drawing"
+caption = "Inspect Tara's drawing"
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Drawing"]
+shape = SubResource("e33")
+
+[node name="Model" type="MeshInstance3D" parent="Drawing"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("mb34")
+
+[node name="BoardTarget" type="StaticBody3D" parent="."]
+position = Vector3(-4.65, 1.65, -1)
+script = ExtResource("item")
+evidence_id = "board"
+caption = "Inspect premises register"
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoardTarget"]
+shape = SubResource("e35")
+
+[node name="CorridorDoor" type="AnimatableBody3D" parent="."]
+position = Vector3(-1.125,0,-4.9)
+sync_to_physics = false
+script = ExtResource("door")
+open_angle = 90.0
+[node name="Mesh" type="MeshInstance3D" parent="CorridorDoor"]
+position = Vector3(1.125,1.35,0)
+mesh = SubResource("door_mesh")
+[node name="Shape" type="CollisionShape3D" parent="CorridorDoor"]
+position = Vector3(1.125,1.35,0)
+shape = SubResource("door_shape")
+
+[node name="Exit" type="Area3D" parent="."]
+position = Vector3(0,1,-14)
+[node name="Shape" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("exit_shape")
+
+[node name="WarningAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("bell_motor")
+volume_db = -6.0
+autoplay = false
+
+[node name="CrankAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("crank")
+volume_db = -6.0
+autoplay = false
+
+[node name="DoorAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_door")
+volume_db = -6.0
+autoplay = false
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("roomtone")
+volume_db = -6.0
+autoplay = true
+
+[node name="PrintedSheet" type="MeshInstance3D" parent="Drawing"]
+position = Vector3(0,0.056,0)
+rotation_degrees = Vector3(-90,0,0)
+mesh = SubResource("drawing_mesh")

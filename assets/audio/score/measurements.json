@@ -1,0 +1,23 @@
+{
+  "drone": {
+    "seconds": 31,
+    "peak": 7952,
+    "rms": 2162.1864255344103,
+    "wrap_step": 103,
+    "bytes": 1367144
+  },
+  "metal": {
+    "seconds": 37,
+    "peak": 5936,
+    "rms": 857.6613543918045,
+    "wrap_step": 5,
+    "bytes": 1631744
+  },
+  "pressure": {
+    "seconds": 41,
+    "peak": 8366,
+    "rms": 1187.142536678033,
+    "wrap_step": 178,
+    "bytes": 1808144
+  }
+}

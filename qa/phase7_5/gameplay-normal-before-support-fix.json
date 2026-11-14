@@ -1,0 +1,309 @@
+{
+	"automated_input": true,
+	"bookmarks": [
+		{
+			"elapsed_s": 6.018714,
+			"mark": "drawing-a"
+		},
+		{
+			"elapsed_s": 11.965184,
+			"mark": "first-sighting"
+		},
+		{
+			"elapsed_s": 32.915409,
+			"mark": "safe-annex"
+		},
+		{
+			"elapsed_s": 62.732465,
+			"mark": "maintenance-boundary"
+		},
+		{
+			"elapsed_s": 71.233622,
+			"mark": "drawing-c"
+		}
+	],
+	"completed": true,
+	"cpu": "AMD Ryzen 5 7235HS",
+	"discarded_no_world_frames": 725,
+	"engine_time_scale": 1.0,
+	"fixed_fps_cli": false,
+	"fps_cap": 0,
+	"gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+	"method": "Actual rendered frames during original collision/input/AI survival regression; no screenshots",
+	"os": "10.0.26200",
+	"reduced": false,
+	"render_scale": 1.0,
+	"resolution": "1920x1080",
+	"route_checks": 89,
+	"route_failures": [],
+	"sampled_frames": 32902,
+	"scenarios": [
+		{
+			"average_fps": 1.92899187990868,
+			"dust_frames": 4,
+			"frames": 4,
+			"max_ms": 1414.02,
+			"mean_ms": 518.4055,
+			"moving_frames": 0,
+			"over_16_667_ms": 2,
+			"over_33_333_ms": 2,
+			"over_50_ms": 2,
+			"p50_ms": 649.388,
+			"p95_ms": 1414.02,
+			"p99_ms": 1414.02,
+			"scenario": "startup_or_reload",
+			"seconds": 2.073622,
+			"states": {
+				"dormant": 4
+			}
+		},
+		{
+			"average_fps": 279.916707183302,
+			"dust_frames": 2585,
+			"frames": 2585,
+			"max_ms": 504.46,
+			"mean_ms": 3.5724912959381,
+			"moving_frames": 2214,
+			"over_16_667_ms": 7,
+			"over_33_333_ms": 5,
+			"over_50_ms": 4,
+			"p50_ms": 3.036,
+			"p95_ms": 5.576,
+			"p99_ms": 7.784,
+			"scenario": "reception",
+			"seconds": 9.23488999999998,
+			"states": {
+				"dormant": 2585
+			}
+		},
+		{
+			"average_fps": 312.315983273578,
+			"dust_frames": 305,
+			"frames": 419,
+			"max_ms": 26.797,
+			"mean_ms": 3.20188544152745,
+			"moving_frames": 0,
+			"over_16_667_ms": 7,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 2.392,
+			"p95_ms": 10.875,
+			"p99_ms": 17.517,
+			"scenario": "inspection",
+			"seconds": 1.34159,
+			"states": {
+				"cooldown": 60,
+				"dormant": 82,
+				"listening": 15,
+				"lost": 18,
+				"pursuing": 174,
+				"searching": 70
+			}
+		},
+		{
+			"average_fps": 302.027616413707,
+			"dust_frames": 220,
+			"frames": 2315,
+			"max_ms": 12.14,
+			"mean_ms": 3.3109555075594,
+			"moving_frames": 1743,
+			"over_16_667_ms": 0,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 2.986,
+			"p95_ms": 6.481,
+			"p99_ms": 8.135,
+			"scenario": "corridor",
+			"seconds": 7.664862,
+			"states": {
+				"cooldown": 1084,
+				"dormant": 56,
+				"investigating": 134,
+				"listening": 836,
+				"lost": 118,
+				"searching": 87
+			}
+		},
+		{
+			"average_fps": 276.025169302344,
+			"dust_frames": 1493,
+			"frames": 4529,
+			"max_ms": 192.434,
+			"mean_ms": 3.62285802605432,
+			"moving_frames": 4186,
+			"over_16_667_ms": 3,
+			"over_33_333_ms": 3,
+			"over_50_ms": 3,
+			"p50_ms": 3.289,
+			"p95_ms": 5.87,
+			"p99_ms": 7.542,
+			"scenario": "round_pursuit",
+			"seconds": 16.407924,
+			"states": {
+				"pursuing": 4529
+			}
+		},
+		{
+			"average_fps": 346.526451681833,
+			"dust_frames": 3905,
+			"frames": 3905,
+			"max_ms": 14.603,
+			"mean_ms": 2.88578258642766,
+			"moving_frames": 306,
+			"over_16_667_ms": 0,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 2.874,
+			"p95_ms": 4.492,
+			"p99_ms": 5.719,
+			"scenario": "annex",
+			"seconds": 11.268981,
+			"states": {
+				"cooldown": 2274,
+				"investigating": 308,
+				"listening": 604,
+				"lost": 719
+			}
+		},
+		{
+			"average_fps": 406.050650275745,
+			"dust_frames": 1228,
+			"frames": 1229,
+			"max_ms": 13.505,
+			"mean_ms": 2.46274694873881,
+			"moving_frames": 1229,
+			"over_16_667_ms": 0,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 2.102,
+			"p95_ms": 4.821,
+			"p99_ms": 6.061,
+			"scenario": "apartment",
+			"seconds": 3.026716,
+			"states": {
+				"cooldown": 1077,
+				"investigating": 152
+			}
+		},
+		{
+			"average_fps": 571.5546324169,
+			"dust_frames": 5263,
+			"frames": 5990,
+			"max_ms": 12.619,
+			"mean_ms": 1.74961402337229,
+			"moving_frames": 3081,
+			"over_16_667_ms": 0,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 1.573,
+			"p95_ms": 3.119,
+			"p99_ms": 3.888,
+			"scenario": "maintenance",
+			"seconds": 10.480188,
+			"states": {
+				"cooldown": 3196,
+				"investigating": 77,
+				"listening": 682,
+				"lost": 1950,
+				"searching": 85
+			}
+		},
+		{
+			"average_fps": 627.331716136766,
+			"dust_frames": 11926,
+			"frames": 11926,
+			"max_ms": 10.098,
+			"mean_ms": 1.59405299345966,
+			"moving_frames": 4472,
+			"over_16_667_ms": 0,
+			"over_33_333_ms": 0,
+			"over_50_ms": 0,
+			"p50_ms": 1.437,
+			"p95_ms": 2.728,
+			"p99_ms": 3.79,
+			"scenario": "generator",
+			"seconds": 19.0106759999999,
+			"states": {
+				"cooldown": 5063,
+				"investigating": 1333,
+				"listening": 651,
+				"lost": 977,
+				"searching": 3902
+			}
+		}
+	],
+	"significant_spikes": [
+		{
+			"elapsed_s": 2.063408,
+			"ms": 1414.02,
+			"player": "(0.0, -0.024985, 3.5)",
+			"scenario": "startup_or_reload",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 0.649388,
+			"ms": 649.388,
+			"player": "(0.0, -0.0, 3.5)",
+			"scenario": "startup_or_reload",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 5.72001,
+			"ms": 504.46,
+			"player": "(0.070061, -0.024163, -0.478335)",
+			"scenario": "reception",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 19.591604,
+			"ms": 192.434,
+			"player": "(-5.447458, -0.024936, -19.4384)",
+			"scenario": "round_pursuit",
+			"state": "pursuing"
+		},
+		{
+			"elapsed_s": 16.427229,
+			"ms": 169.241,
+			"player": "(-0.060229, -0.024932, -14.97085)",
+			"scenario": "round_pursuit",
+			"state": "pursuing"
+		},
+		{
+			"elapsed_s": 17.547849,
+			"ms": 117.053,
+			"player": "(-0.060229, -0.02491, -18.28751)",
+			"scenario": "round_pursuit",
+			"state": "pursuing"
+		},
+		{
+			"elapsed_s": 7.323439,
+			"ms": 74.852,
+			"player": "(-3.211694, -0.024171, 0.058328)",
+			"scenario": "reception",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 2.973577,
+			"ms": 66.89,
+			"player": "(2.415, -0.024934, 3.5)",
+			"scenario": "reception",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 9.434844,
+			"ms": 59.048,
+			"player": "(0.363659, -0.024171, -3.431657)",
+			"scenario": "reception",
+			"state": "dormant"
+		},
+		{
+			"elapsed_s": 5.849463,
+			"ms": 49.767,
+			"player": "(0.070061, -0.024163, -0.478335)",
+			"scenario": "reception",
+			"state": "dormant"
+		}
+	],
+	"vsync": false,
+	"wall_seconds": 83.620553
+}

@@ -1,0 +1,506 @@
+[
+    {
+        "path":  ".gitignore",
+        "hash":  "3049928194E548AE2169DE389FD1CF5038766FE79994862ED3BF18E7EC971CCB"
+    },
+    {
+        "path":  "CHANGELOG.md",
+        "hash":  "A96AEF96332D121F6114B403F660B4548B9C4C379D3F3EDA792DADCECB7B4E3F"
+    },
+    {
+        "path":  "CHILD_DRAWING_IMPLEMENTATION.md",
+        "hash":  "6D8663824CC357D99D66C492FF88AEA5D7E450D7DE2ADF028CC9C20E15433B41"
+    },
+    {
+        "path":  "DEVELOPMENT_PROGRESS.md",
+        "hash":  "2D27A0E5D9C3E4BE5853AFFFDD67D6445976A98C27978299036A34733239846F"
+    },
+    {
+        "path":  "ENVIRONMENTAL_MYSTERIES.md",
+        "hash":  "B822A5E762B003BF4A535742B6229402C100F44D7D113F263C8955DA56CC01CF"
+    },
+    {
+        "path":  "export_presets.cfg",
+        "hash":  "8624AE6836ADDBEC677D46853C4232D4212E5BC50AA2DE70E19410914E153D19"
+    },
+    {
+        "path":  "HORROR_ENCOUNTER_DESIGN.md",
+        "hash":  "EC97C35BADADBE9091E8555EBB8019931694109602C99D02101E7F9478B9BDA6"
+    },
+    {
+        "path":  "HORROR_EVENT_FLOW.md",
+        "hash":  "076BC90FDA236D9EA6B1EFD80AE66D5EC8797E0E65A19B67F653BA834CB0B1E2"
+    },
+    {
+        "path":  "KNOWN_ISSUES.md",
+        "hash":  "21051CA4B9C600C8688DF0FE62E81D8549B93C2E3601DA66B75CB206DD908918"
+    },
+    {
+        "path":  "LEVEL_DESIGN.md",
+        "hash":  "640408927FAFD9C59FF7C27E3C0E05EDD103EA1AC44C3F64243139F97DD28E75"
+    },
+    {
+        "path":  "NOISE_AND_DETECTION_DESIGN.md",
+        "hash":  "DC4A2A358F9A0D1574D89125D3FF6E17B8626EF9C124B969DDC41724EB36A55C"
+    },
+    {
+        "path":  "OBJECTIVE_FLOW.md",
+        "hash":  "9DF64509975E7B5D3053D7EB07EB8B105C1583A5225C2E7B863DA8BF4BFE37C5"
+    },
+    {
+        "path":  "PHASE4_REPORT.md",
+        "hash":  "B835EEA485AE9A709E8E93C1042CC76BB5812448B9A9CC41B0AEDC78F2641285"
+    },
+    {
+        "path":  "PHASE5_REPORT.md",
+        "hash":  "7B9DA6265D1C932C43DEC9E63A29309801329460D77CBF21A7455A2B11087525"
+    },
+    {
+        "path":  "PHASE6_REPORT.md",
+        "hash":  "D10D5FA1C54E3B35C4A1CAE4AA7FA0C44F67D26853E3505018A06668A3012AF1"
+    },
+    {
+        "path":  "project.godot",
+        "hash":  "62B296B5F8F2A93E66DC8C189E01F7B0BD2BF6B6002061E33F90E0D95F38BE51"
+    },
+    {
+        "path":  "PUZZLE_DESIGN.md",
+        "hash":  "2855FB718BC67668D2EFAEDEC5A9CE01AF55A67E6A22FA4CCCC3D8070F5D1D4C"
+    },
+    {
+        "path":  "README.md",
+        "hash":  "2E10E020ACEAB6EAA6B25EEFFEABE16586D8CC6B6BE1DA29052CEA691CE4652A"
+    },
+    {
+        "path":  "THREAT_AI_ARCHITECTURE.md",
+        "hash":  "B2B6EEAD22C15AD9D98FEE2D834DA90B8A2A2A0486D138726A6F6CC4C1099498"
+    },
+    {
+        "path":  "THREAT_DESIGN.md",
+        "hash":  "C3D9CBEE9623B5E146B67D739FC2506681366722C6D4F34F2D2050D821DEB841"
+    },
+    {
+        "path":  "TRAP_DESIGN.md",
+        "hash":  "CED6B1C63FE4B75ECF6A01307A6C0F27BB520CE12BD419BA159311B8007FFA4C"
+    },
+    {
+        "path":  "assets\\README.md",
+        "hash":  "092F55227AF4395419A7FC5A16511A15147AE5DF8E501D0B7A18875844BC492E"
+    },
+    {
+        "path":  "assets\\SLICE_ASSETS.md",
+        "hash":  "1265B621B219048109446A02FE6FCF72C983A1CA0A58C45628A8AD1A2424CEDC"
+    },
+    {
+        "path":  "assets\\audio\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "assets\\audio\\slice\\bell_motor.wav",
+        "hash":  "04FE9873F306B2D057EFE0DC464C6008F2002BBA8538272DCCE4D5F67DD0BCAE"
+    },
+    {
+        "path":  "assets\\audio\\slice\\bell_motor.wav.import",
+        "hash":  "6CAD9F8380794B1048689A981E0DC539863E07ABFCDF9B859D878C8334E1C70A"
+    },
+    {
+        "path":  "assets\\audio\\slice\\crank.wav",
+        "hash":  "C9B8924637D35D23473EE951DFEF6F670A8CD5ABA22F8009BCBFEC35D5C284EC"
+    },
+    {
+        "path":  "assets\\audio\\slice\\crank.wav.import",
+        "hash":  "C281691786381AF0554ADDE675FB21905E9CC0206C8994995D5617C1C2526CDE"
+    },
+    {
+        "path":  "assets\\audio\\slice\\door.wav",
+        "hash":  "97941C6F40BBAF916BF8C464D7175A99D2A6F7417BF5635DA1B85B9C5C96E1F0"
+    },
+    {
+        "path":  "assets\\audio\\slice\\door.wav.import",
+        "hash":  "AC8975AAD0A8079D7B9A2DBAADACB34C341A55B4AFFEF9CFB70F7C4D5EEB5588"
+    },
+    {
+        "path":  "assets\\audio\\slice\\roomtone.wav",
+        "hash":  "8A3944B05A23F170977F527AD10226A98B24495926592A59A0362022171149EC"
+    },
+    {
+        "path":  "assets\\audio\\slice\\roomtone.wav.import",
+        "hash":  "D4E95B0469317233CF251ECABAEB7586396C8992C520A68EA09DE919920CFD8E"
+    },
+    {
+        "path":  "assets\\audio\\threat\\attack.wav",
+        "hash":  "B07DAAAB36A99CDE6F64E6BC898516CACC51E6681175972D855D5CBD1F067C42"
+    },
+    {
+        "path":  "assets\\audio\\threat\\attack.wav.import",
+        "hash":  "1C0F36855271BD5811135657ED85DA3E6D3D51731977F2EE1CACF96D05980EC1"
+    },
+    {
+        "path":  "assets\\audio\\threat\\cooldown.wav",
+        "hash":  "30B833E2C42825BBF59F56C49F5206C0F40CF426FF230DBC03570DA7B5C72E4B"
+    },
+    {
+        "path":  "assets\\audio\\threat\\cooldown.wav.import",
+        "hash":  "A5C02F1A4ED673FD913F28FAE3178421CE2998B6DDE17390E8C111286D6C7CE3"
+    },
+    {
+        "path":  "assets\\audio\\threat\\investigating.wav",
+        "hash":  "1F0D001D2DA6A4358A4C72CD25766ECE6520333ACE3744A2EBDCE4A847D8A89D"
+    },
+    {
+        "path":  "assets\\audio\\threat\\investigating.wav.import",
+        "hash":  "93514941589D80B9E8BF5504DBF2D25908B247C55DF18DE10FD3FC547EE38E95"
+    },
+    {
+        "path":  "assets\\audio\\threat\\listening.wav",
+        "hash":  "C41A18AC2E28FD04D3700296AD5B5F8A3F40E278215234B6B2B450E42A3C43AC"
+    },
+    {
+        "path":  "assets\\audio\\threat\\listening.wav.import",
+        "hash":  "E3FFE89E45C1A44C8A4583EB60C8D37B1F80B7C2AB8A92FE8C934C6A41E8C88E"
+    },
+    {
+        "path":  "assets\\audio\\threat\\lost.wav",
+        "hash":  "260402A746FBEF06023FB34E8DA96B0CAF2CFE5B91FC93D7A378ED286806B4F6"
+    },
+    {
+        "path":  "assets\\audio\\threat\\lost.wav.import",
+        "hash":  "6B610924E6B1EDF3F992B11981E841438CE40B2093246C80568DF5731EEAC4F1"
+    },
+    {
+        "path":  "assets\\audio\\threat\\pursuing.wav",
+        "hash":  "015DDA992021A258A1011E22914B744EDD8CB8BF8851658761465E05E48FA44E"
+    },
+    {
+        "path":  "assets\\audio\\threat\\pursuing.wav.import",
+        "hash":  "D72229CBF9DF35B90A67789DDBC8277F6DAD37DB65304B386A35DB7680C3C7DE"
+    },
+    {
+        "path":  "assets\\audio\\threat\\README.md",
+        "hash":  "FF2B275E7E7AEB8A129DCA5A77F7C42FA485E3FA4D19900C3FED2A191C216B35"
+    },
+    {
+        "path":  "assets\\audio\\threat\\searching.wav",
+        "hash":  "D39F2EF9F8180CAB9DAC14B723A816EE89EAD79F3194853B640ADDB05187DC02"
+    },
+    {
+        "path":  "assets\\audio\\threat\\searching.wav.import",
+        "hash":  "E170682FFBF1AD02C3451B752BA244D8611FFA51CCC16A4064D3FE727B4A1452"
+    },
+    {
+        "path":  "assets\\audio\\threat\\step.wav",
+        "hash":  "54AB7D2618AFF88EB6701FD09CAAA288960285FC10C65B7906F25C8BDFA112E5"
+    },
+    {
+        "path":  "assets\\audio\\threat\\step.wav.import",
+        "hash":  "C0AA6B3497375BD9CB33A8E81BA5E607AD2E997BA9AB63C0C55B8E79E2429892"
+    },
+    {
+        "path":  "assets\\materials\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "assets\\models\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "assets\\textures\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "assets\\ui\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "assets\\ui\\tara_drawing.svg",
+        "hash":  "BF67142444AA57C4EFC057648021652DD21B9676C34B43362DBDD4C4FB4781D0"
+    },
+    {
+        "path":  "assets\\ui\\tara_drawing.svg.import",
+        "hash":  "802A8C260DE1BA1FC5E33F7E0D0072B9301F824D17EE69AE26EBB4B7CE435D47"
+    },
+    {
+        "path":  "docs\\narrative\\CHARACTER_DESIGN.md",
+        "hash":  "E3645DB9FF8F25712D38B4CE313B602F4264CEB538D8797341ACD37D68D4868F"
+    },
+    {
+        "path":  "docs\\narrative\\DIALOGUE_DESIGN.md",
+        "hash":  "F0BDB5C5F35C31FA07E3AE07B6EEA53E7F5878122B447DE08867F3055F824276"
+    },
+    {
+        "path":  "docs\\narrative\\MYSTERY_AND_CLUE_MAP.md",
+        "hash":  "C34F77FA1E2505BE09D47668AD88A22EE99FE3388EC4433FF5B73B3043CC6C0C"
+    },
+    {
+        "path":  "docs\\narrative\\NARRATIVE_TIMELINE.md",
+        "hash":  "CD7D588E6E8ABBE81B3B04720CD3086C97151693D1DC4A106FF5D756FEB7271D"
+    },
+    {
+        "path":  "docs\\narrative\\STORY_BIBLE.md",
+        "hash":  "047F155D9CE972770AC2AB7BF98294EF0E8011D99A69516D11AB7C54E7197AA9"
+    },
+    {
+        "path":  "resources\\.gitkeep",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "scenes\\bootstrap\\Bootstrap.tscn",
+        "hash":  "9841F0D56F89E92AD6BC598C419110529ED5045650847A04DC80F2B88D749957"
+    },
+    {
+        "path":  "scenes\\court\\Layout.tscn",
+        "hash":  "9B5C47EDC2DA0B152B43C4DB1EABDB3D3261C3D36E163FCE3A9B29F8FB5051D2"
+    },
+    {
+        "path":  "scenes\\court\\MarigoldCourt.tscn",
+        "hash":  "2A76C042CCE66C3ED5C2CBA1098BFE142ED8B2BDA83674C8BBBE8EBA94A3E2B0"
+    },
+    {
+        "path":  "scenes\\memory\\RememberingCourt.tscn",
+        "hash":  "66C2343B1240138CABC275FDB2AB160B3EBE1F726AE3028A7F0179910F69E601"
+    },
+    {
+        "path":  "scenes\\player\\Player.tscn",
+        "hash":  "3D72B5CE3D3AD3ECE307868EB596F1690C9ED6B5E09D73680CA973563517761E"
+    },
+    {
+        "path":  "scenes\\slice\\Reception.tscn",
+        "hash":  "873B5A2557DBFC1FEDE4AD9BF6504D50BE745C570DD88FFB834A04354FE25301"
+    },
+    {
+        "path":  "scenes\\slice\\SliceComplete.tscn",
+        "hash":  "6DD5A0E650AEFD36D409C04E188AC9C1DABE1C6A2BF20DA296E64D94307EB48C"
+    },
+    {
+        "path":  "scenes\\threat\\Round.tscn",
+        "hash":  "762DAB20F0B4BBCB09CE49BA81C05AB60D720E1DB8513BA95084DEF59900CF0E"
+    },
+    {
+        "path":  "scenes\\threat\\ThreatCourt.tscn",
+        "hash":  "D3FE97BFC585413957DEDE3CECAACD47B0885725021412B32E429885F96C2D85"
+    },
+    {
+        "path":  "scripts\\bootstrap\\bootstrap.gd",
+        "hash":  "6AED952C6AB280610712F2F53F325ECAAC4BA00203081980BB2C5C0629F6276B"
+    },
+    {
+        "path":  "scripts\\bootstrap\\bootstrap.gd.uid",
+        "hash":  "B58D9A2CAE8994C70EAE2E7C2FA063183E896B69BC9401DE5AF0042AC25A1E57"
+    },
+    {
+        "path":  "scripts\\court\\court.gd",
+        "hash":  "3F4E076775044C2E3CE0E88C98DDDD39E3A2C6756F1E8C88DD1B4961731843E2"
+    },
+    {
+        "path":  "scripts\\court\\court.gd.uid",
+        "hash":  "BAF72D0D514861774DB464C90970776871BBB4076A1E763EE6299C3D50A6707C"
+    },
+    {
+        "path":  "scripts\\court\\court_flow.gd",
+        "hash":  "8316FC1E41B1DA9163B96395C3B12AF03F24EAB2EC5E4D41B41AC1FFDC978BAC"
+    },
+    {
+        "path":  "scripts\\court\\court_flow.gd.uid",
+        "hash":  "0D61DC18306BBBE2B62B983FF35284D5B8AA3A092DAB56DC0D57D231849F11B1"
+    },
+    {
+        "path":  "scripts\\court\\power_puzzle.gd",
+        "hash":  "DD583CBFF4E0D530F0D31A3A991E3C6F82D528C9B0DBE9575759F4292E2D674A"
+    },
+    {
+        "path":  "scripts\\court\\power_puzzle.gd.uid",
+        "hash":  "AA1F212879A583E8A0A6721BCB301B81D5AFE2681997F18444B516B0C9588015"
+    },
+    {
+        "path":  "scripts\\interaction\\door.gd",
+        "hash":  "5EE3FB52A66165F46CB406C2533D06A5D69139D9A6CF65E9512414D087EB39DE"
+    },
+    {
+        "path":  "scripts\\interaction\\door.gd.uid",
+        "hash":  "2CE65209A47FC877A4EE457E75A54B9CB0B24C20F381C970CDB370717192D982"
+    },
+    {
+        "path":  "scripts\\interaction\\evidence.gd",
+        "hash":  "1AFAD7761C63D93937CD1F23CDA350F3B8BDD5D1E109B2BC069DEF0EF982B0B1"
+    },
+    {
+        "path":  "scripts\\interaction\\evidence.gd.uid",
+        "hash":  "D15913D57039F52F0DA13455DACCD6255B2739E1226E10CE5FC823B33911BEF8"
+    },
+    {
+        "path":  "scripts\\memory\\building_memory.gd",
+        "hash":  "FE25D8AB80202BE233B4962C89637D0C61561ACE36F59747C60034A83931A377"
+    },
+    {
+        "path":  "scripts\\memory\\building_memory.gd.uid",
+        "hash":  "02FAF4964F7DA07043650A9112F2FF7315C117D89BF974244E030A082CCEA0D2"
+    },
+    {
+        "path":  "scripts\\memory\\hazard.gd",
+        "hash":  "EE512AD597EA03DB804992ACB15DDF9E4F149F774E46FED2E8B97759792AFB16"
+    },
+    {
+        "path":  "scripts\\memory\\hazard.gd.uid",
+        "hash":  "FD28BD0A9CF8CE832DA8FC72D8E60143CC2AC20B5A33B33E377A5D380DF9F964"
+    },
+    {
+        "path":  "scripts\\memory\\memory_flow.gd",
+        "hash":  "0622C10B9EBFCEF4B9335D1C38E5D2D614DF856B06EF813D1647FE70A6267ECA"
+    },
+    {
+        "path":  "scripts\\memory\\memory_flow.gd.uid",
+        "hash":  "3F720B0CFCE40DAF72F19BA9EF9976D0769FFF0BA343ABD59DC2E8D9C8F46E7F"
+    },
+    {
+        "path":  "scripts\\memory\\memory_layout.gd",
+        "hash":  "06D37F5D51221C4831246543747407A92DB757D99B1DD776A1AB7E2BF478A43F"
+    },
+    {
+        "path":  "scripts\\memory\\memory_layout.gd.uid",
+        "hash":  "56CBE31FDD7F1DC5F7E410552E11881CD621C42B3C225AB5A36BF37A4A130D24"
+    },
+    {
+        "path":  "scripts\\player\\interactor.gd",
+        "hash":  "4A99D8E2BF2306B03EF0F19914345F9BED493E683931D8332EB28CA60AB17B2F"
+    },
+    {
+        "path":  "scripts\\player\\interactor.gd.uid",
+        "hash":  "46808D191E656D4DB45388D12033EB6A63F75B8EEB09EAD08490647011018665"
+    },
+    {
+        "path":  "scripts\\player\\player.gd",
+        "hash":  "079CAB03E60CCAE0695DF2BE036E3DA91F5CC63BF1343748462F191264D0E764"
+    },
+    {
+        "path":  "scripts\\player\\player.gd.uid",
+        "hash":  "37A5A1A61C1D4F19584479CD2C036EEB61554E89658EBB46DC8DDD5284363B92"
+    },
+    {
+        "path":  "scripts\\player\\torch.gd",
+        "hash":  "4C074473E125072F71F3AEE6477BDAEA18649193420D94016AB72BBDA8D2B708"
+    },
+    {
+        "path":  "scripts\\player\\torch.gd.uid",
+        "hash":  "F92A5CFA73FF39E63D93B7ACF9BD5619A86C9D9A11F60386440AE9E34B6E74BC"
+    },
+    {
+        "path":  "scripts\\systems\\checkpoint.gd",
+        "hash":  "4C050A64B96DDDBC96A6104274FBC3C846FE2E3DB64125747EC8CB4E432538B2"
+    },
+    {
+        "path":  "scripts\\systems\\checkpoint.gd.uid",
+        "hash":  "1733FEC10A099A7C0302BCAE47363D7447415244941FD480FD99E719DA3A14AA"
+    },
+    {
+        "path":  "scripts\\systems\\slice_flow.gd",
+        "hash":  "D1D3274B74E951AFF35E19DFEEFF5546E8FEACCCDB8B92898CC107A6A8328E93"
+    },
+    {
+        "path":  "scripts\\systems\\slice_flow.gd.uid",
+        "hash":  "FC6468EE582E20562F2FE69ADFC81F3A032BC7D4C89EAFF6245D1A66CAC2774A"
+    },
+    {
+        "path":  "scripts\\threat\\encounter_director.gd",
+        "hash":  "A8FF9472E2648FFF69DCE3E80A8955D17F5DD44B8E339517295B3B8757F12609"
+    },
+    {
+        "path":  "scripts\\threat\\encounter_director.gd.uid",
+        "hash":  "778B6B2759FF481FD70DAD53C020C96D159A966E1916311DA5075D758388C1C0"
+    },
+    {
+        "path":  "scripts\\threat\\noise_bus.gd",
+        "hash":  "5F2364C68C690D4384A03098A5869A2681D704F0203CE17A5F29B96D2B0BDA0C"
+    },
+    {
+        "path":  "scripts\\threat\\noise_bus.gd.uid",
+        "hash":  "EB768D3FF46583B107CDE4E8FEDA988088C7E70056204DF87F75532B09199B9A"
+    },
+    {
+        "path":  "scripts\\threat\\round.gd",
+        "hash":  "6A5DEA1CDB15DD4B1B8509F446B29A17B87ACAE77D82F798F2A2A3EE53FCF3CB"
+    },
+    {
+        "path":  "scripts\\threat\\round.gd.uid",
+        "hash":  "43A22836549001F82B32A50AC825F72849CC0EBD6F82444A8F4A0FE3DF9512C3"
+    },
+    {
+        "path":  "scripts\\threat\\route_graph.gd",
+        "hash":  "2652171A4BC41772760A86C6ADBC036C2E51A5CE2E46593D5B19F50CDD01778A"
+    },
+    {
+        "path":  "scripts\\threat\\route_graph.gd.uid",
+        "hash":  "06B7253AC553B13C4080804DECB1E7D37B221462647ABC5430F264FDBFC7927E"
+    },
+    {
+        "path":  "scripts\\threat\\threat_flow.gd",
+        "hash":  "EAEE7EC1A3ACFF2E0C993EFE6215E113402F80E2A5303ABF4B09A7FE51BE4DA8"
+    },
+    {
+        "path":  "scripts\\threat\\threat_flow.gd.uid",
+        "hash":  "4BBB686555D4DD0D2C3B28E5BE72A9A4B7D4BB98D71CE29D9DF5138ED460D105"
+    },
+    {
+        "path":  "scripts\\ui\\slice_complete.gd",
+        "hash":  "B05032B08527E432190A4606D445DF4D9CB99B7DA0548F8CD447AC16E7AE2FAE"
+    },
+    {
+        "path":  "scripts\\ui\\slice_complete.gd.uid",
+        "hash":  "09C21B799840DA0730A9134C5A2E405141B640CABFD94E28B5E80C257F14F92B"
+    },
+    {
+        "path":  "scripts\\ui\\slice_hud.gd",
+        "hash":  "9944225F12E4162B87F9D941D41633FC782915F0DC4A3D78EACA499E03F2ECAC"
+    },
+    {
+        "path":  "scripts\\ui\\slice_hud.gd.uid",
+        "hash":  "377106F705B7CC3820DFB5F8268F665BC7B17DF99DD117333D336FF00228BBE1"
+    },
+    {
+        "path":  "tests\\court_runtime.gd",
+        "hash":  "4C118629A675A6A0C1EC098C441AB94053F55445519CA1679046D75B0480CEC8"
+    },
+    {
+        "path":  "tests\\court_runtime.gd.uid",
+        "hash":  "8F966A314A8617E8E7D69AC00A9E15F994703A336BC1720A4455C1186D3791DC"
+    },
+    {
+        "path":  "tests\\memory_runtime.gd",
+        "hash":  "E5C04C53942A5744D80A3BF6A33C577B89415D669131B867AADCD4BE71680E2F"
+    },
+    {
+        "path":  "tests\\memory_runtime.gd.uid",
+        "hash":  "AA967F9B7E0E2B72CE832E7D6673A9D33506C108E19939AE337D0A6E9FD19BD2"
+    },
+    {
+        "path":  "tests\\package_integrity.gd",
+        "hash":  "EC4BD0C97C7532B5563C4B787B08102E41306CEE76ADE924373A550AA1EFA379"
+    },
+    {
+        "path":  "tests\\package_integrity.gd.uid",
+        "hash":  "8C2A7E798DD0B34BB64567A1EDB149E8644BCE123AA11E12FB8CD9282E13BEBD"
+    },
+    {
+        "path":  "tests\\slice_runtime.gd",
+        "hash":  "5AEC1A7896A1FE17FC1B9C20BE78CB12D19C59EB5795B834F8EE29FD35383431"
+    },
+    {
+        "path":  "tests\\slice_runtime.gd.uid",
+        "hash":  "7D987F9641AE02580CAC06609691D51EB4915F50B7A763DE05D02BC4EEEED9FE"
+    },
+    {
+        "path":  "tests\\threat_progression.gd",
+        "hash":  "98C56DCD6F6EC9026F4533FCA72D6736462CCBF22AA373916C2A523F836605C4"
+    },
+    {
+        "path":  "tests\\threat_progression.gd.uid",
+        "hash":  "EF34EC309B0655B9F8A4DB8C2909F2FD53A61A1A9798EC6D76A0BEE0DD825380"
+    },
+    {
+        "path":  "tests\\threat_runtime.gd",
+        "hash":  "D8BA837059CF6D29A00E644376CC0FA9773411F9FCC599FB70F0A19091AD2FE9"
+    },
+    {
+        "path":  "tests\\threat_runtime.gd.uid",
+        "hash":  "F2CB8AD5A0D2B3824B365AB3C0D82BC0DE0DAC09774F4479B24315A9417A4E3B"
+    }
+]

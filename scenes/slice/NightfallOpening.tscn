@@ -1,0 +1,11 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="PackedScene" path="res://scenes/slice/Reception.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/story/nightfall_opening.gd" id="flow"]
+[ext_resource type="Script" path="res://scripts/ui/nightfall_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/systems/nightfall_checkpoint.gd" id="save"]
+[node name="NightfallOpening" instance=ExtResource("base")]
+script = ExtResource("flow")
+[node name="Checkpoint" parent="."]
+script = ExtResource("save")
+[node name="HUD" parent="."]
+script = ExtResource("hud")

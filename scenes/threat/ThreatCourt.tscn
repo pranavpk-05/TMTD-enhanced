@@ -1,0 +1,52 @@
+[gd_scene load_steps=16 format=3]
+[ext_resource type="PackedScene" path="res://scenes/memory/RememberingCourt.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/threat/threat_flow.gd" id="flow"]
+[ext_resource type="Script" path="res://scripts/threat/encounter_director.gd" id="director"]
+[ext_resource type="PackedScene" path="res://scenes/threat/Round.tscn" id="actor"]
+[ext_resource type="Script" path="res://scripts/threat/noise_bus.gd" id="bus"]
+[ext_resource type="Script" path="res://scripts/threat/route_graph.gd" id="nav"]
+[ext_resource type="AudioStream" path="res://assets/audio/slice/door.wav" id="relay"]
+[ext_resource type="Script" path="res://scripts/atmosphere/audio_mix.gd" id="mix"]
+[ext_resource type="Script" path="res://scripts/atmosphere/ambience.gd" id="ambience"]
+[ext_resource type="Script" path="res://scripts/atmosphere/scare_director.gd" id="scares"]
+[ext_resource type="Script" path="res://scripts/atmosphere/scare_effects.gd" id="effects"]
+[ext_resource type="Script" path="res://scripts/atmosphere/threat_audio.gd" id="threat_audio"]
+[ext_resource type="Script" path="res://scripts/visuals/visual_director.gd" id="visuals"]
+[ext_resource type="Script" path="res://scripts/finale/finale.gd" id="finale"]
+[ext_resource type="Script" path="res://scripts/atmosphere/score.gd" id="score"]
+[node name="ThreatCourt" instance=ExtResource("base")]
+script = ExtResource("flow")
+[node name="Ambience" parent="."]
+autoplay = false
+[node name="ThreatDirector" type="Node3D" parent="."]
+script = ExtResource("director")
+[node name="Round" parent="ThreatDirector" instance=ExtResource("actor")]
+position = Vector3(0,0.05,-23)
+[node name="NoiseBus" type="Node" parent="ThreatDirector"]
+script = ExtResource("bus")
+[node name="RouteGraph" type="Node" parent="ThreatDirector"]
+script = ExtResource("nav")
+[node name="GeneratorRelayAudio" type="AudioStreamPlayer3D" parent="ThreatDirector"]
+position = Vector3(0,-1,-39)
+stream = ExtResource("relay")
+max_distance = 35.0
+volume_db = -8.0
+[node name="Atmosphere" type="Node3D" parent="."]
+[node name="Mix" type="Node" parent="Atmosphere"]
+script = ExtResource("mix")
+[node name="Ambience" type="Node3D" parent="Atmosphere"]
+script = ExtResource("ambience")
+[node name="Effects" type="Node3D" parent="Atmosphere"]
+script = ExtResource("effects")
+[node name="Scares" type="Node" parent="Atmosphere"]
+script = ExtResource("scares")
+[node name="ThreatAudio" type="Node3D" parent="Atmosphere"]
+script = ExtResource("threat_audio")
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("visuals")
+
+[node name="Finale" type="Node3D" parent="."]
+script = ExtResource("finale")
+
+[node name="Score" type="Node" parent="Atmosphere"]
+script = ExtResource("score")

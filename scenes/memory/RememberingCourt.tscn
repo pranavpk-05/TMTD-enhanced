@@ -1,0 +1,11 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="PackedScene" path="res://scenes/court/MarigoldCourt.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/memory/memory_flow.gd" id="flow"]
+[ext_resource type="Script" path="res://scripts/memory/building_memory.gd" id="memory"]
+[ext_resource type="Script" path="res://scripts/memory/memory_layout.gd" id="layout"]
+[node name="RememberingCourt" instance=ExtResource("base")]
+script = ExtResource("flow")
+[node name="Memories" type="Node3D" parent="."]
+script = ExtResource("memory")
+[node name="Layout" type="Node3D" parent="Memories"]
+script = ExtResource("layout")

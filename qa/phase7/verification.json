@@ -1,0 +1,127 @@
+{
+  "final_log_results": [
+    {
+      "log": "final-slice_runtime.log",
+      "summary": [
+        "SLICE_QA_RESULT",
+        "45",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "final-court_runtime.log",
+      "summary": [
+        "COURT_QA_RESULT",
+        "69",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "final-memory_runtime.log",
+      "summary": [
+        "MEMORY_QA_RESULT",
+        "128",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "final-threat_runtime.log",
+      "summary": [
+        "THREAT_QA_RESULT",
+        "77",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "final-threat_progression.log",
+      "summary": [
+        "THREAT_PROGRESSION_RESULT",
+        "88",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "final-atmosphere_runtime.log",
+      "summary": [
+        "ATMOSPHERE_QA_RESULT",
+        "55",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "visual-headless.log",
+      "summary": [
+        "VISUAL_QA_RESULT",
+        "98",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "native-visual_runtime.log",
+      "summary": [
+        "VISUAL_QA_RESULT",
+        "98",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "native-threat_progression.log",
+      "summary": [
+        "THREAT_PROGRESSION_RESULT",
+        "88",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "native-atmosphere_runtime.log",
+      "summary": [
+        "ATMOSPHERE_QA_RESULT",
+        "55",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "native-memory_runtime.log",
+      "summary": [
+        "MEMORY_QA_RESULT",
+        "129",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "pack.log",
+      "summary": [
+        "PHASE7_PACK_RESULT",
+        "25",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    },
+    {
+      "log": "pack-native.log",
+      "summary": [
+        "PHASE7_PACK_RESULT",
+        "25",
+        "0"
+      ],
+      "unexpected_diagnostics": []
+    }
+  ],
+  "known_diagnostic": "Existing Windows root certificate store access failure.",
+  "browser_https": "NOT RUN",
+  "human_listening": "NOT RUN",
+  "packaged_windows": "NOT RUN; matching template unavailable",
+  "performance_scope": "Warmed 1080p static-camera/frozen-AI native samples only",
+  "phase7_acceptance": "PARTIAL; art and target acceptance outstanding"
+}

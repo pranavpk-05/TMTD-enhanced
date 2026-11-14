@@ -1,0 +1,841 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/interaction/evidence.gd" id="item"]
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.25, 0.3, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.13, 0.16, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.28, 0.16, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.19, 0.24, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.85, 0.79, 0.62, 1)
+
+[sub_resource type="BoxMesh" id="m1"]
+size = Vector3(4, 0.3, 8)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(4, 0.3, 8)
+
+[sub_resource type="BoxMesh" id="m2"]
+size = Vector3(4, 0.2, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(4, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="m3"]
+size = Vector3(7, 0.3, 7)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(7, 0.3, 7)
+
+[sub_resource type="BoxMesh" id="m4"]
+size = Vector3(7, 0.2, 7)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(7, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="m5"]
+size = Vector3(6, 0.3, 7)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(6, 0.3, 7)
+
+[sub_resource type="BoxMesh" id="m6"]
+size = Vector3(6, 0.2, 7)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s6"]
+size = Vector3(6, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="m7"]
+size = Vector3(0.2, 3, 7)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s7"]
+size = Vector3(0.2, 3, 7)
+
+[sub_resource type="BoxMesh" id="m8"]
+size = Vector3(0.2, 3, 7)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s8"]
+size = Vector3(0.2, 3, 7)
+
+[sub_resource type="BoxMesh" id="m9"]
+size = Vector3(7, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s9"]
+size = Vector3(7, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m10"]
+size = Vector3(7, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s10"]
+size = Vector3(7, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m11"]
+size = Vector3(6, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s11"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m12"]
+size = Vector3(6, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s12"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m13"]
+size = Vector3(0.2, 3, 1.6)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s13"]
+size = Vector3(0.2, 3, 1.6)
+
+[sub_resource type="BoxMesh" id="m14"]
+size = Vector3(0.2, 3, 3.6)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s14"]
+size = Vector3(0.2, 3, 3.6)
+
+[sub_resource type="BoxMesh" id="m15"]
+size = Vector3(0.2, 0.5, 2.8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s15"]
+size = Vector3(0.2, 0.5, 2.8)
+
+[sub_resource type="BoxMesh" id="m16"]
+size = Vector3(0.2, 3, 1.6)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s16"]
+size = Vector3(0.2, 3, 1.6)
+
+[sub_resource type="BoxMesh" id="m17"]
+size = Vector3(0.2, 3, 3.6)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s17"]
+size = Vector3(0.2, 3, 3.6)
+
+[sub_resource type="BoxMesh" id="m18"]
+size = Vector3(0.2, 0.5, 2.8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s18"]
+size = Vector3(0.2, 0.5, 2.8)
+
+[sub_resource type="BoxMesh" id="m19"]
+size = Vector3(3.8, 2.6, 0.15)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s19"]
+size = Vector3(3.8, 2.6, 0.15)
+
+[sub_resource type="BoxMesh" id="m20"]
+size = Vector3(4, 0.3, 8)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s20"]
+size = Vector3(4, 0.3, 8)
+
+[sub_resource type="BoxMesh" id="m21"]
+size = Vector3(4, 0.2, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s21"]
+size = Vector3(4, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="m22"]
+size = Vector3(0.2, 5, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s22"]
+size = Vector3(0.2, 5, 8)
+
+[sub_resource type="BoxMesh" id="m23"]
+size = Vector3(0.2, 5, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s23"]
+size = Vector3(0.2, 5, 8)
+
+[sub_resource type="BoxMesh" id="m24"]
+size = Vector3(8, 0.3, 8)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s24"]
+size = Vector3(8, 0.3, 8)
+
+[sub_resource type="BoxMesh" id="m25"]
+size = Vector3(8, 0.2, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s25"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="m26"]
+size = Vector3(0.2, 3, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s26"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxMesh" id="m27"]
+size = Vector3(0.2, 3, 8)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s27"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxMesh" id="m28"]
+size = Vector3(8, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s28"]
+size = Vector3(8, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m29"]
+size = Vector3(7, 0.3, 4)
+material = SubResource("floor")
+
+[sub_resource type="BoxShape3D" id="s29"]
+size = Vector3(7, 0.3, 4)
+
+[sub_resource type="BoxMesh" id="m30"]
+size = Vector3(7, 0.2, 4)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s30"]
+size = Vector3(7, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="m31"]
+size = Vector3(7, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s31"]
+size = Vector3(7, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m32"]
+size = Vector3(0.2, 3, 4)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s32"]
+size = Vector3(0.2, 3, 4)
+
+[sub_resource type="BoxMesh" id="m33"]
+size = Vector3(2.2, 2.6, 0.15)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s33"]
+size = Vector3(2.2, 2.6, 0.15)
+
+[sub_resource type="BoxMesh" id="m34"]
+size = Vector3(2, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s34"]
+size = Vector3(2, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m35"]
+size = Vector3(2, 3, 0.2)
+material = SubResource("wall")
+
+[sub_resource type="BoxShape3D" id="s35"]
+size = Vector3(2, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="m36"]
+size = Vector3(2.2, 2.6, 0.15)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s36"]
+size = Vector3(2.2, 2.6, 0.15)
+
+[sub_resource type="BoxMesh" id="m37"]
+size = Vector3(2, 0.8, 1.6)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s37"]
+size = Vector3(2, 0.8, 1.6)
+
+[sub_resource type="BoxMesh" id="m38"]
+size = Vector3(2, 1, 1)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s38"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxMesh" id="m39"]
+size = Vector3(0.8, 0.6, 0.8)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s39"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[sub_resource type="BoxMesh" id="m40"]
+size = Vector3(0.4, 2, 1)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s40"]
+size = Vector3(0.4, 2, 1)
+
+[sub_resource type="BoxMesh" id="m41"]
+size = Vector3(0.8, 0.5, 0.12)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="s41"]
+size = Vector3(0.8, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="m42"]
+size = Vector3(0.45, 0.08, 0.35)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="s42"]
+size = Vector3(0.45, 0.08, 0.35)
+
+[sub_resource type="BoxMesh" id="m43"]
+size = Vector3(0.2, 0.2, 0.3)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s43"]
+size = Vector3(0.2, 0.2, 0.3)
+
+[sub_resource type="BoxMesh" id="m44"]
+size = Vector3(0.4, 0.15, 0.3)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s44"]
+size = Vector3(0.4, 0.15, 0.3)
+
+[sub_resource type="BoxMesh" id="m45"]
+size = Vector3(3, 1, 1)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s45"]
+size = Vector3(3, 1, 1)
+
+[sub_resource type="BoxMesh" id="m46"]
+size = Vector3(0.3, 0.2, 0.2)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="s46"]
+size = Vector3(0.3, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="m47"]
+size = Vector3(2, 2, 1.5)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s47"]
+size = Vector3(2, 2, 1.5)
+
+[sub_resource type="BoxMesh" id="m48"]
+size = Vector3(0.65, 1, 0.3)
+material = SubResource("paper")
+
+[sub_resource type="BoxShape3D" id="s48"]
+size = Vector3(0.65, 1, 0.3)
+
+[sub_resource type="BoxMesh" id="m49"]
+size = Vector3(0.65, 1, 0.3)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s49"]
+size = Vector3(0.65, 1, 0.3)
+
+[sub_resource type="BoxMesh" id="m50"]
+size = Vector3(0.65, 1, 0.3)
+material = SubResource("metal")
+
+[sub_resource type="BoxShape3D" id="s50"]
+size = Vector3(0.65, 1, 0.3)
+
+[sub_resource type="BoxMesh" id="m51"]
+size = Vector3(0.1, 2.4, 1.2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="s51"]
+size = Vector3(0.1, 2.4, 1.2)
+[node name="Layout" type="Node3D"]
+[node name="JunctionFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, -21)
+[node name="Mesh" type="MeshInstance3D" parent="JunctionFloor"]
+mesh = SubResource("m1")
+[node name="Shape" type="CollisionShape3D" parent="JunctionFloor"]
+shape = SubResource("s1")
+
+[node name="JunctionCeiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.1, -21)
+[node name="Mesh" type="MeshInstance3D" parent="JunctionCeiling"]
+mesh = SubResource("m2")
+[node name="Shape" type="CollisionShape3D" parent="JunctionCeiling"]
+shape = SubResource("s2")
+
+[node name="ApartmentFloor" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, -0.15, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="ApartmentFloor"]
+mesh = SubResource("m3")
+[node name="Shape" type="CollisionShape3D" parent="ApartmentFloor"]
+shape = SubResource("s3")
+
+[node name="ApartmentCeiling" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, 3.1, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="ApartmentCeiling"]
+mesh = SubResource("m4")
+[node name="Shape" type="CollisionShape3D" parent="ApartmentCeiling"]
+shape = SubResource("s4")
+
+[node name="StorageFloor" type="StaticBody3D" parent="."]
+position = Vector3(5, -0.15, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="StorageFloor"]
+mesh = SubResource("m5")
+[node name="Shape" type="CollisionShape3D" parent="StorageFloor"]
+shape = SubResource("s5")
+
+[node name="StorageCeiling" type="StaticBody3D" parent="."]
+position = Vector3(5, 3.1, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="StorageCeiling"]
+mesh = SubResource("m6")
+[node name="Shape" type="CollisionShape3D" parent="StorageCeiling"]
+shape = SubResource("s6")
+
+[node name="Outer6" type="StaticBody3D" parent="."]
+position = Vector3(-9, 1.5, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="Outer6"]
+mesh = SubResource("m7")
+[node name="Shape" type="CollisionShape3D" parent="Outer6"]
+shape = SubResource("s7")
+
+[node name="Outer7" type="StaticBody3D" parent="."]
+position = Vector3(8, 1.5, -20.5)
+[node name="Mesh" type="MeshInstance3D" parent="Outer7"]
+mesh = SubResource("m8")
+[node name="Shape" type="CollisionShape3D" parent="Outer7"]
+shape = SubResource("s8")
+
+[node name="RoomEnd8" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, 1.5, -17)
+[node name="Mesh" type="MeshInstance3D" parent="RoomEnd8"]
+mesh = SubResource("m9")
+[node name="Shape" type="CollisionShape3D" parent="RoomEnd8"]
+shape = SubResource("s9")
+
+[node name="RoomEnd10" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.5, -17)
+[node name="Mesh" type="MeshInstance3D" parent="RoomEnd10"]
+mesh = SubResource("m11")
+[node name="Shape" type="CollisionShape3D" parent="RoomEnd10"]
+shape = SubResource("s11")
+
+[node name="RoomEnd11" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.5, -24)
+[node name="Mesh" type="MeshInstance3D" parent="RoomEnd11"]
+mesh = SubResource("m12")
+[node name="Shape" type="CollisionShape3D" parent="RoomEnd11"]
+shape = SubResource("s12")
+
+[node name="PortalSide12" type="StaticBody3D" parent="."]
+position = Vector3(-2, 1.5, -17.8)
+[node name="Mesh" type="MeshInstance3D" parent="PortalSide12"]
+mesh = SubResource("m13")
+[node name="Shape" type="CollisionShape3D" parent="PortalSide12"]
+shape = SubResource("s13")
+
+[node name="PortalSide13" type="StaticBody3D" parent="."]
+position = Vector3(-2, 1.5, -22.2)
+[node name="Mesh" type="MeshInstance3D" parent="PortalSide13"]
+mesh = SubResource("m14")
+[node name="Shape" type="CollisionShape3D" parent="PortalSide13"]
+shape = SubResource("s14")
+
+[node name="Lintel14" type="StaticBody3D" parent="."]
+position = Vector3(-2, 2.8, -20)
+[node name="Mesh" type="MeshInstance3D" parent="Lintel14"]
+mesh = SubResource("m15")
+[node name="Shape" type="CollisionShape3D" parent="Lintel14"]
+shape = SubResource("s15")
+
+[node name="PortalSide15" type="StaticBody3D" parent="."]
+position = Vector3(2, 1.5, -17.8)
+[node name="Mesh" type="MeshInstance3D" parent="PortalSide15"]
+mesh = SubResource("m16")
+[node name="Shape" type="CollisionShape3D" parent="PortalSide15"]
+shape = SubResource("s16")
+
+[node name="PortalSide16" type="StaticBody3D" parent="."]
+position = Vector3(2, 1.5, -22.2)
+[node name="Mesh" type="MeshInstance3D" parent="PortalSide16"]
+mesh = SubResource("m17")
+[node name="Shape" type="CollisionShape3D" parent="PortalSide16"]
+shape = SubResource("s17")
+
+[node name="Lintel17" type="StaticBody3D" parent="."]
+position = Vector3(2, 2.8, -20)
+[node name="Mesh" type="MeshInstance3D" parent="Lintel17"]
+mesh = SubResource("m18")
+[node name="Shape" type="CollisionShape3D" parent="Lintel17"]
+shape = SubResource("s18")
+
+[node name="MaintenanceBarrier" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(0, 1.3, -25)
+script = ExtResource("item")
+evidence_id = "maintenance"
+caption = "Unlock WEST SERVICE"
+[node name="Mesh" type="MeshInstance3D" parent="MaintenanceBarrier"]
+mesh = SubResource("m19")
+[node name="Shape" type="CollisionShape3D" parent="MaintenanceBarrier"]
+shape = SubResource("s19")
+
+[node name="RampFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -1.15, -29)
+rotation_degrees = Vector3(-14.036,0,0)
+[node name="Mesh" type="MeshInstance3D" parent="RampFloor"]
+mesh = SubResource("m20")
+[node name="Shape" type="CollisionShape3D" parent="RampFloor"]
+shape = SubResource("s20")
+
+[node name="RampCeiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.1, -29)
+[node name="Mesh" type="MeshInstance3D" parent="RampCeiling"]
+mesh = SubResource("m21")
+[node name="Shape" type="CollisionShape3D" parent="RampCeiling"]
+shape = SubResource("s21")
+
+[node name="RampWall21" type="StaticBody3D" parent="."]
+position = Vector3(-2, 0.4, -29)
+[node name="Mesh" type="MeshInstance3D" parent="RampWall21"]
+mesh = SubResource("m22")
+[node name="Shape" type="CollisionShape3D" parent="RampWall21"]
+shape = SubResource("s22")
+
+[node name="RampWall22" type="StaticBody3D" parent="."]
+position = Vector3(2, 0.4, -29)
+[node name="Mesh" type="MeshInstance3D" parent="RampWall22"]
+mesh = SubResource("m23")
+[node name="Shape" type="CollisionShape3D" parent="RampWall22"]
+shape = SubResource("s23")
+
+[node name="PlantFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -2.15, -37)
+[node name="Mesh" type="MeshInstance3D" parent="PlantFloor"]
+mesh = SubResource("m24")
+[node name="Shape" type="CollisionShape3D" parent="PlantFloor"]
+shape = SubResource("s24")
+
+[node name="PlantCeiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.1, -37)
+[node name="Mesh" type="MeshInstance3D" parent="PlantCeiling"]
+mesh = SubResource("m25")
+[node name="Shape" type="CollisionShape3D" parent="PlantCeiling"]
+shape = SubResource("s25")
+
+[node name="PlantSide25" type="StaticBody3D" parent="."]
+position = Vector3(-4, -0.5, -37)
+[node name="Mesh" type="MeshInstance3D" parent="PlantSide25"]
+mesh = SubResource("m26")
+[node name="Shape" type="CollisionShape3D" parent="PlantSide25"]
+shape = SubResource("s26")
+
+[node name="PlantSide26" type="StaticBody3D" parent="."]
+position = Vector3(4, -0.5, -37)
+[node name="Mesh" type="MeshInstance3D" parent="PlantSide26"]
+mesh = SubResource("m27")
+[node name="Shape" type="CollisionShape3D" parent="PlantSide26"]
+shape = SubResource("s27")
+
+[node name="PlantEnd" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, -41)
+[node name="Mesh" type="MeshInstance3D" parent="PlantEnd"]
+mesh = SubResource("m28")
+[node name="Shape" type="CollisionShape3D" parent="PlantEnd"]
+shape = SubResource("s28")
+
+[node name="WestApproachFloor" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, -0.15, -26)
+[node name="Mesh" type="MeshInstance3D" parent="WestApproachFloor"]
+mesh = SubResource("m29")
+[node name="Shape" type="CollisionShape3D" parent="WestApproachFloor"]
+shape = SubResource("s29")
+
+[node name="WestApproachCeiling" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, 3.1, -26)
+[node name="Mesh" type="MeshInstance3D" parent="WestApproachCeiling"]
+mesh = SubResource("m30")
+[node name="Shape" type="CollisionShape3D" parent="WestApproachCeiling"]
+shape = SubResource("s30")
+
+[node name="WestBack" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, 1.5, -28)
+[node name="Mesh" type="MeshInstance3D" parent="WestBack"]
+mesh = SubResource("m31")
+[node name="Shape" type="CollisionShape3D" parent="WestBack"]
+shape = SubResource("s31")
+
+[node name="WestOuter" type="StaticBody3D" parent="."]
+position = Vector3(-9, 1.5, -26)
+[node name="Mesh" type="MeshInstance3D" parent="WestOuter"]
+mesh = SubResource("m32")
+[node name="Shape" type="CollisionShape3D" parent="WestOuter"]
+shape = SubResource("s32")
+
+[node name="EscapeBarrier" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-5.5, 1.3, -24)
+script = ExtResource("item")
+evidence_id = "escape"
+caption = "West escape approach"
+[node name="Mesh" type="MeshInstance3D" parent="EscapeBarrier"]
+mesh = SubResource("m33")
+[node name="Shape" type="CollisionShape3D" parent="EscapeBarrier"]
+shape = SubResource("s33")
+
+[node name="ExitSide33" type="StaticBody3D" parent="."]
+position = Vector3(-8, 1.5, -24)
+[node name="Mesh" type="MeshInstance3D" parent="ExitSide33"]
+mesh = SubResource("m34")
+[node name="Shape" type="CollisionShape3D" parent="ExitSide33"]
+shape = SubResource("s34")
+
+[node name="ExitSide34" type="StaticBody3D" parent="."]
+position = Vector3(-3, 1.5, -24)
+[node name="Mesh" type="MeshInstance3D" parent="ExitSide34"]
+mesh = SubResource("m35")
+[node name="Shape" type="CollisionShape3D" parent="ExitSide34"]
+shape = SubResource("s35")
+
+[node name="FinalGate" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-5.5, 1.3, -27.7)
+script = ExtResource("item")
+evidence_id = "escape"
+caption = "Final manual-release gate"
+[node name="Mesh" type="MeshInstance3D" parent="FinalGate"]
+mesh = SubResource("m36")
+[node name="Shape" type="CollisionShape3D" parent="FinalGate"]
+shape = SubResource("s36")
+
+[node name="Bed" type="StaticBody3D" parent="."]
+position = Vector3(-7, 0.4, -22)
+[node name="Mesh" type="MeshInstance3D" parent="Bed"]
+mesh = SubResource("m37")
+[node name="Shape" type="CollisionShape3D" parent="Bed"]
+shape = SubResource("s37")
+
+[node name="Table" type="StaticBody3D" parent="."]
+position = Vector3(-6, 0.5, -18.4)
+[node name="Mesh" type="MeshInstance3D" parent="Table"]
+mesh = SubResource("m38")
+[node name="Shape" type="CollisionShape3D" parent="Table"]
+shape = SubResource("s38")
+
+[node name="Seat" type="StaticBody3D" parent="."]
+position = Vector3(-8, 0.3, -18.8)
+[node name="Mesh" type="MeshInstance3D" parent="Seat"]
+mesh = SubResource("m39")
+[node name="Shape" type="CollisionShape3D" parent="Seat"]
+shape = SubResource("s39")
+
+[node name="Cupboard" type="StaticBody3D" parent="."]
+position = Vector3(-8.6, 1, -20)
+[node name="Mesh" type="MeshInstance3D" parent="Cupboard"]
+mesh = SubResource("m40")
+[node name="Shape" type="CollisionShape3D" parent="Cupboard"]
+shape = SubResource("s40")
+
+[node name="photo" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-6, 1.2, -18.4)
+script = ExtResource("item")
+evidence_id = "photo"
+caption = "Family photograph / cupboard latch"
+[node name="Mesh" type="MeshInstance3D" parent="photo"]
+mesh = SubResource("m41")
+[node name="Shape" type="CollisionShape3D" parent="photo"]
+shape = SubResource("s41")
+
+[node name="note" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-5.4, 1.06, -18.5)
+script = ExtResource("item")
+evidence_id = "note"
+caption = "Mina s handwritten note"
+[node name="Mesh" type="MeshInstance3D" parent="note"]
+mesh = SubResource("m42")
+[node name="Shape" type="CollisionShape3D" parent="note"]
+shape = SubResource("s42")
+
+[node name="key" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-8.2, 1.1, -20)
+script = ExtResource("item")
+evidence_id = "key"
+caption = "Spare WEST SERVICE key"
+[node name="Mesh" type="MeshInstance3D" parent="key"]
+mesh = SubResource("m43")
+[node name="Shape" type="CollisionShape3D" parent="key"]
+shape = SubResource("s43")
+
+[node name="link" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-7, 1.1, -22)
+script = ExtResource("item")
+evidence_id = "link"
+caption = "Insulated service link"
+[node name="Mesh" type="MeshInstance3D" parent="link"]
+mesh = SubResource("m44")
+[node name="Shape" type="CollisionShape3D" parent="link"]
+shape = SubResource("s44")
+
+[node name="Bench" type="StaticBody3D" parent="."]
+position = Vector3(5, 0.5, -21)
+[node name="Mesh" type="MeshInstance3D" parent="Bench"]
+mesh = SubResource("m45")
+[node name="Shape" type="CollisionShape3D" parent="Bench"]
+shape = SubResource("s45")
+
+[node name="fuse" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(5, 1.1, -21)
+script = ExtResource("item")
+evidence_id = "fuse"
+caption = "SERVICE fuse"
+[node name="Mesh" type="MeshInstance3D" parent="fuse"]
+mesh = SubResource("m46")
+[node name="Shape" type="CollisionShape3D" parent="fuse"]
+shape = SubResource("s46")
+
+[node name="Generator" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(0, -1, -39)
+script = ExtResource("item")
+evidence_id = "generator"
+caption = "Start inspection generator"
+[node name="Mesh" type="MeshInstance3D" parent="Generator"]
+mesh = SubResource("m47")
+[node name="Shape" type="CollisionShape3D" parent="Generator"]
+shape = SubResource("s47")
+
+[node name="warning" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-2.5, -0.6, -35)
+script = ExtResource("item")
+evidence_id = "warning"
+caption = "WARNING"
+[node name="Mesh" type="MeshInstance3D" parent="warning"]
+mesh = SubResource("m48")
+[node name="Shape" type="CollisionShape3D" parent="warning"]
+shape = SubResource("s48")
+
+[node name="panel" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(-1, -0.6, -35)
+script = ExtResource("item")
+evidence_id = "panel"
+caption = "PANEL"
+[node name="Mesh" type="MeshInstance3D" parent="panel"]
+mesh = SubResource("m49")
+[node name="Shape" type="CollisionShape3D" parent="panel"]
+shape = SubResource("s49")
+
+[node name="selector" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(1, -0.6, -35)
+script = ExtResource("item")
+evidence_id = "selector"
+caption = "SELECTOR"
+[node name="Mesh" type="MeshInstance3D" parent="selector"]
+mesh = SubResource("m50")
+[node name="Shape" type="CollisionShape3D" parent="selector"]
+shape = SubResource("s50")
+
+[node name="sealed" type="StaticBody3D" parent="." groups=["court"]]
+position = Vector3(1.48, 1.2, -12)
+script = ExtResource("item")
+evidence_id = "sealed"
+caption = "103 / sealed apartment"
+[node name="Mesh" type="MeshInstance3D" parent="sealed"]
+mesh = SubResource("m51")
+[node name="Shape" type="CollisionShape3D" parent="sealed"]
+shape = SubResource("s51")
+
+[node name="A" type="Label3D" parent="."]
+position = Vector3(-3, 2, -20)
+rotation_degrees = Vector3(0,90,0)
+text = "101 / MINA"
+font_size = 30
+pixel_size = 0.008
+
+[node name="B" type="Label3D" parent="."]
+position = Vector3(3, 2, -20)
+rotation_degrees = Vector3(0,-90,0)
+text = "102 / STORAGE"
+font_size = 30
+pixel_size = 0.008
+
+[node name="C" type="Label3D" parent="."]
+position = Vector3(0, 2.8, -24.8)
+rotation_degrees = Vector3(0,0,0)
+text = "WEST SERVICE / KEY REQUIRED"
+font_size = 30
+pixel_size = 0.008
+
+[node name="D" type="Label3D" parent="."]
+position = Vector3(0, 0.6, -40.8)
+rotation_degrees = Vector3(0,0,0)
+text = "SERVICE ONLY / RETURN ISOLATED"
+font_size = 30
+pixel_size = 0.008
+
+[node name="E" type="Label3D" parent="."]
+position = Vector3(-5.5, 2.6, -27.6)
+rotation_degrees = Vector3(0,0,0)
+text = "WEST EXIT / MANUAL RELEASE AHEAD"
+font_size = 30
+pixel_size = 0.008
+
+[node name="P" type="Label3D" parent="."]
+position = Vector3(-6, 1.6, -18.4)
+rotation_degrees = Vector3(0,0,0)
+text = "YUSUF AND TARA / DEC 2007"
+font_size = 30
+pixel_size = 0.008
+
+[node name="ApartmentLight" type="OmniLight3D" parent="."]
+position = Vector3(-5, 2.6, -20)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="StorageLight" type="OmniLight3D" parent="."]
+position = Vector3(5, 2.6, -20)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="HubLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.6, -22)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="RampLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 1, -29)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="ServiceLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.6, -37)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="ExitLight" type="OmniLight3D" parent="."]
+position = Vector3(-5.5, 2.6, -26)
+light_color = Color(0.8,0.75,0.58,1)
+light_energy = 1.8
+omni_range = 8.0

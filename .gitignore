@@ -1,0 +1,35 @@
+# Godot generated cache
+.godot/
+
+# Temporary files
+*.tmp
+*.log
+
+# Build outputs
+builds/
+exports/
+
+# Recovery backups
+qa/nightfall/*.zip
+
+# Local secrets
+.env
+.env.*
+# Godot generated data
+.godot/
+**/.godot/
+**/shader_cache/
+**/editor_settings-*.tres
+
+# QA generated profiles
+**/*-profile/
+**/profile/Godot/
+
+# Recovery and build archives
+qa/**/*.zip
+builds/
+exports/
+
+# Secrets
+.env
+.env.*
