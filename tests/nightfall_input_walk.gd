@@ -61,6 +61,8 @@ func run() -> void:
 	await walk(Vector3(3,0,1))
 	await walk(Vector3(3,0,-3))
 	await walk(Vector3(0,0,-3))
+	await walk(Vector3(0,0,-11))
+	await shot("observation",Vector3(3.5,1,-11))
 	await walk(Vector3(0,0,-14))
 	await shot("corridor",Vector3(0,1,-22))
 	await walk(Vector3(0,0,-20))
@@ -84,7 +86,7 @@ func run() -> void:
 	scene.hud.close_modal()
 	await walk(Vector3(.8,-2,-35))
 	await create_timer(3).timeout
-	await shot("double",Vector3(0,-.5,-34))
+	await shot("double",scene.m2.effects.figure.global_position+Vector3(0,1.3,0))
 	await walk(Vector3(0,0,-26))
 	await walk(Vector3(0,0,-20))
 	await walk(Vector3(4,0,-20))

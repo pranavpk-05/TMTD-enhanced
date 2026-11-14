@@ -3,7 +3,7 @@ extends "res://scripts/atmosphere/scare_director.gd"
 func boot() -> void:
 	events = [
 		{"id":"echo_steps", "source":"entered", "zone":Vector3(0,0,-10), "radius":6.0, "point":Vector3(0,0,-7), "effect":"steps", "priority":1},
-		{"id":"echo_door", "source":"tape", "zone":Vector3(0,0,-33), "radius":12.0, "point":Vector3(0,-2,-34), "effect":"door", "priority":2},
+		{"id":"echo_door", "source":"tape", "zone":Vector3(0,0,-33), "radius":12.0, "point":Vector3(-1.25,-2,-34), "effect":"door", "priority":2},
 		{"id":"echo_broadcast", "source":"decoded", "zone":Vector3(5,0,-20), "radius":6.0, "point":Vector3(2.6,0,-20), "effect":"broadcast", "priority":3}]
 	super.boot()
 	cooldown = 0

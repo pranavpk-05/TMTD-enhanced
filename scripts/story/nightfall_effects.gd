@@ -37,8 +37,10 @@ func _ready() -> void:
 	var cloth := StandardMaterial3D.new()
 	cloth.albedo_color = Color(.055,.065,.07)
 	cloth.roughness = .95
+	cloth.metallic_specular = 0.0
 	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(.22,.23,.2)
+	skin.albedo_color = Color(.065,.073,.065)
+	skin.metallic_specular = 0.0
 	kit.mesh_part(figure,kit.tailored_coat(),Vector3.ZERO,cloth)
 	for side in [-1,1]:
 		kit.capsule(figure,Vector3(side*.14,.4,0),.09,.8,cloth)
@@ -68,10 +70,6 @@ func _ready() -> void:
 	var mouth := BoxMesh.new()
 	mouth.size = Vector3(.065,.008,.009)
 	kit.mesh_part(head,mouth,Vector3(0,-.075,-.098),cloth)
-	for side in [-1,1]:
-		var lapel := BoxMesh.new()
-		lapel.size = Vector3(.12,.34,.025)
-		kit.mesh_part(figure,lapel,Vector3(side*.09,1.35,-.18),cloth).rotation.z = side*.24
 	for side in [-1,1]:
 		var boot = kit.capsule(figure,Vector3(side*.14,.08,-.07),.095,.24,cloth)
 		boot.rotation.x = PI/2
@@ -150,7 +148,7 @@ func advance(elapsed: float) -> void:
 	var emergence := smoothstep(reveal_at,reveal_at+1.1,elapsed)
 	figure.position.x = event.point.x + (1.0-emergence)*.45
 	if event.effect == "door":
-		figure.position.z = event.point.z - clampf((elapsed-3)*.3,0,1.4)
+		figure.position.z = event.point.z - clampf((elapsed-3)*.1,0,.45)
 		if elapsed > 5 and flow.player.position.z < -33 and flow.player.global_position.distance_to(figure.global_position) < 1.3:
 			# Authored local pressure only; the ramp is always an escape, discoveries survive.
 			flow.player.position = Vector3(0,0,-22)

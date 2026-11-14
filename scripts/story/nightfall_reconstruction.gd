@@ -10,6 +10,7 @@ var wood: Material
 var paper: Material
 var dark: Material
 var final_clock: float = -1
+var final_seen: float = 0
 var final_figure: Node3D
 var final_light: OmniLight3D
 var storm: AudioStreamPlayer3D
@@ -280,6 +281,7 @@ func begin_final() -> void:
 		return
 	if final_clock >= 0: return
 	final_clock = 0
+	final_seen = 0
 	final_audio.play()
 	endpoint_display.text = "ORIGINAL MASTER / RETRIEVING\n03:50 / SEVEN YEARS AGO"
 	flow.hud.notify("SESSION PLAYBACK / Your voice: 'Use my voice. She must never hear the final take.'",6)
@@ -308,10 +310,14 @@ func _process(delta: float) -> void:
 		endpoint_display.text = "SESSION 03 / SEVEN YEARS AGO\nSUBJECT: YOU / CALLER: SYNTHETIC"
 		# The performer turns to match the visitor. No forced player camera.
 		final_figure.rotation.y = lerp_angle(final_figure.rotation.y,atan2(flow.player.position.x+5.5,flow.player.position.z+30)+PI,delta*.8)
+		var subject := final_figure.global_position + Vector3(0,1.4,0)
+		var camera: Camera3D = flow.player.camera
+		if camera.is_position_in_frustum(subject) and flow.player.position.distance_to(final_figure.position) < 8:
+			final_seen += delta
 	if previous < 4.5 and final_clock >= 4.5:
 		flow.hud.notify("LIVE MICROPHONE / Your voice, behind the glass: 'I'm still here.' The call used your session.",7)
 		final_audio.play()
-	if final_clock >= 10:
+	if final_clock >= 10 and final_seen >= 1.5:
 		final_clock = -1
 		flow.m2.state.session_revealed = true
 		flow.m2.state.finished = true

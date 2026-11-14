@@ -1,6 +1,8 @@
 extends SceneTree
 var failures: int = 0
+var checks: int = 0
 func check(value: bool, label: String) -> void:
+	checks += 1
 	if not value:
 		failures += 1
 		push_error(label)
@@ -20,6 +22,9 @@ func run() -> void:
 	root.add_child(scene)
 	await process_frame
 	check(not scene.checkpoint.data.event, "fresh opening")
+	check(scene.player.position.z > 5, "fresh visit spawns at outer checkpoint")
+	scene.interact(scene.m2.get_node("session"))
+	check(scene.get_node("Facility/Reconstruction").final_clock < 0, "restricted session cannot start before isolation")
 	scene.interact(scene.get_node("TorchPickup"))
 	scene.interact(scene.get_node("Drawing"))
 	check(scene.hud.title.text.contains("RECOVERED CALL"), "new call evidence")
@@ -56,6 +61,9 @@ func run() -> void:
 	director._process(9.1)
 	check(not slice.effects.figure.visible, "Double cleanup")
 	director.cooldown = 0
+	scene.interact(slice.get_node("local"))
+	check(not slice.state.get("decoded",false), "source cannot be committed before comparing relay")
+	scene.hud.close_modal()
 	scene.interact(slice.get_node("relay"))
 	check(not slice.state.get("decoded",false), "wrong testimony does not solve")
 	scene.hud.close_modal()
@@ -77,6 +85,7 @@ func run() -> void:
 	scene.interact(slice.get_node("isolate"))
 	check(slice.state.get("isolated",false), "isolator succeeds after broadcast")
 	scene.player.position = Vector3(-5.5,0,-26)
+	scene.player.aim_at(Vector3(-5.5,1.5,-30))
 	scene.interact(slice.get_node("session"))
 	scene.get_node("Facility/Reconstruction")._process(10.1)
 	check(slice.state.get("finished",false), "slice endpoint")
@@ -92,7 +101,7 @@ func run() -> void:
 	scene.queue_free()
 	await process_frame
 	OS.delay_msec(400)
-	print("NIGHTFALL opening: 30 checks, failures=", failures)
+	print("NIGHTFALL opening: ",checks," checks, failures=", failures)
 	quit(1 if failures else 0)
 
 

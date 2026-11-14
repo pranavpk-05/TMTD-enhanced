@@ -97,7 +97,7 @@ func target(id: String, point: Vector3, caption: String) -> void:
 		knob.position = Vector3(x,0,.14)
 		item.add_child(knob)
 	var label := Label3D.new()
-	label.text = {"tape":"LOCAL 03","local":"LOCAL","relay":"RELAY","isolate":"ISOLATE","fuse":"ARCHIVE LINK","power":"ARCHIVE FEED"}.get(id,id)
+	label.text = {"tape":"LOCAL 03","local":"LOCAL","relay":"RELAY","isolate":"ISOLATE","fuse":"ARCHIVE LINK","power":"ARCHIVE FEED","session":"PLAY ORIGINAL"}.get(id,id)
 	label.font_size = 24
 	label.pixel_size = .0015
 	label.position = Vector3(0,0,.14)
