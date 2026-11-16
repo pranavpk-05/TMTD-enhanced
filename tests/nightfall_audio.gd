@@ -111,8 +111,12 @@ func run() -> void:
 	check(not fx.tail_sent,"after-stop footfalls wait until movement actually stops")
 	scene.player.velocity = Vector3.ZERO
 	fx.advance(6.1)
-	check(fx.tail_sent and fx.pending_steps.size() == 4,"three extra footsteps continue after stopping")
+	check(fx.tail_sent and fx.pending_steps.size() == 2,"two footsteps replace pending echoes after stopping")
+	check(is_equal_approx(fx.pending_steps[0].at-fx.time,.22) and is_equal_approx(fx.pending_steps[1].at-fx.time,.95),"stopped tail retains uneven timing")
+	fx.advance(6.2)
+	check(fx.pending_steps.size() == 2,"stopped tail is scheduled once")
 	fx.cleanup()
+	check(fx.pending_steps.is_empty(),"cleanup cancels stopped tail")
 	mix.enqueue(["address"],Vector3(5,1.6,-21.2),"broadcast")
 	mix.enqueue(["answer"],Vector3(-6,1.5,-20),"broadcast")
 	mix._process(.5)

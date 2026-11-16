@@ -92,6 +92,8 @@ func run() -> void:
 		box.size = Vector3(2,.2,12); shape.shape = box; body.add_child(shape); root.add_child(body)
 		await place(Vector3(20+index*4,.04,4),Vector3(20+index*4,1.6,-4))
 		Input.action_press("move_forward"); await frames(80); Input.action_release("move_forward")
+		if mix.contacts.size() < 2 or mix.surface != mix.Footsteps.SURFACES[index]:
+			print("FOLEY fixture diagnostics contacts=",mix.contacts.size()," surface=",mix.surface," position=",scene.player.position," floor=",scene.player.is_on_floor()," locked=",scene.player.locked)
 		check(mix.contacts.size() >= 2 and mix.surface == mix.Footsteps.SURFACES[index],"surface input fixture: "+mix.Footsteps.SURFACES[index])
 		body.queue_free()
 	if recorder:

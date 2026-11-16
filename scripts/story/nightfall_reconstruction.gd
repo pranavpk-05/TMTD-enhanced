@@ -297,7 +297,7 @@ func recording_suite() -> void:
 	endpoint_display = placard("SESSION 03 / SEALED",Vector3(-5.5,2.36,-28.12),0,.0025)
 	final_light = lamp(Vector3(-5.5,2.6,-29.5),Color(.62,.07,.035),.1,6)
 	final_rim = lamp(Vector3(-6.6,1.9,-31.2),Color(.22,.42,.55),0,3)
-	final_figure = flow.m2.effects.figure.duplicate()
+	final_figure = preload("res://scenes/characters/Double.tscn").instantiate()
 	add_child(final_figure)
 	final_figure.position = Vector3(-5.5,0,-30)
 	final_figure.hide()
@@ -322,6 +322,7 @@ func begin_final() -> void:
 		flow.hud.inspect("slice_end")
 		return
 	if final_clock >= 0: return
+	final_figure.reset_pose()
 	final_clock = 0
 	final_seen = 0
 	var mix: Node = flow.get_node("Atmosphere/Ambience")
@@ -351,6 +352,7 @@ func _process(delta: float) -> void:
 	final_clock += delta
 	if final_clock >= 2.2:
 		final_figure.show()
+		final_figure.pose(final_clock,flow.player.camera.global_position,false)
 		final_light.light_energy = .28
 		final_rim.light_energy = .35
 		final_figure.position.y = lerpf(-.42,0,smoothstep(4.5,6.5,final_clock))
@@ -361,6 +363,8 @@ func _process(delta: float) -> void:
 		var camera: Camera3D = flow.player.camera
 		if camera.is_position_in_frustum(subject) and flow.player.position.distance_to(final_figure.position) < 8:
 			final_seen += delta
+	if previous < 6.5 and final_clock >= 6.5:
+		final_figure.imitate(flow.player.velocity.dot(flow.player.global_basis.x))
 	if previous < 4.5 and final_clock >= 4.5:
 		flow.hud.notify("LIVE MICROPHONE / Your voice, behind the glass: 'I'm still here.' The call used your session.",7)
 	if final_clock >= 10 and final_seen >= 1.5 and not flow.get_node("Atmosphere/Ambience").has_group("final"):

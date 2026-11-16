@@ -1,3 +1,15 @@
+# Current development / M2.9 - 2026-11-16
+
+Session 04 is connected to the existing F5 scene `scenes/slice/NightfallOpening.tscn`. Close Session 03's card, use RETURN AUDIT at the suite's west side, enter the new west-service memory-audit room. Compare A/B, read service order/ledger, isolate ROOM and press LEFT, conclude B reconstructs consent, preserve or erase its accessible copy, then play RETURNED CALL and observe the booth. Session 04's ending points to original WITNESS 04 intake, explicitly not yet connected. Existing area/Session 03 replay instructions below remain valid.
+
+Same schema-1 Nightfall save; `finished/session_revealed` still mean Session 03. New `s04_started`, records/clues/test/solved/double/choice/erased/done booleans preserve chapter discoveries and decision. Missing flags default false for M2.8 saves. ROOM selection, player transform, pose and dialogue cursor are transient; replay unfinished playback after reload. A completed Session 04 checkpoint restores an explorable room and ending case note. Erasing B never removes essential progress. New visit resets the whole profile, as before.
+
+See newest NIGHTFALL_HANDOFF.md for actual validation/capture paths and remaining acceptance. Prior recovery snapshot follows; do not restore it over current source to resume M2.9.
+
+---
+
+> Development resumed 2026-11-16: live Double integration now implemented; M2.8 acceptance remains open. See the newest NIGHTFALL_HANDOFF.md section. The recovery snapshot below describes the pre-resume checkpoint.
+
 # Exact game state checkpoint — 2026-11-16
 
 Checkpoint scope: preserve the complete on-disk Enhanced Edition at **M2.8 — The Double Character Overhaul and Horror Audio Repair**. No gameplay implementation was changed for this checkpoint. Read `NIGHTFALL_HANDOFF.md` and `AGENTS.md` before continuing. Historical notes below the new handoff section describe earlier builds and are not current acceptance claims.

@@ -21,3 +21,6 @@ Record dry, without reverb, telephone filtering or noise: those are supplied by 
 Opening handset lines are close/non-positional. Recovered tapes come from the receiver. During the broadcast, the radio addresses the player, then a response comes from 101. The finale plays the old session from the microphone, leaves a deliberate gap, then answers from behind the glass. Only one spoken line plays at a time. Bus settings include Master, Music, Ambience, Effects and Dialogue, saved separately from older Enhanced Edition settings.
 
 Human approval is still required for emotional delivery, intelligibility through filters, left/right localization on headphones and speakers, loop seams, relative level and whether the encounters frighten anyone. Automated playback checks cannot establish these.
+
+## Session 04 slots (pending)
+Four new human performances: `s04_a` Maya's intake refusal; `s04_b` reconstructed consent in the same human voice; `s04_address` her personal memory of the crossed-out signature; `s04_reply` Subject 03's uncertain memory of the chair. Manifest contains exact text and approval/rights guards. `s04_gap` is an unvoiced system caption for silence. Existing nine performances remain pending.

@@ -36,52 +36,10 @@ func _ready() -> void:
 	footsteps.pitch_scale = .86
 	add_child(footsteps)
 	flow.get_node("Atmosphere/Ambience").footfall.connect(record_footfall)
-	figure = Node3D.new()
+	figure = preload("res://scenes/characters/Double.tscn").instantiate()
 	add_child(figure)
-	var kit = preload("res://scripts/visuals/round_presentation.gd").new()
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = Color(.055,.065,.07)
-	cloth.roughness = .95
-	cloth.metallic_specular = 0.0
-	var skin := StandardMaterial3D.new()
-	# Retain a readable face/hand response inside the directed beam, with the
-	# silhouette remaining dark under the much weaker practical lighting.
-	skin.albedo_color = Color(.16,.17,.15)
-	skin.metallic_specular = 0.0
-	kit.mesh_part(figure,kit.tailored_coat(),Vector3.ZERO,cloth)
-	for side in [-1,1]:
-		kit.capsule(figure,Vector3(side*.14,.4,0),.09,.8,cloth)
-		var arm = kit.capsule(figure,Vector3(side*.32,1.12,0),.075,.69,cloth)
-		arm.rotation.z = side*.09
-		kit.capsule(figure,Vector3(side*.35,.72,-.035),.045,.19,skin)
-	head = Node3D.new()
-	head.position = Vector3(0,1.72,-.035)
-	figure.add_child(head)
-	var skull := SphereMesh.new()
-	skull.radius = .125
-	skull.height = .32
-	skull.radial_segments = 24
-	skull.rings = 12
-	kit.mesh_part(head,skull,Vector3.ZERO,skin).scale.z = .83
-	var hair := SphereMesh.new()
-	hair.radius = .13
-	hair.height = .23
-	kit.mesh_part(head,hair,Vector3(0,.085,.025),cloth)
-	# Recessed sockets and a narrow profile, rather than a blank capsule face.
-	for side in [-1,1]:
-		var socket := SphereMesh.new()
-		socket.radius = .032
-		socket.height = .024
-		kit.mesh_part(head,socket,Vector3(side*.05,.018,-.096),cloth).scale.z = .35
-	kit.capsule(head,Vector3(0,-.015,-.105),.019,.065,skin).rotation.x = -.3
-	var mouth := BoxMesh.new()
-	mouth.size = Vector3(.065,.008,.009)
-	kit.mesh_part(head,mouth,Vector3(0,-.075,-.098),cloth)
-	for side in [-1,1]:
-		var boot = kit.capsule(figure,Vector3(side*.14,.08,-.07),.095,.24,cloth)
-		boot.rotation.x = PI/2
-	head.rotation.x = -.13
-	kit.free()
+	head = figure.head
+	figure.foot_contact.connect(actor_foot_contact)
 	figure.hide()
 	rim = OmniLight3D.new()
 	rim.light_color = Color(.48,.65,.75)
@@ -137,6 +95,7 @@ func begin(value: Dictionary) -> void:
 	shifted_after_glance = false
 	step_serial = 0
 	step_clock = .15
+	figure.reset_pose()
 	figure.position = value.point
 	figure.rotation.y = PI if value.effect == "broadcast" else 0.0
 	rim.position = value.point + Vector3(.9,1.8,.4)
@@ -190,7 +149,12 @@ func advance(elapsed: float) -> void:
 			flow.player.velocity = Vector3.ZERO
 			flow.hud.notify("The voice takes your breath. You stumble back to the junction. The local tape is still in your hand.",8)
 
-	head.rotation.z = lerpf(0,.24,clampf((elapsed-reveal_at-1)/3,0,1))
+	if elapsed >= reveal_at:
+		if last_beat < 0 and elapsed >= reveal_at + 1.0:
+			last_beat = 0
+			figure.imitate(flow.player.velocity.dot(flow.player.global_basis.x))
+		figure.pose(elapsed, flow.player.camera.global_position, event.effect == "door" and elapsed > 3 and elapsed < 7.5)
+
 	rim.light_energy = .09 * emergence if figure.visible else 0.0
 	if event.effect == "broadcast" and not flow.m2.reduced:
 		flow.get_node("CorridorLight").light_energy = lerpf(base_energy,.025,clampf(elapsed/2,0,1)) if elapsed < 6 else lerpf(.025,base_energy,clampf((elapsed-6)/2,0,1))
@@ -215,6 +179,13 @@ func _process(delta: float) -> void:
 			footsteps.stream = preload("res://scripts/audio/footstep_bank.gd").sample("concrete",step_serial%3)
 			footsteps.play()
 			pending_steps.remove_at(i)
+func actor_foot_contact(point: Vector3) -> void:
+	if flow.player.locked or event.get("effect", "") != "door" or not figure.visible: return
+	footsteps.global_position = point + Vector3(0,.1,0)
+	footsteps.stream = preload("res://scripts/audio/footstep_bank.gd").sample("concrete",step_serial%3)
+	step_serial += 1
+	footsteps.play()
+
 func record_footfall(point: Vector3) -> void:
 	if event.get("effect", "") != "steps" or tail_sent or pending_steps.size() >= 12: return
 	pending_steps.append({"at":time+[.38,.53,.46][step_serial%3],"point":point+flow.player.global_basis.z*1.7+Vector3(0,.1,0)})

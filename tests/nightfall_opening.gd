@@ -50,7 +50,7 @@ func run() -> void:
 	scene.hud.notice_time = 0
 	check(director.start_event(director.events[0]), "footsteps eligible")
 	slice.effects.advance(6)
-	check(slice.effects.pending_steps.size() == 3, "steps continue after stop")
+	check(slice.effects.pending_steps.size() == 2, "two steps continue after stop")
 	director._process(9.1)
 	director.cooldown = 0
 	scene.interact(slice.get_node("tape"))

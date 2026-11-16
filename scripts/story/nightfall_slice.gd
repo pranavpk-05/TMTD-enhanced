@@ -5,6 +5,7 @@ var flow: Node3D
 var effects: Node3D
 var director: Node
 var reduced: bool = false
+var session04: Node3D
 func _ready() -> void:
 	flow = get_parent()
 	state = flow.checkpoint.data.get("nightfall", {}).duplicate()
@@ -104,6 +105,7 @@ func use(target_node: Node) -> bool:
 	if target_node.has_meta("room_door"):
 		if not flow.player.locked: target_node.set_open(not target_node.opened)
 		return true
+	if is_instance_valid(session04) and session04.use(target_node): return true
 	if not target_node.is_in_group("nightfall"):
 		return false
 	if flow.player.locked:
@@ -165,6 +167,7 @@ func update_objective() -> void:
 	if state.get("local_heard",false) and not state.get("decoded",false): objective = "Compare the RELAY reply, then select the source that preserves her refusal"
 	if state.get("isolated",false): objective = "Return to 101; enter west service and inspect the sealed recording suite"
 	if state.get("finished",false): objective = "Session 03 recovered / E: revisit evidence / Esc: replay or reload"
+	if state.get("finished",false) and is_instance_valid(session04): objective = session04.objective()
 	flow.hud.objective.text = objective
 func _process(delta: float) -> void:
 	if flow.player.locked:

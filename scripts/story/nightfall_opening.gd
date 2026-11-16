@@ -42,6 +42,9 @@ func _ready() -> void:
 	var facility = preload("res://scripts/story/nightfall_facility.gd").new()
 	facility.name = "Facility"
 	add_child(facility)
+	m2.session04 = preload("res://scripts/story/nightfall_session04.gd").new()
+	m2.session04.name = "Session04"
+	m2.add_child(m2.session04)
 	update_objective()
 
 func update_objective() -> void:

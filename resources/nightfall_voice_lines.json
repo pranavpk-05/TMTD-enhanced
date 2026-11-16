@@ -79,5 +79,50 @@
     "file": "res://assets/audio/voice/protagonist-imitation.wav",
     "approved": false,
     "rights": ""
+  },
+  "s04_a": {
+    "speaker": "MAYA / INTAKE",
+    "text": "Don't send him out with my answer. I said no. If he remembers this room, ask him which side of the glass he was on.",
+    "seconds": 9,
+    "bus": "Tape",
+    "file": "res://assets/audio/voice/s04_a.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "s04_b": {
+    "speaker": "MAYA / RETURN",
+    "text": "Send him out with my answer. I said yes.",
+    "seconds": 5,
+    "bus": "Tape",
+    "file": "res://assets/audio/voice/s04_b.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "s04_address": {
+    "speaker": "MAYA / ADDRESSED COPY",
+    "text": "You always cross out the last stroke. I used to think that meant you were certain. If you remember me saying yes, find the room where I was allowed to say no.",
+    "seconds": 12,
+    "bus": "RoomVoice",
+    "file": "res://assets/audio/voice/s04_address.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "s04_reply": {
+    "speaker": "SUBJECT 03 / RETURN",
+    "text": "I remember the chair. I don't remember which side.",
+    "seconds": 5,
+    "bus": "RoomVoice",
+    "file": "res://assets/audio/voice/s04_reply.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "s04_gap": {
+    "speaker": "AUDIT / COPY ERASED",
+    "text": "[The return-copy channel is silent. The intake message remains.]",
+    "seconds": 4,
+    "bus": "RoomVoice",
+    "file": "res://assets/audio/voice/s04_gap.wav",
+    "approved": false,
+    "rights": ""
   }
 }

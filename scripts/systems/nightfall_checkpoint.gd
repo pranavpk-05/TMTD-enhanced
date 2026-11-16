@@ -73,6 +73,15 @@ func valid(value: Variant) -> bool:
 		if value.nightfall.get("decoded",false) and not value.nightfall.get("tape",false): return false
 		if value.nightfall.get("isolated",false) and not value.nightfall.get("decoded",false): return false
 		if value.nightfall.get("finished",false) and not value.nightfall.get("isolated",false): return false
+		var n: Dictionary = value.nightfall
+		if n.get("s04_started",false) and not (n.get("finished",false) and n.get("session_revealed",false)): return false
+		for key in ["s04_a","s04_b","s04_order","s04_ledger","s04_double"]:
+			if n.get(key,false) and not n.get("s04_started",false): return false
+		if n.get("s04_test",false) and not (n.get("s04_a",false) and n.get("s04_b",false) and n.get("s04_order",false) and n.get("s04_ledger",false)): return false
+		if n.get("s04_solved",false) and not n.get("s04_test",false): return false
+		if n.get("s04_choice",false) and not n.get("s04_solved",false): return false
+		if n.get("s04_erased",false) and not n.get("s04_choice",false): return false
+		if n.get("s04_done",false) and not (n.get("s04_choice",false) and n.get("s04_double",false)): return false
 	return true
 
 func read_checkpoint() -> bool:

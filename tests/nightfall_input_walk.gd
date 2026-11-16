@@ -119,9 +119,13 @@ func run() -> void:
 	await process_frame
 	if not scene.m2.state.get("finished",false): failures += 1
 	if scene.get_node("Facility").layout.get_node("EscapeBarrier").collision_layer != 0: failures += 1
+	await chapter_extension()
 	print("NIGHTFALL INPUT WALK failures=",failures," route_seconds=",(Time.get_ticks_msec()-start)/1000.0)
 	scene.queue_free()
 	await process_frame
 	OS.delay_msec(400)
 	quit(1 if failures else 0)
 
+
+func chapter_extension() -> void:
+	pass

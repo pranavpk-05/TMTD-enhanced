@@ -55,7 +55,7 @@ func inspect(kind: String) -> void:
 			description.text = "The local tape preserves her refusal. The relay changes the same sentence into consent, with tomorrow's timestamp.\nShe was trying to stop an imitation of you. This call did not prove she survived.\nDisconnect the outgoing relay after it releases. Keep the local recording."
 		"slice_end":
 			title.text = "SESSION 03 / THE ORIGINAL VOICE"
-			description.text = "Seven years ago. Your name. Your voice authorizing the final take.\nCALLER: SYNTHETIC / SOURCE: SESSION 03\nThe call was assembled from your recording. But the refusal on the local tape is hers.\nBehind the glass, the figure waits for you to speak first.\nWhy were you here before she vanished?\nEND OF VISIT / Close to inspect the suite. Esc: New visit or reload."
+			description.text = "Seven years ago. Your name. Your voice authorizing the final take.\nCALLER: SYNTHETIC / SOURCE: SESSION 03\nThe call was assembled from your recording. But the refusal on the local tape is hers.\nBehind the glass, the figure waits for you to speak first.\nWhy were you here before she vanished?\nClose this record. Use the RETURN AUDIT terminal beside the suite to continue."
 		_:
 			title.text = "ARCHIVE / UNREADABLE RECORD"
 			description.text = "The label has been removed. Look for an original local copy in the archive."
