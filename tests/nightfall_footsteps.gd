@@ -6,6 +6,7 @@ var checks: int = 0
 var capture: AudioEffectCapture
 var recorder: AudioEffectRecord
 var peak: float = 0
+var steering: Vector3 = Vector3.INF
 func _initialize() -> void:
 	call_deferred("run")
 func check(value: bool, label: String) -> void:
@@ -13,6 +14,7 @@ func check(value: bool, label: String) -> void:
 	if not value: failures += 1; push_error(label)
 func frames(count: int) -> void:
 	for frame in range(count):
+		if steering != Vector3.INF: scene.player.aim_at(steering)
 		await physics_frame
 		if capture:
 			var audio: PackedVector2Array = capture.get_buffer(capture.get_frames_available())
@@ -91,11 +93,28 @@ func run() -> void:
 		var shape := CollisionShape3D.new(); var box := BoxShape3D.new()
 		box.size = Vector3(2,.2,12); shape.shape = box; body.add_child(shape); root.add_child(body)
 		await place(Vector3(20+index*4,.04,4),Vector3(20+index*4,1.6,-4))
+		steering = Vector3(20+index*4,1.6,-4)
 		Input.action_press("move_forward"); await frames(80); Input.action_release("move_forward")
+		steering = Vector3.INF
+		check(scene.player.is_on_floor() and absf(scene.player.position.x-body.position.x) < .6,"material fixture stays on its actual platform")
 		if mix.contacts.size() < 2 or mix.surface != mix.Footsteps.SURFACES[index]:
 			print("FOLEY fixture diagnostics contacts=",mix.contacts.size()," surface=",mix.surface," position=",scene.player.position," floor=",scene.player.is_on_floor()," locked=",scene.player.locked)
 		check(mix.contacts.size() >= 2 and mix.surface == mix.Footsteps.SURFACES[index],"surface input fixture: "+mix.Footsteps.SURFACES[index])
 		body.queue_free()
+	await place(Vector3(-3,.05,10),Vector3(4,1.62,10))
+	var still: int = mix.contacts.size()
+	for frame in range(60):
+		scene.player.yaw_target += .035
+		await frames(1)
+	check(mix.contacts.size() == still,"turning in place produces no phantom contacts")
+	scene.save()
+	scene.queue_free(); await process_frame
+	scene = packed.instantiate(); root.add_child(scene); await process_frame
+	mix = scene.get_node("Atmosphere/Ambience")
+	mix.stop_dialogue(); scene.m2.director.set_process(false)
+	await place(Vector3(-3,.05,10),Vector3(4,1.62,10))
+	Input.action_press("move_forward"); await frames(100); Input.action_release("move_forward")
+	check(mix.contacts.size() >= 3 and mix.surface == "concrete","reload reconnects locomotion Foley")
 	if recorder:
 		await frames(15)
 		recorder.set_recording_active(false)

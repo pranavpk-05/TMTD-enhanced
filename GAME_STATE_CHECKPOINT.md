@@ -1,3 +1,5 @@
+> M2.9.1 polish: same Sessions 01?04 route, story flags and schema-1 saves. Added RETURN AUDIT sign, articulated motion/turn refinements and expanded Foley reliability checks. See newest NIGHTFALL_HANDOFF.md for evidence and remaining review; no save migration or reset is needed.
+
 # Current development / M2.9 - 2026-11-16
 
 Session 04 is connected to the existing F5 scene `scenes/slice/NightfallOpening.tscn`. Close Session 03's card, use RETURN AUDIT at the suite's west side, enter the new west-service memory-audit room. Compare A/B, read service order/ledger, isolate ROOM and press LEFT, conclude B reconstructs consent, preserve or erase its accessible copy, then play RETURNED CALL and observe the booth. Session 04's ending points to original WITNESS 04 intake, explicitly not yet connected. Existing area/Session 03 replay instructions below remain valid.

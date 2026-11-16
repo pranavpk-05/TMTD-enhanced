@@ -100,7 +100,7 @@ func begin(value: Dictionary) -> void:
 	figure.rotation.y = PI if value.effect == "broadcast" else 0.0
 	rim.position = value.point + Vector3(.9,1.8,.4)
 	if value.effect == "door":
-		figure.show()
+		# Keep the figure concealed through the existing creak/anticipation beat.
 		audio.position = value.point+Vector3(0,1.3,0)
 		audio.stream = preload("res://assets/audio/atmosphere/creak.wav")
 		audio.volume_db = -20
@@ -150,6 +150,9 @@ func advance(elapsed: float) -> void:
 			flow.hud.notify("The voice takes your breath. You stumble back to the junction. The local tape is still in your hand.",8)
 
 	if elapsed >= reveal_at:
+		if event.effect == "broadcast":
+			var toward: Vector3 = flow.player.camera.global_position-figure.global_position
+			figure.turn_toward(atan2(-toward.x,-toward.z),maxf(0,elapsed-figure.last_clock))
 		if last_beat < 0 and elapsed >= reveal_at + 1.0:
 			last_beat = 0
 			figure.imitate(flow.player.velocity.dot(flow.player.global_basis.x))

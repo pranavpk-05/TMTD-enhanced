@@ -103,6 +103,8 @@ func chapter_extension() -> void:
 		if chapter.flag("s04_done"): break
 		scene.player.aim_at(chapter.actor.global_position+Vector3(0,1.4,0))
 		await physics_frame
+	if not chapter.flag("s04_done"):
+		print("PRESERVE diagnostic clock=",chapter.clock," seen=",chapter.seen," position=",chapter.actor.position," yaw=",chapter.actor.rotation.y," audio=",scene.get_node("Atmosphere/Ambience").speaking)
 	check(chapter.flag("s04_done"),"preserve reaches earned revelation")
 	scene.hud.close_modal()
 	check(scene.hud.objective.text.contains("continuation pending"),"endpoint gives honest next objective")

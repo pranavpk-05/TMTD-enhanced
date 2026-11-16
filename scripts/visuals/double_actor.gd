@@ -153,7 +153,10 @@ func build_animation() -> void:
 		var clip := Animation.new()
 		clip.length = 8 if id == "Idle" else 2.4
 		clip.loop_mode = Animation.LOOP_LINEAR if id in ["Idle","Walk"] else Animation.LOOP_NONE
+		track(clip,"Pelvis:position",[0,.6,1.2,1.8,2.4],[Vector3(0,.91,0),Vector3(.012,.919,0),Vector3(0,.91,0),Vector3(-.012,.919,0),Vector3(0,.91,0)] if id == "Walk" else [Vector3(0,.91,0),Vector3(0,.91,0),Vector3(0,.91,0),Vector3(0,.91,0),Vector3(0,.91,0)])
+		if id != "Idle": track(clip,"Pelvis/Chest/HeadLook/Cant:rotation",[0,2.4],[Vector3(-.035,0,-.035),Vector3(-.035,0,-.035)])
 		if id == "Idle":
+			track(clip,"Pelvis/Chest:rotation",[0,8],[Vector3.ZERO,Vector3.ZERO])
 			track(clip,"Pelvis/Chest:position",[0,2.6,5.5,8],[Vector3(0,.24,0),Vector3(0,.244,0),Vector3(0,.24,0),Vector3(0,.24,0)])
 			track(clip,"Pelvis/Chest/HeadLook/Cant:rotation",[0,4.8,8],[Vector3(-.035,0,-.035),Vector3(-.035,0,.17),Vector3(-.035,0,-.035)])
 		else:
@@ -164,8 +167,11 @@ func build_animation() -> void:
 			var side: float = -1 if suffix == "L" else 1
 			var leg_path: String = "Pelvis/Leg"+suffix
 			track(clip,leg_path+":rotation",[0,.32,1.0,1.58,2.4],[Vector3(side*.16,0,0),Vector3(side*.16,0,0),Vector3(-side*.16,0,0),Vector3(-side*.16,0,0),Vector3(side*.16,0,0)] if id == "Walk" else [Vector3.ZERO,Vector3.ZERO,Vector3.ZERO,Vector3.ZERO,Vector3.ZERO])
-			track(clip,leg_path+"/Knee:rotation",[0,.6,1.2,1.8,2.4],[Vector3.ZERO,Vector3(.08 if side < 0 and id == "Walk" else 0,0,0),Vector3.ZERO,Vector3(.08 if side > 0 and id == "Walk" else 0,0,0),Vector3.ZERO])
-			track(clip,"Pelvis/Chest/Arm"+suffix+":rotation",[0,1.2,2.4],[Vector3(.04,0,side*.05),Vector3(-side*.09 if id == "Walk" else .04,0,side*.05),Vector3(.04,0,side*.05)])
+			track(clip,leg_path+"/Knee:rotation",[0,.6,1.2,1.8,2.4],[Vector3.ZERO,Vector3(.23 if side < 0 and id == "Walk" else 0,0,0),Vector3.ZERO,Vector3(.23 if side > 0 and id == "Walk" else 0,0,0),Vector3.ZERO])
+			var raised: bool = id == ("ImitateL" if suffix == "L" else "ImitateR")
+			var rest := Vector3(.04,0,side*.05)
+			track(clip,"Pelvis/Chest/Arm"+suffix+":rotation",[0,.7,1.65,2.4],[rest,Vector3(.62,0,side*.12) if raised else Vector3(-side*.12,0,side*.05) if id == "Walk" else rest,Vector3(.62,0,side*.12) if raised else Vector3(side*.12,0,side*.05) if id == "Walk" else rest,rest])
+			track(clip,"Pelvis/Chest/Arm"+suffix+"/Elbow:rotation",[0,.8,1.7,2.4],[Vector3(-.06,0,0),Vector3(.85 if raised else -.06,0,0),Vector3(.85 if raised else -.06,0,0),Vector3(-.06,0,0)])
 		if id == "Walk":
 			var index := clip.add_track(Animation.TYPE_METHOD)
 			clip.track_set_path(index,NodePath("."))
@@ -181,7 +187,7 @@ func build_animation() -> void:
 	for from in ["Idle","Walk","ImitateL","ImitateR"]:
 		for to in ["Idle","Walk","ImitateL","ImitateR"]:
 			if from == to: continue
-			var transition := AnimationNodeStateMachineTransition.new(); transition.xfade_time = .15; states.add_transition(from,to,transition)
+			var transition := AnimationNodeStateMachineTransition.new(); transition.xfade_time = .32; states.add_transition(from,to,transition)
 	tree.tree_root = states
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
@@ -208,7 +214,7 @@ func imitate(side: float) -> void:
 	playback.travel(mode)
 
 func pose(clock: float, viewer: Vector3, moving: bool) -> void:
-	var delta: float = maxf(0,clock-last_clock)
+	var delta: float = minf(.1,maxf(0,clock-last_clock))
 	last_clock = clock
 	mirror_left = maxf(0,mirror_left-delta)
 	var next: String = "Walk" if moving else mode if mirror_left > 0 else "Idle"
@@ -217,3 +223,6 @@ func pose(clock: float, viewer: Vector3, moving: bool) -> void:
 	var local: Vector3 = to_local(viewer)-Vector3(0,1.65,0)
 	gaze_yaw = lerp_angle(gaze_yaw,clampf(atan2(-local.x,-local.z),-.95,.95),1-exp(-delta*.8))
 	head.rotation.y = gaze_yaw
+
+func turn_toward(yaw: float, delta: float) -> void:
+	rotation.y = rotate_toward(rotation.y,yaw,minf(delta,.1)*.85)

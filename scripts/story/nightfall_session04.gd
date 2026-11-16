@@ -92,6 +92,7 @@ func _ready() -> void:
 	room.placard("B / RETURN",Vector3(-15,1.8,-29),0,.002)
 	room.placard("REFERENCE / DO NOT RELEASE",Vector3(-12,2.5,-32.7),0,.002)
 	screen = room.placard("RETURN CHANNEL / SEALED",Vector3(-13,2.25,-30.24),0,.002)
+	room.placard("RETURN AUDIT  /  SESSION 04",Vector3(-7.7,1.95,-27.55),0,.002)
 	control("s04_identity",Vector3(-7.7,1.3,-27.5),"Return audit / identify visitor","RETURN AUDIT")
 	control("s04_a",Vector3(-11,1.15,-28.45),"Play intake record A","PLAY A")
 	control("s04_b",Vector3(-15,1.15,-28.45),"Play return record B","PLAY B")
@@ -108,6 +109,7 @@ func _ready() -> void:
 	actor = preload("res://scenes/characters/Double.tscn").instantiate()
 	add_child(actor)
 	actor.position = Vector3(-16.3,0,-31.7)
+	actor.rotation.y = -PI/2
 	actor.hide()
 	kit.flush()
 	# Added after reconstruction flushed its batches.
@@ -220,11 +222,12 @@ func _process(delta: float) -> void:
 			commit("s04_double")
 		if not arrived:
 			actor.position.x = move_toward(actor.position.x,-12,delta*.5)
-			actor.rotation.y = -PI/2
+			actor.turn_toward(-PI/2,delta)
 			if actor.position.x >= -12.01:
 				arrived = true
-				actor.rotation.y = 0
+				actor.turn_toward(0,delta)
 				actor.imitate(-1)
+		if arrived and not retiring: actor.turn_toward(0,delta)
 		if clock < 0:
 			actor.pose(actor.last_clock+delta,flow.player.camera.global_position,not arrived)
 	if clock < 0: return
@@ -238,8 +241,9 @@ func _process(delta: float) -> void:
 		retiring = true
 		actor.imitate(-1)
 	if retiring:
-		actor.position.x = move_toward(actor.position.x,-16.3,delta*.48)
-		actor.rotation.y = PI/2
+		actor.turn_toward(PI/2,delta)
+		if absf(angle_difference(actor.rotation.y,PI/2)) < .2:
+			actor.position.x = move_toward(actor.position.x,-16.3,delta*.48)
 	if clock >= 12 and actor.position.x <= -16.2 and seen >= 1.0 and not flow.get_node("Atmosphere/Ambience").has_group("s04_final"):
 		commit("s04_done")
 		clock = -1

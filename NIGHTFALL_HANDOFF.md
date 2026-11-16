@@ -1,3 +1,22 @@
+# M2.9.1 / Cinematic polish - 2026-11-16
+
+Continued from ddb4f53. Targeted presentation/test changes only; Sessions 01?04, Maya/ECHO canon, schema-1 saves, M2.6 lighting and M2.7 buses/audio transport retained.
+
+- Articulated Double: imitation now raises the selected arm and bends its elbow toward the viewer (previous clips never raised either arm); idle/walk/imitation all key the elbow, torso and head-cant resets to prevent stale poses. Bent-knee swing, small pelvis weight transfer, opposing arms, .32-second blends, bounded visual time advancement and .85 rad/s body turns. No new actor system or replacement art.
+- Session 04 booth starts oriented along its concealed approach, turns gradually toward the visitor, and turns before retreating. No instant quarter-turns. RETURN AUDIT has an additional physical sign beside its existing terminal. Archive figure stays concealed through its existing 1.2-second anticipation beat instead of briefly showing at event start; broadcast actor turns gradually toward the player. Existing lighting/timing/dialogue/progression guards retained.
+- Foley investigation: narrow temporary platforms previously tested sound without asserting the player remained on them. The fixture now uses the same closed-loop aiming principle as the existing native route and separately asserts grounded lateral position for every surface. Added stationary-turn/no-phantom-contact and save/reload reconnection checks. Shared sound implementation/gains/positional emitters were not changed without an observed engine defect. Historical intermittent cause is still unproven; do not claim that an audio engine bug was fixed. Expanded native suite: 22/0 initially, walk 431 ms/run 313 ms, peak .278279; final repeated verification recorded below.
+- Character fixture initially advanced hundreds of animation frames in one render frame, preventing deferred foot-contact callbacks from draining. Corrected to advance through real frames; native 5/0 checks imitation, walk contacts, idle reset and bounded turning. Front imitation capture inspected; body/face still visibly procedural, not final character-art acceptance.
+
+QA: disposable `C:/Users/prana/TMTD-Enhanced-QA/m291-polish`; custom profile `TMTD-Enhanced-QA/qa/nightfall/m291-polish`. Real saves untouched. Final results: native character 5/0; native Foley 22/0 at ordinary presentation rate and repeated at a 30 FPS cap (walk 432 ms/run 332 ms/peak .279801). Compile 87/0 broken, bus audit 0 unknown references, progression 44/0, audio 39/0, native lighting 0 failures with one shadow light. Full native original route physically reached Session 04 and exercised both choices; its preserve branch missed the fixed fixture wait, producing two failed ending/objective assertions while erase/reload passed. A focused native chapter rerun from a supported Session 03 checkpoint passed 24/0, including preserve/erase/reload. The timeout did not reproduce and its cause is unproven; retained diagnostic output in `tests/nightfall_session04.gd`. Do not label the initial full run a pass or the timeout fixed.
+
+Revised native booth replay: 0 movement/ending failures; `polish-session04.avi`, 1024 frames/34.13 seconds at 30 FPS. Captures inspected: `qa/nightfall/m28-character-polish-{imitation,walk}.png`, `input-double.png`, `s04-final-{30,240,600}.png`; same QA root. These demonstrate rendered staging and bounded movement, not subjective horror or human duration. Movie timing is automated; no laptop/iGPU performance acceptance. `git diff --check` passes. Supported chapter endpoint preserved before other fixtures reset QA saves. Earlier recovery archives retained.
+
+Human review remains necessary: headphone/speaker localization and level, gait/weight at encounter distance, darkness comfort, Maya's emotional delivery, puzzle reasoning/discovery and horror impact. Thirteen actor performances remain pending (nine original plus four Session 04); no synthetic voices added. No natural 8?12-minute first-play duration claimed.
+
+Skills applied: efficient-coding-agent; godot-4-game-developer; godot-gdscript; godot-3d-essentials; game-designer; godot-game-qa; horror-narrative-designer; horror-level-designer; godot-audio; godot-animation.
+
+---
+
 # M2.9 / The Returned Call - implementation checkpoint - 2026-11-16
 
 User explicitly authorized M2.9 despite outstanding M2.8 art/listening/voice acceptance. **Playable chapter implemented; final M2.9 presentation and natural-duration acceptance remain open.** Earlier milestone restrictions below are historical.
