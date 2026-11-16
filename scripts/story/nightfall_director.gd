@@ -10,7 +10,7 @@ func boot() -> void:
 func discovered(source: String) -> bool:
 	return ambience.state.get(source, false)
 func permitted() -> bool:
-	return not flow.player.locked and not ambience.state.get("finished", false) and flow.checkpoint.data.event
+	return not flow.player.locked and not ambience.state.get("finished", false) and flow.checkpoint.data.event and not ambience.is_speaking()
 func _process(delta: float) -> void:
 	if not ready_to_run:
 		return
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 	if not active.is_empty():
 		elapsed += delta
 		effects.advance(elapsed)
-		if elapsed >= 9:
+		if elapsed >= 9 and not ambience.has_group("broadcast"):
 			cancel("completed")
 			cooldown = 8
 		return

@@ -2,6 +2,8 @@ extends Node
 
 const BUSES = ["Ambience", "Effects", "Threat", "Music"]
 var levels: Dictionary = {}
+var bus_names: Array = BUSES.duplicate()
+var settings_path: String = "user://atmosphere-settings.cfg"
 var reduced_effects := false
 var controls: Control
 var gate: CanvasLayer
@@ -9,14 +11,14 @@ var unlocked := false
 @onready var flow = get_parent().get_parent()
 
 func _ready() -> void:
-	for bus in BUSES:
+	for bus in bus_names:
 		if AudioServer.get_bus_index(bus) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 			AudioServer.set_bus_send(AudioServer.get_bus_index(bus), "Master")
 	var config := ConfigFile.new()
-	config.load("user://atmosphere-settings.cfg")
-	for bus in BUSES:
+	config.load(settings_path)
+	for bus in bus_names:
 		set_level(bus, clampf(float(config.get_value("audio", bus, .75)), 0, 1), false)
 	reduced_effects = config.get_value("visual", "reduced", false)
 	setup.call_deferred()
@@ -33,7 +35,7 @@ func save_settings() -> void:
 	for bus in levels:
 		config.set_value("audio", bus, levels[bus])
 	config.set_value("visual", "reduced", reduced_effects)
-	config.save("user://atmosphere-settings.cfg")
+	config.save(settings_path)
 
 func setup() -> void:
 	for entry in [["WarningAudio", "Effects"], ["CrankAudio", "Effects"], ["DoorAudio", "Effects"], ["ThreatDirector/Round/Cue", "Threat"], ["ThreatDirector/Round/Footsteps", "Threat"], ["ThreatDirector/GeneratorRelayAudio", "Effects"]]:
@@ -41,23 +43,7 @@ func setup() -> void:
 	flow.get_node("Ambience").stop()
 	# The inherited loop is replaced only in ThreatCourt.
 	flow.get_node("Ambience").volume_db = -80
-	controls = VBoxContainer.new()
-	flow.hud.panel.get_child(0).add_child(controls)
-	for bus in BUSES:
-		var row := HBoxContainer.new()
-		controls.add_child(row)
-		var label := Label.new()
-		label.text = bus
-		label.custom_minimum_size.x = 110
-		row.add_child(label)
-		var slider := HSlider.new()
-		slider.min_value = 0
-		slider.max_value = 1
-		slider.step = .01
-		slider.value = levels[bus]
-		slider.custom_minimum_size.x = 340
-		slider.value_changed.connect(func(value: float) -> void: set_level(bus, value))
-		row.add_child(slider)
+	build_controls(flow.hud.panel.get_child(0))
 	var reduced := CheckButton.new()
 	reduced.text = "Reduced visual disturbances / lower render scale"
 	reduced.button_pressed = reduced_effects
@@ -94,3 +80,22 @@ func unlock() -> void:
 func _process(_delta: float) -> void:
 	if is_instance_valid(controls):
 		controls.visible = flow.hud.modal == "pause"
+
+func build_controls(parent: Node) -> void:
+	controls = VBoxContainer.new()
+	parent.add_child(controls)
+	for bus in bus_names:
+		var row := HBoxContainer.new()
+		controls.add_child(row)
+		var label := Label.new()
+		label.text = bus
+		label.custom_minimum_size.x = 110
+		row.add_child(label)
+		var slider := HSlider.new()
+		slider.min_value = 0
+		slider.max_value = 1
+		slider.step = .01
+		slider.value = levels[bus]
+		slider.custom_minimum_size.x = 340
+		slider.value_changed.connect(func(value: float) -> void: set_level(bus, value))
+		row.add_child(slider)

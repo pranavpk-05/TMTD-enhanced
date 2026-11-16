@@ -21,6 +21,7 @@ func run() -> void:
 	scene = load("res://scenes/slice/NightfallOpening.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
+	scene.get_node("Atmosphere/Ambience").stop_dialogue()
 	check(not scene.checkpoint.data.event, "fresh opening")
 	check(scene.player.position.z > 5, "fresh visit spawns at outer checkpoint")
 	scene.interact(scene.m2.get_node("session"))
@@ -79,6 +80,7 @@ func run() -> void:
 	scene.hud.close_modal()
 	scene.player.position = Vector3(4,0,-20)
 	scene.hud.notice_time = 0
+	drain_dialogue(scene)
 	check(director.start_event(director.events[2]), "broadcast eligible")
 	scene.get_node("Facility")._process(.01)
 	check(scene.get_node("Facility").interference.get_shader_parameter("strength") > .7, "broadcast drives CCTV interference")
@@ -91,12 +93,14 @@ func run() -> void:
 	slice.effects._process(.01)
 	check(slice.effects.footsteps.playing, "spatial footstep stream started")
 	await capture(scene, "broadcast")
+	drain_dialogue(scene)
 	director._process(9.1)
 	scene.interact(slice.get_node("isolate"))
 	check(slice.state.get("isolated",false), "isolator succeeds after broadcast")
 	scene.player.position = Vector3(-5.5,0,-26)
 	scene.player.aim_at(Vector3(0,1.5,-26))
 	scene.interact(slice.get_node("session"))
+	drain_dialogue(scene)
 	scene.get_node("Facility/Reconstruction")._process(10.1)
 	check(not slice.state.get("finished",false),"ending waits for visible reveal")
 	scene.player.aim_at(Vector3(-5.5,1.5,-30))
@@ -138,3 +142,6 @@ func capture(scene: Node3D, label: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://qa/nightfall/m2-polish-"+label+".png")
 	scene.m2.director.set_process(true)
+
+func drain_dialogue(scene: Node3D) -> void:
+	for tick in range(40): scene.get_node("Atmosphere/Ambience")._process(1.0)

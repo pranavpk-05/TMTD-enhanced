@@ -32,7 +32,10 @@ func _ready() -> void:
 	footsteps.volume_db = -12
 	footsteps.unit_size = 2.5
 	footsteps.max_distance = 16
+	footsteps.max_polyphony = 3
+	footsteps.pitch_scale = .86
 	add_child(footsteps)
+	flow.get_node("Atmosphere/Ambience").footfall.connect(record_footfall)
 	figure = Node3D.new()
 	add_child(figure)
 	var kit = preload("res://scripts/visuals/round_presentation.gd").new()
@@ -139,17 +142,26 @@ func begin(value: Dictionary) -> void:
 	rim.position = value.point + Vector3(.9,1.8,.4)
 	if value.effect == "door":
 		figure.show()
+		audio.position = value.point+Vector3(0,1.3,0)
+		audio.stream = preload("res://assets/audio/atmosphere/creak.wav")
+		audio.volume_db = -20
+		audio.play()
+		audio_started = true
 		flow.hud.notify("The archive aisle is occupied. Back up to the ramp; it cannot follow beyond the red light.", 4)
 	if value.effect == "broadcast":
+		var mix: Node = flow.get_node("Atmosphere/Ambience")
+		mix.enqueue(["address"],Vector3(5,1.6,-21.2),"broadcast")
+		mix.enqueue(["answer"],Vector3(-6,1.5,-20),"broadcast")
 		flow.hud.notify("PA / YOUR VOICE: Control room. Local tape recovered. Subject will now answer.
 Do not answer. Wait for the output relay, then isolate it.", 8)
 func advance(elapsed: float) -> void:
 	if event.is_empty(): return
 	if event.effect == "steps":
-		if elapsed > 5 and not tail_sent:
+		if elapsed > 1.5 and not tail_sent and Vector2(flow.player.velocity.x,flow.player.velocity.z).length() < .3:
 			tail_sent = true
-			for i in range(3):
-				pending_steps.append({"at":time+[0.0,.73,1.64][i],"point":flow.player.position + flow.player.global_basis.z * 1.8 + Vector3(0,.1,0)})
+			pending_steps.clear()
+			for i in range(2):
+				pending_steps.append({"at":time+[.22,.95][i],"point":flow.player.position + flow.player.global_basis.z * (2.2-i*.6) + Vector3(0,.1,0)})
 		return
 	# One directed arc: hush/message, hinge or relay, slow reveal, head movement, release.
 	var reveal_at: float = 2.4 if event.effect == "broadcast" else 1.2
@@ -157,7 +169,7 @@ func advance(elapsed: float) -> void:
 		audio_started = true
 		audio.position = event.point + Vector3(0,1.5,0)
 		audio.stream = preload("res://assets/audio/atmosphere/interruption.wav") if event.effect == "broadcast" else preload("res://assets/audio/atmosphere/creak.wav")
-		audio.volume_db = -15
+		audio.volume_db = -25
 		audio.play()
 	figure.visible = elapsed >= reveal_at and elapsed < 8
 	var emergence := smoothstep(reveal_at,reveal_at+1.1,elapsed)
@@ -184,6 +196,9 @@ func advance(elapsed: float) -> void:
 		flow.get_node("CorridorLight").light_energy = lerpf(base_energy,.025,clampf(elapsed/2,0,1)) if elapsed < 6 else lerpf(.025,base_energy,clampf((elapsed-6)/2,0,1))
 
 func cleanup() -> void:
+	if event.get("effect", "") == "broadcast" and is_instance_valid(flow):
+		var mix: Node = flow.get_node_or_null("Atmosphere/Ambience")
+		if is_instance_valid(mix): mix.stop_dialogue("broadcast")
 	if is_instance_valid(figure): figure.hide()
 	if is_instance_valid(rim): rim.light_energy = 0
 	if is_instance_valid(footsteps): footsteps.stop()
@@ -194,17 +209,16 @@ func cleanup() -> void:
 func _process(delta: float) -> void:
 	if flow.player.locked: return
 	time += delta
-	if event.get("effect", "") == "steps":
-		step_clock -= delta
-		if Vector2(flow.player.velocity.x,flow.player.velocity.z).length() > .5 and step_clock <= 0:
-			pending_steps.append({"at":time+[.38,.53,.46][step_serial%3],"point":flow.player.position+flow.player.global_basis.z*1.7+Vector3(0,.1,0)})
-			step_clock = [.67,.81,.59][step_serial%3]
-			step_serial += 1
 	for i in range(pending_steps.size()-1,-1,-1):
 		if pending_steps[i].at <= time:
 			footsteps.position = pending_steps[i].point
+			footsteps.stream = preload("res://scripts/audio/footstep_bank.gd").sample("concrete",step_serial%3)
 			footsteps.play()
 			pending_steps.remove_at(i)
+func record_footfall(point: Vector3) -> void:
+	if event.get("effect", "") != "steps" or tail_sent or pending_steps.size() >= 12: return
+	pending_steps.append({"at":time+[.38,.53,.46][step_serial%3],"point":point+flow.player.global_basis.z*1.7+Vector3(0,.1,0)})
+	step_serial += 1
 func _exit_tree() -> void:
 	cleanup()
 	if is_instance_valid(footsteps): footsteps.stop()

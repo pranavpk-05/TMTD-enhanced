@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/double_actor.gd" id="actor"]
+
+[node name="Double" type="Node3D"]
+script = ExtResource("actor")

@@ -40,7 +40,7 @@ func _ready() -> void:
 		flow.player.position = Vector3(0,.05,11)
 		flow.player.aim_at(Vector3(0,1.5,5))
 	apartment_sound = sound("res://assets/audio/atmosphere/knock.wav",Vector3(-8,1.4,-22),-13)
-	final_audio = sound("res://assets/audio/atmosphere/interruption.wav",Vector3(-5.5,1.4,-29),-13)
+	final_audio = sound("res://assets/audio/atmosphere/maintenance.wav",Vector3(-5.5,1.4,-29),-26)
 
 func block(id: String, point: Vector3, size: Vector3, material: Material) -> StaticBody3D:
 	var body := StaticBody3D.new()
@@ -118,7 +118,7 @@ func door(id: String, caption: String, hinge: Vector3, size: Vector3, offset: Ve
 	body.toggled.connect(func(value: bool) -> void:
 		flow.m2.state[id] = value
 		flow.m2.persist()
-		flow.get_node("DoorAudio").play())
+		flow.get_node("Atmosphere/Ambience").pulse("door",body.global_position+Vector3(0,1.2,0),-14))
 	var label := Label3D.new()
 	label.text = caption.to_upper()
 	label.position = offset + (Vector3(-.09,.45,0) if size.x < size.z else Vector3(0,.45,.09))
@@ -324,6 +324,9 @@ func begin_final() -> void:
 	if final_clock >= 0: return
 	final_clock = 0
 	final_seen = 0
+	var mix: Node = flow.get_node("Atmosphere/Ambience")
+	mix.enqueue(["session"],Vector3(-6.3,1.7,-29.7),"final")
+	mix.enqueue(["imitation"],Vector3(-5.5,1.6,-30),"final")
 	final_audio.play()
 	endpoint_display.text = "ORIGINAL MASTER / RETRIEVING\n03:50 / SEVEN YEARS AGO"
 	flow.hud.notify("SESSION PLAYBACK / Your voice: 'Use my voice. She must never hear the final take.'",6)
@@ -360,8 +363,7 @@ func _process(delta: float) -> void:
 			final_seen += delta
 	if previous < 4.5 and final_clock >= 4.5:
 		flow.hud.notify("LIVE MICROPHONE / Your voice, behind the glass: 'I'm still here.' The call used your session.",7)
-		final_audio.play()
-	if final_clock >= 10 and final_seen >= 1.5:
+	if final_clock >= 10 and final_seen >= 1.5 and not flow.get_node("Atmosphere/Ambience").has_group("final"):
 		final_clock = -1
 		flow.m2.state.session_revealed = true
 		flow.m2.state.finished = true

@@ -4,10 +4,7 @@ var hush: float = 0
 var flow: Node3D
 var effects: Node3D
 var director: Node
-var call_time: float = 0
-var call_index: int = -1
 var reduced: bool = false
-const CALL = ["03:50 / INCOMING CALL / SISTER", "I'm still here.", "You have ten minutes before they play the recording again.", "Don't trust the voice that sounds like you.", "CALL LOST / Seven years missing. Why is her call coming from this building?"]
 func _ready() -> void:
 	flow = get_parent()
 	state = flow.checkpoint.data.get("nightfall", {}).duplicate()
@@ -45,7 +42,7 @@ func _ready() -> void:
 	toggle.button_pressed = reduced
 	toggle.toggled.connect(func(value: bool) -> void: reduced = value; state.reduced = value; persist())
 	flow.hud.panel.get_child(0).add_child(toggle)
-	flow.hud.notify(CALL[0], 6)
+	flow.hud.notify("03:50 / INCOMING CALL / SISTER",6)
 	update_objective()
 func persist() -> void:
 	flow.checkpoint.data.nightfall = state.duplicate()
@@ -136,8 +133,10 @@ func use(target_node: Node) -> bool:
 			elif target_node.evidence_id == "relay":
 				state.relay_heard = true
 				flow.hud.inspect("relay")
+				flow.get_node("Atmosphere/Ambience").enqueue(["relay"],Vector3(5,1.4,-21.4),"recording")
 			else:
 				state.local_heard = true
+				flow.get_node("Atmosphere/Ambience").enqueue(["local"],Vector3(4,1.4,-21.4),"recording")
 				if state.get("relay_heard",false):
 					state.decoded = true
 					flow.hud.inspect("decoded")
@@ -170,13 +169,7 @@ func update_objective() -> void:
 func _process(delta: float) -> void:
 	if flow.player.locked:
 		return
-	call_time += delta
-	var index := mini(4, int(call_time / 5))
-	if index != call_index and not flow.checkpoint.data.event:
-		call_index = index
-		flow.hud.notify(CALL[index], 6)
 	if flow.player.position.z < -7 and not state.get("entered",false):
 		state.entered = true
 		persist()
 	hush = maxf(0,hush-delta)
-	flow.get_node("Ambience").volume_db = move_toward(flow.get_node("Ambience").volume_db, -45 if hush > 0 else -22, delta*12)

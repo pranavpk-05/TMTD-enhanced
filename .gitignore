@@ -19,6 +19,8 @@ qa/nightfall/*.zip
 # Generated local Nightfall captures and measurement output (source tests stay tracked)
 /qa/nightfall/*.png
 /qa/nightfall/*-metrics.json
+/qa/nightfall/*.avi
+/qa/nightfall/*.wav
 # Godot generated data
 .godot/
 **/.godot/

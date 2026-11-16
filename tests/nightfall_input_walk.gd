@@ -1,11 +1,12 @@
 extends "res://tests/nightfall_walk.gd"
+var capture_prefix: String = "input"
 
 func shot(label: String, aim: Vector3) -> void:
 	scene.player.aim_at(aim)
 	for frame in range(8): await process_frame
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://qa/nightfall/input-"+label+".png")
+		root.get_texture().get_image().save_png("res://qa/nightfall/"+capture_prefix+"-"+label+".png")
 
 # Keep the established collision route, but activate through the viewport's
 # normal unhandled-input pipeline and first-person interaction ray.
@@ -32,6 +33,8 @@ func use_item(target: Node3D, aim: Vector3 = Vector3.INF) -> void:
 	print("INPUT used ", target.name)
 
 func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty(): capture_prefix = args[0]
 	if not "qa/nightfall" in OS.get_user_data_dir().replace("\\", "/"): quit(2); return
 	scene = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	root.add_child(scene)

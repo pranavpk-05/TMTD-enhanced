@@ -7,6 +7,12 @@ var wall_sound: AudioStreamPlayer3D
 
 func _ready() -> void:
 	super._ready()
+	player.jump_enabled = true
+	if not InputMap.has_action("jump"):
+		InputMap.add_action("jump")
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_SPACE
+		InputMap.action_add_event("jump",key)
 	# Exploration depends on the beam; battery pressure is postponed in Nightfall.
 	torch.drain_per_second = 0.0
 	torch.beam_energy = 2.8

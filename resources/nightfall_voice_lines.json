@@ -1,0 +1,83 @@
+{
+  "call_1": {
+    "speaker": "SISTER / PHONE",
+    "text": "I'm still here.",
+    "seconds": 2.8,
+    "bus": "Phone",
+    "file": "res://assets/audio/voice/sister-call-01.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "call_2": {
+    "speaker": "SISTER / PHONE",
+    "text": "You have ten minutes before they play the recording again.",
+    "seconds": 4.5,
+    "bus": "Phone",
+    "file": "res://assets/audio/voice/sister-call-02.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "call_3": {
+    "speaker": "SISTER / PHONE",
+    "text": "Don't trust the voice that sounds like you.",
+    "seconds": 4,
+    "bus": "Phone",
+    "file": "res://assets/audio/voice/sister-call-03.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "local": {
+    "speaker": "SISTER / LOCAL TAPE",
+    "text": "I did not volunteer. My brother is the template.",
+    "seconds": 4.2,
+    "bus": "Tape",
+    "file": "res://assets/audio/voice/sister-local.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "relay": {
+    "speaker": "YOUR VOICE / RELAY",
+    "text": "I volunteered. Let the transmission finish.",
+    "seconds": 3.5,
+    "bus": "Tape",
+    "file": "res://assets/audio/voice/protagonist-relay.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "address": {
+    "speaker": "RADIO / YOUR VOICE",
+    "text": "Control room. Local tape recovered. Subject will now answer.",
+    "seconds": 3.8,
+    "bus": "Phone",
+    "file": "res://assets/audio/voice/protagonist-address.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "answer": {
+    "speaker": "101 / DISTANT VOICE",
+    "text": "He's not the one who answered last time.",
+    "seconds": 3.2,
+    "bus": "RoomVoice",
+    "file": "res://assets/audio/voice/sister-room-answer.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "session": {
+    "speaker": "SESSION 03 / YOUR VOICE",
+    "text": "Use my voice. She must never hear the final take.",
+    "seconds": 3.8,
+    "bus": "Tape",
+    "file": "res://assets/audio/voice/protagonist-session.wav",
+    "approved": false,
+    "rights": ""
+  },
+  "imitation": {
+    "speaker": "BEHIND THE GLASS / YOUR VOICE",
+    "text": "I'm still here.",
+    "seconds": 2.8,
+    "bus": "RoomVoice",
+    "file": "res://assets/audio/voice/protagonist-imitation.wav",
+    "approved": false,
+    "rights": ""
+  }
+}

@@ -1,5 +1,7 @@
 extends CharacterBody3D
 class_name SlicePlayer
+signal locomotion_sampled(distance: float, grounded: bool, landed: bool, impact: float, delta: float)
+@export var jump_enabled: bool = false
 
 @export var walk_speed: float = 2.7
 @export var run_speed: float = 4.3
@@ -29,11 +31,17 @@ func _physics_process(delta: float) -> void:
 	var speed := run_speed if Input.is_action_pressed("run") else walk_speed
 	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
-	if not is_on_floor():
+	var was_grounded: bool = is_on_floor()
+	if jump_enabled and not locked and was_grounded and Input.is_action_just_pressed("jump"):
+		velocity.y = 3.8
+	elif not was_grounded:
 		velocity.y -= 18.0 * delta
 	else:
 		velocity.y = -0.1
+	var impact: float = velocity.y
 	move_and_slide()
+	var travel: Vector3 = get_position_delta()
+	locomotion_sampled.emit(Vector2(travel.x,travel.z).length(),is_on_floor(),not was_grounded and is_on_floor(),impact,delta)
 
 func set_locked(value: bool) -> void:
 	locked = value

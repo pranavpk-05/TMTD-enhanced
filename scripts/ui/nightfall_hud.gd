@@ -1,4 +1,25 @@
 extends "res://scripts/ui/slice_hud.gd"
+var dialogue_active: bool = false
+
+func _ready() -> void:
+	super._ready()
+	move_child(subtitle,get_child_count()-1)
+
+func show_dialogue(text: String) -> void:
+	dialogue_active = true
+	subtitle.text = text
+
+func clear_dialogue() -> void:
+	dialogue_active = false
+	subtitle.text = ""
+	notice_time = 0
+
+func notify(text: String, seconds: float = 8.0) -> void:
+	if not dialogue_active: super.notify(text,seconds)
+
+func _process(delta: float) -> void:
+	if not dialogue_active: super._process(delta)
+	subtitle.visible = modal != "pause"
 
 func inspect(kind: String) -> void:
 	if kind == "pause":
