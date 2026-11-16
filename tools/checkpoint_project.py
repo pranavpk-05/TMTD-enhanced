@@ -114,6 +114,9 @@ elif sys.argv[1] == 'archive':
     (audit / 'archive-source-manifest.json').write_text(json.dumps(final, indent=2), encoding='utf-8')
     (audit / 'final-git-status.txt').write_bytes(git('status', '--short', '--untracked-files=all'))
     (audit / 'final-head.txt').write_bytes(git('rev-parse', 'HEAD'))
+    initial_head = (audit / 'initial-head.txt').read_text().strip()
+    incremental = subprocess.run(['git', 'bundle', 'create', str(audit / 'checkpoint-commits.bundle'), initial_head + '..HEAD'], cwd=ROOT, capture_output=True)
+    assert incremental.returncode == 0, incremental.stderr.decode(errors='replace')
     target = Path(state['archive'])
     assert not target.exists(), 'Refusing to overwrite existing checkpoint'
     with zipfile.ZipFile(target, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

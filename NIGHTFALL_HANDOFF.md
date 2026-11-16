@@ -39,7 +39,7 @@ The initial Git diff is relative to M2.6, so it combines M2.7 with M2.8; Git alo
 
 - Modified `scripts/player/player.gd`, `scripts/story/nightfall_opening.gd`, `scripts/story/nightfall_ambience.gd`, `scripts/story/nightfall_effects.gd` for locomotion/jump/Foley/contact behavior. Ambience/effects also contain M2.7 changes.
 - New `scripts/visuals/double_actor.gd` and `.uid`, `scenes/characters/Double.tscn`, `assets/characters/double/head_albedo.png` and `.import`.
-- New `scripts/audio/footstep_bank.gd` and `.uid`, `assets/audio/footsteps/{concrete,tile,wood,metal,carpet}_{0,1,2}.wav` and import sidecars, `tools/generate_footsteps.py`.
+- New `scripts/audio/footstep_bank.gd` and `.uid`, `assets/audio/footsteps/{concrete,tile,wood,metal,carpet}_{0,1,2}.wav` and import sidecars, `tools/generate_footsteps.py`. Also preserve generated `air_exhale.wav` and its import sidecar; this extra asset is present but no live script reference was found during this inspection.
 - New `tests/double_preview.gd`, `tests/nightfall_footsteps.gd` and their `.uid` sidecars. `tests/nightfall_lighting.gd.uid` is also pending and retained.
 - Other pending M2.7/integrated source: `scripts/atmosphere/audio_mix.gd`, `scripts/story/nightfall_director.gd`, `scripts/story/nightfall_reconstruction.gd`, `scripts/story/nightfall_slice.gd`, `scripts/ui/nightfall_hud.gd`, `tests/nightfall_input_walk.gd`, `tests/nightfall_opening.gd`, `default_bus_layout.tres`, `resources/nightfall_voice_lines.json`, `assets/audio/voice/README.md`, `tests/nightfall_audio.gd` plus `.uid`, `.gitignore`, and this handoff.
 - Checkpoint-only additions: `GAME_STATE_CHECKPOINT.md`, `AGENTS.md`, `tools/checkpoint_project.py`, `tools/checkpoint_validate.py`; this leading handoff section. No gameplay source was edited by this checkpoint task.
@@ -87,7 +87,11 @@ Both failing tests expect old stopped-footstep queue behavior (three steps / ret
 
 The fixture initially looked for its save at the requested absolute custom-user path, but Godot sanitized its drive colon and prefixed APPDATA. A one-shot Godot `OS.get_user_data_dir()` probe located the real isolated path; completed flags and route log were verified before copying the actual files. No JSON state was authored. Exact path is in archive provenance. Checkpoint tooling/permanent instructions now use a relative isolated namespace under APPDATA. Original custom user directory remains unchanged.
 
-Git commit/push outcome and final archive verification follow below.
+Checkpoint commit **`6e8fd2a2a89b4dbf6db4beee4f371b93a83b4697`**, message `WIP M2.8 - Complete playable game and development checkpoint`, successfully created (67 files). **Push to the verified Enhanced `origin/main` succeeded**, updating `e4b3828..6e8fd2a`. A small follow-up documentation/tooling commit records this outcome; its final HEAD is recorded in the archive's `checkpoint-audit/final-head.txt`. Final push status is in `checkpoint-audit/publication-result.txt` and the final user report. No original-demo repository was touched.
+
+Generated QA PNG modifications predate this checkpoint and remain unstaged on disk; they are intentionally not gameplay changes in the checkpoint commit. `qa/checkpoint-session.json` is local tool state, excluded from staging/archive. All required source/docs/assets are committed. The archive carries the initial full Git history bundle plus an incremental checkpoint-commit bundle, the final source snapshot and manifests. To reconstruct Git history from bundles, clone the initial `history.bundle`, then fetch `checkpoint-commits.bundle` and check out its recorded final HEAD; do not overwrite a live checkout or profile.
+
+Final CRC/hash verification and fresh import/startup from the actual extracted ZIP are recorded in the adjacent archive verification sidecars. They are the authoritative final recovery result; the archive source/audit was sealed before the ZIP could test itself. No more gameplay work is authorized by this task.
 
 ---
 
